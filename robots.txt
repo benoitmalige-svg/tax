@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /address.html
+
+Sitemap: https://identity-tax.benoitmalige.com/sitemap.xml
