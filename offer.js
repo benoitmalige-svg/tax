@@ -59,8 +59,7 @@
         '<ul class="io-list">' +
           '<li>The complete book, all three acts, PDF and EPUB, in your inbox right away</li>' +
           '<li>A private invitation to read <em>Purpose</em>, a 33-page essay normally shared only with members of Les Essais</li>' +
-          '<li>The Double Entry Protocol, the practice the book builds toward in Act Three</li>' +
-        '</ul>' +
+          /ul>' +
         '<p class="io-guar"><strong>Read Act One.</strong> If it doesn’t land, reply to any of my emails and I’ll refund you in full. Keep the book.</p>' +
         (opts.askEmail ? '<input class="io-email" type="email" placeholder="The email you used for the introduction" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" value="' + (opts.email || '').replace(/"/g, '&quot;') + '">' : '') +
         '<button class="io-btn" type="button">Get the book for $19 →</button>' +
