@@ -10,6 +10,12 @@ const INTRO_WINDOW_MS = 48 * 60 * 60 * 1000;
 const INTRO_GRACE_MS = 60 * 60 * 1000; // 1h grace for people mid-checkout
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+// Book checkout now runs on Eden (upsell to the Double Entry Protocol after purchase).
+// Set BOOK_CHECKOUT=stripe in Vercel to switch back to the old Stripe checkout.
+const EDEN_CHECKOUT_URL = 'https://thesecondlife.eden.so/checkout/the-identity-tax';
+const EDEN_INTRO_CODE = 'INTROREADER'; // Eden discount code: $10 off ($29 -> $19)
+const USE_EDEN = process.env.BOOK_CHECKOUT !== 'stripe';
+
 function parseBody(req) {
   if (!req.body) return {};
   if (typeof req.body === 'string') {
@@ -57,6 +63,11 @@ export default async function handler(req, res) {
     if (!introDeadline) {
       return res.status(200).json({ expired: true });
     }
+  }
+
+  if (USE_EDEN) {
+    const url = introDeadline ? `${EDEN_CHECKOUT_URL}?code=${EDEN_INTRO_CODE}` : EDEN_CHECKOUT_URL;
+    return res.status(200).json({ url, deadline: introDeadline });
   }
 
   try {
