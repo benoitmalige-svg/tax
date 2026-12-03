@@ -28,6 +28,7 @@ function generateAddressToken(email) {
 
 const IDENTITY_TAX_EDEN_PRODUCT = process.env.EDEN_PRODUCT_IDENTITY_TAX || '632892ce-94e6-401c-a7cc-f177e1d15183';
 const LES_ESSAIS_TAG = 'les-essais-member';
+const SYMPOSIUM_EDEN_PRODUCT = process.env.EDEN_PRODUCT_SYMPOSIUM || '1e633043-cc36-40a6-b73b-d15ea02a0ddf';
 
 // Historical October Experience buyers: tag + address token on the Eden contact.
 async function addOctoberToEden(email) {
@@ -54,6 +55,12 @@ async function addLesEssaisToEden(email, name) {
   if (tagNames(existing).includes(LES_ESSAIS_TAG)) {
     console.log('Les Essais: contact already tagged, skipping duplicate welcome');
     return;
+  }
+  // Symposium access on Eden (included with membership); the welcome email links to it.
+  try {
+    await grantAccess(email, SYMPOSIUM_EDEN_PRODUCT, { name, sendEmail: false });
+  } catch (err) {
+    console.error('Eden Symposium access failed:', err);
   }
   await addContact(email, { name, tags: [LES_ESSAIS_TAG] });
 }
