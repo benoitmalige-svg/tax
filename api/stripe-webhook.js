@@ -1,5 +1,6 @@
 import Stripe from 'stripe';
 import crypto from 'crypto';
+import { addContact, setFields, getContact, grantAccess, tagNames } from './_eden.js';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -25,226 +26,36 @@ function generateAddressToken(email) {
   return `${payload}.${sig}`;
 }
 
-async function addToBeehiiv(email) {
-  const pubId = process.env.BEEHIIV_PUBLICATION_ID;
-  const apiKey = process.env.BEEHIIV_API_KEY;
-  const automationId = process.env.BEEHIIV_AUTOMATION_ID;
-
-  console.log('DEBUG pubId present:', Boolean(pubId), 'apiKey present:', Boolean(apiKey), 'automationId present:', Boolean(automationId));
-
-  const response = await fetch(
-    `https://api.beehiiv.com/v2/publications/${pubId}/subscriptions`,
-    {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        email,
-        reactivate_existing: true,
-        send_welcome_email: false,
-        automation_ids: automationId ? [automationId] : [],
-      }),
-    }
-  );
-
-  const rawText = await response.text();
-  console.log('DEBUG Beehiiv create status:', response.status);
-  console.log('DEBUG Beehiiv create body:', rawText);
-
-  if (!response.ok) {
-    throw new Error(`Beehiiv create/update subscriber failed (${response.status}): ${rawText}`);
-  }
-
-  const data = JSON.parse(rawText);
-  const subscriptionId = data && data.data && data.data.id;
-
-  if (subscriptionId) {
-    const tagResponse = await fetch(
-      `https://api.beehiiv.com/v2/publications/${pubId}/subscriptions/${subscriptionId}/tags`,
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ tags: ['identity-tax-oct-purchased'] }),
-      }
-    );
-
-    const tagText = await tagResponse.text();
-    console.log('DEBUG Beehiiv tag status:', tagResponse.status);
-    console.log('DEBUG Beehiiv tag body:', tagText);
-  }
-
-  return data;
-}
-
-async function addBookOnlyToBeehiiv(email) {
-  const pubId = process.env.BEEHIIV_PUBLICATION_ID;
-  const apiKey = process.env.BEEHIIV_API_KEY;
-  const automationId = process.env.BEEHIIV_AUTOMATION_ID_BOOK_ONLY;
-
-  console.log('DEBUG book-only pubId present:', Boolean(pubId), 'apiKey present:', Boolean(apiKey), 'automationId present:', Boolean(automationId));
-
-  const response = await fetch(
-    `https://api.beehiiv.com/v2/publications/${pubId}/subscriptions`,
-    {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        email,
-        reactivate_existing: true,
-        send_welcome_email: false,
-        automation_ids: automationId ? [automationId] : [],
-      }),
-    }
-    );
-
-  const rawText = await response.text();
-  console.log('DEBUG Beehiiv book-only create status:', response.status);
-  console.log('DEBUG Beehiiv book-only create body:', rawText);
-
-  if (!response.ok) {
-    throw new Error(`Beehiiv book-only create/update subscriber failed (${response.status}): ${rawText}`);
-  }
-
-  const data = JSON.parse(rawText);
-  const subscriptionId = data && data.data && data.data.id;
-
-  if (subscriptionId) {
-    const tagResponse = await fetch(
-      `https://api.beehiiv.com/v2/publications/${pubId}/subscriptions/${subscriptionId}/tags`,
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ tags: ['identity-tax-book-only-purchased'] }),
-      }
-      );
-
-    const tagText = await tagResponse.text();
-    console.log('DEBUG Beehiiv book-only tag status:', tagResponse.status);
-    console.log('DEBUG Beehiiv book-only tag body:', tagText);
-  }
-
-  return data;
-}
-
-
-async function setAddressToken(email) {
-  const pubId = process.env.BEEHIIV_PUBLICATION_ID;
-  const apiKey = process.env.BEEHIIV_API_KEY;
-
-  const token = generateAddressToken(email);
-
-  const response = await fetch(
-    `https://api.beehiiv.com/v2/publications/${pubId}/subscriptions/by_email/${encodeURIComponent(email)}`,
-    {
-      method: 'PUT',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        custom_fields: [
-          { name: 'Address Token', value: token },
-          { name: 'Shipping Address Complete', value: false },
-        ],
-      }),
-    }
-  );
-
-  const rawText = await response.text();
-  console.log('DEBUG Beehiiv set address token status:', response.status);
-  console.log('DEBUG Beehiiv set address token body:', rawText);
-
-  if (!response.ok) {
-    throw new Error(`Beehiiv set address token failed (${response.status}): ${rawText}`);
-  }
-}
-
+const IDENTITY_TAX_EDEN_PRODUCT = process.env.EDEN_PRODUCT_IDENTITY_TAX || '632892ce-94e6-401c-a7cc-f177e1d15183';
 const LES_ESSAIS_TAG = 'les-essais-member';
 
-async function addLesEssaisToBeehiiv(email) {
-  const pubId = process.env.BEEHIIV_PUBLICATION_ID;
-  const apiKey = process.env.BEEHIIV_API_KEY;
-  const automationId = process.env.BEEHIIV_AUTOMATION_ID_LES_ESSAIS;
+// Historical October Experience buyers: tag + address token on the Eden contact.
+async function addOctoberToEden(email) {
+  await addContact(email, { tags: ['identity-tax-oct-purchased'] });
+  await setFields(email, { address_token: generateAddressToken(email), shipping_address_complete: 'no' });
+}
 
-  if (!automationId) {
-    console.error('BEEHIIV_AUTOMATION_ID_LES_ESSAIS is not set; skipping Les Essais welcome');
+// Identity Tax digital edition bought through Stripe:
+// give access to the book on Eden (the files live there), then tag the contact,
+// which starts the Eden "Identity Tax – book-only delivery" email.
+async function addBookOnlyToEden(email, name) {
+  try {
+    await grantAccess(email, IDENTITY_TAX_EDEN_PRODUCT, { name, sendEmail: false });
+  } catch (err) {
+    console.error('Eden book access failed:', err);
+  }
+  await addContact(email, { name, tags: ['identity-tax-book-only-purchased'] });
+}
+
+// Les Essais: tag the member, which starts the Eden welcome sequence.
+// Skip anyone already tagged so renewals and resends never send a second welcome.
+async function addLesEssaisToEden(email, name) {
+  const existing = await getContact(email).catch(() => null);
+  if (tagNames(existing).includes(LES_ESSAIS_TAG)) {
+    console.log('Les Essais: contact already tagged, skipping duplicate welcome');
     return;
   }
-
-  const headers = {
-    Authorization: `Bearer ${apiKey}`,
-    'Content-Type': 'application/json',
-  };
-
-  // Duplicate guard: Stripe can deliver the same event more than once (retries,
-  // manual resends). A member who already has the tag has already been welcomed.
-  // The Beehiiv automation is also "enter once", as a second safeguard.
-  const lookup = await fetch(
-    `https://api.beehiiv.com/v2/publications/${pubId}/subscriptions/by_email/${encodeURIComponent(email)}?expand[]=tags`,
-    { method: 'GET', headers }
-  );
-
-  if (lookup.ok) {
-    const existing = await lookup.json();
-    const tags = ((existing && existing.data && existing.data.tags) || [])
-      .map((t) => (typeof t === 'string' ? t : t && t.name));
-    if (tags.includes(LES_ESSAIS_TAG)) {
-      console.log('Les Essais: subscriber already tagged, skipping duplicate welcome');
-      return;
-    }
-  } else if (lookup.status !== 404) {
-    // Lookup failed for another reason: continue; the enter-once automation still prevents a second email.
-    console.error('Les Essais: Beehiiv lookup failed, continuing with enrollment:', lookup.status);
-  }
-
-  const response = await fetch(
-    `https://api.beehiiv.com/v2/publications/${pubId}/subscriptions`,
-    {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({
-        email,
-        reactivate_existing: true,
-        send_welcome_email: false,
-        automation_ids: [automationId],
-      }),
-    }
-  );
-
-  const rawText = await response.text();
-  console.log('DEBUG Beehiiv Les Essais create status:', response.status);
-
-  if (!response.ok) {
-    throw new Error(`Beehiiv Les Essais create/update subscriber failed (${response.status}): ${rawText}`);
-  }
-
-  const data = JSON.parse(rawText);
-  const subscriptionId = data && data.data && data.data.id;
-
-  if (subscriptionId) {
-    const tagResponse = await fetch(
-      `https://api.beehiiv.com/v2/publications/${pubId}/subscriptions/${subscriptionId}/tags`,
-      {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({ tags: [LES_ESSAIS_TAG] }),
-      }
-    );
-    console.log('DEBUG Beehiiv Les Essais tag status:', tagResponse.status);
-  }
-
-  return data;
+  await addContact(email, { name, tags: [LES_ESSAIS_TAG] });
 }
 
 // Products that should receive the (historical) October Experience flow.
@@ -290,47 +101,39 @@ export default async function handler(req, res) {
     if (email) {
       const meta = session.metadata || {};
 
+      const name = (session.customer_details && session.customer_details.name) || undefined;
+
       if (meta.product === 'identity-tax-book-only') {
-        // Identity Tax book delivery (unchanged)
         try {
-          await addBookOnlyToBeehiiv(email);
+          await addBookOnlyToEden(email, name);
         } catch (err) {
-          console.error('Beehiiv book-only sync failed:', err);
+          console.error('Eden book-only sync failed:', err);
         }
       } else if (meta.business === 'les-essais') {
-        // Les Essais: welcome automation + member tag (no October flow, no address token)
         console.log('Les Essais checkout received:', session.id);
         try {
-          await addLesEssaisToBeehiiv(email);
+          await addLesEssaisToEden(email, name);
         } catch (err) {
-          console.error('Beehiiv Les Essais sync failed:', err);
+          console.error('Eden Les Essais sync failed:', err);
         }
       } else {
         let october = false;
         try {
           october = await isOctoberPurchase(session.id);
         } catch (err) {
-          console.error('Line-item lookup failed; skipping Beehiiv for', session.id, err);
+          console.error('Line-item lookup failed; skipping Eden for', session.id, err);
         }
 
         if (october) {
           try {
-            await addToBeehiiv(email);
+            await addOctoberToEden(email);
           } catch (err) {
-            console.error('Beehiiv sync failed:', err);
-          }
-
-          try {
-            await setAddressToken(email);
-          } catch (err) {
-            console.error('Beehiiv address token sync failed:', err);
+            console.error('Eden October sync failed:', err);
           }
         } else {
-          // Unf*ck Your Thinking (sold via Beehiiv), 30-Day Intensive, and anything else
-          console.log('Unhandled checkout; no Beehiiv action:', session.id);
+          console.log('Unhandled checkout; no email action:', session.id);
         }
       }
-      
     } else {
       console.error('No email found on checkout session', session.id);
     }

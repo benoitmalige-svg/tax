@@ -1,10 +1,11 @@
 import Stripe from 'stripe';
+import { getContact } from './_eden.js';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 // Introduction-reader price: $10 off ($29 -> $19) for 48 hours after someone
 // signs up for the free introduction. Eligibility is checked server-side against
-// the subscriber's beehiiv signup time, so the deadline is real.
+// the intro_signed_up_at field on their Eden contact, so the deadline is real.
 const INTRO_COUPON = process.env.STRIPE_COUPON_INTRO || 'intro-reader-19';
 const INTRO_WINDOW_MS = 48 * 60 * 60 * 1000;
 const INTRO_GRACE_MS = 60 * 60 * 1000; // 1h grace for people mid-checkout
@@ -24,18 +25,12 @@ function parseBody(req) {
   return req.body;
 }
 
-// Returns the signup time (ms) of an active beehiiv subscriber, or null.
+// Returns when this person asked for the free introduction (ms), or null.
 async function introSignupTime(email) {
-  const pubId = process.env.BEEHIIV_PUBLICATION_ID;
-  const apiKey = process.env.BEEHIIV_API_KEY;
-  if (!pubId || !apiKey) return null;
-  const url = `https://api.beehiiv.com/v2/publications/${pubId}/subscriptions/by_email/${encodeURIComponent(email)}`;
-  const r = await fetch(url, { headers: { Authorization: `Bearer ${apiKey}` } });
-  if (!r.ok) return null;
-  const json = await r.json().catch(() => ({}));
-  const sub = json && json.data;
-  if (!sub || !sub.created) return null;
-  return Number(sub.created) * 1000;
+  const contact = await getContact(email);
+  const at = contact && contact.fields && contact.fields.intro_signed_up_at;
+  const ms = at ? Date.parse(at) : NaN;
+  return Number.isFinite(ms) ? ms : null;
 }
 
 export default async function handler(req, res) {
@@ -58,7 +53,7 @@ export default async function handler(req, res) {
         introDeadline = signedUp + INTRO_WINDOW_MS;
       }
     } catch (err) {
-      console.error('intro offer: beehiiv lookup failed', err);
+      console.error('intro offer: eden lookup failed', err);
     }
     if (!introDeadline) {
       return res.status(200).json({ expired: true });

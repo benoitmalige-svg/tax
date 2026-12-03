@@ -1,3 +1,4 @@
+import { setFields } from './_eden.js';
 import crypto from 'crypto';
 
 function verifyAddressToken(token) {
@@ -45,37 +46,19 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Invalid or expired link' });
     }
 
-    const pubId = process.env.BEEHIIV_PUBLICATION_ID;
-    const apiKey = process.env.BEEHIIV_API_KEY;
-
-    const response = await fetch(
-      `https://api.beehiiv.com/v2/publications/${pubId}/subscriptions/by_email/${encodeURIComponent(email)}`,
-      {
-        method: 'PUT',
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          custom_fields: [
-            { name: 'Mailing Full Name', value: fullName },
-            { name: 'Mailing Address Line 1', value: addressLine1 },
-            { name: 'Mailing Address Line 2', value: addressLine2 || '' },
-            { name: 'Mailing City', value: city },
-            { name: 'Mailing State', value: state },
-            { name: 'Mailing Postal Code', value: postalCode },
-            { name: 'Mailing Country', value: country },
-            { name: 'Shipping Address Complete', value: true },
-          ],
-        }),
-      }
-    );
-
-    const rawText = await response.text();
-    console.log('DEBUG submit-address Beehiiv status:', response.status);
-    console.log('DEBUG submit-address Beehiiv body:', rawText);
-
-    if (!response.ok) {
+    try {
+      await setFields(email, {
+        mailing_full_name: fullName,
+        mailing_address_line_1: addressLine1,
+        mailing_address_line_2: addressLine2 || '',
+        mailing_city: city,
+        mailing_state: state,
+        mailing_postal_code: postalCode,
+        mailing_country: country,
+        shipping_address_complete: 'yes',
+      });
+    } catch (err) {
+      console.error('submit-address: eden failed', err);
       return res.status(502).json({ error: 'Failed to save address' });
     }
 
