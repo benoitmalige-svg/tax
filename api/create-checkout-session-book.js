@@ -3,12 +3,10 @@ import { getContact } from './_eden.js';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
-// Introduction-reader price: $10 off ($29 -> $19) for 48 hours after someone
-// signs up for the free introduction. Eligibility is checked server-side against
-// the intro_signed_up_at field on their Eden contact, so the deadline is real.
+// Introduction-reader price: $10 off ($29 -> $19) for anyone who signed up for
+// the free introduction. No deadline: it's a thank-you for reading, not a countdown.
+// Eligibility is checked server-side against intro_signed_up_at on their Eden contact.
 const INTRO_COUPON = process.env.STRIPE_COUPON_INTRO || 'intro-reader-19';
-const INTRO_WINDOW_MS = 48 * 60 * 60 * 1000;
-const INTRO_GRACE_MS = 60 * 60 * 1000; // 1h grace for people mid-checkout
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // Book checkout now runs on Eden (upsell to the Double Entry Protocol after purchase).
@@ -42,27 +40,25 @@ export default async function handler(req, res) {
   const wantsIntro = body.offer === 'intro';
   const email = typeof body.email === 'string' ? body.email.trim().slice(0, 254) : '';
 
-  let introDeadline = null;
+  let introEligible = false;
   if (wantsIntro) {
     if (!EMAIL_RE.test(email)) {
       return res.status(400).json({ error: 'Please enter the email you used for the introduction.' });
     }
     try {
       const signedUp = await introSignupTime(email);
-      if (signedUp && Date.now() - signedUp <= INTRO_WINDOW_MS + INTRO_GRACE_MS) {
-        introDeadline = signedUp + INTRO_WINDOW_MS;
-      }
+      if (signedUp) introEligible = true;
     } catch (err) {
       console.error('intro offer: eden lookup failed', err);
     }
-    if (!introDeadline) {
+    if (!introEligible) {
       return res.status(200).json({ expired: true });
     }
   }
 
   if (USE_EDEN) {
-    const url = introDeadline ? `${EDEN_CHECKOUT_URL}?code=${EDEN_INTRO_CODE}` : EDEN_CHECKOUT_URL;
-    return res.status(200).json({ url, deadline: introDeadline });
+    const url = introEligible ? `${EDEN_CHECKOUT_URL}?code=${EDEN_INTRO_CODE}` : EDEN_CHECKOUT_URL;
+    return res.status(200).json({ url });
   }
 
   try {
@@ -83,7 +79,7 @@ export default async function handler(req, res) {
       },
     };
 
-    if (introDeadline) {
+    if (introEligible) {
       params.discounts = [{ coupon: INTRO_COUPON }];
       params.customer_email = email;
       params.metadata.offer = 'intro-reader-19';
@@ -91,7 +87,7 @@ export default async function handler(req, res) {
     }
 
     const session = await stripe.checkout.sessions.create(params);
-    res.status(200).json({ url: session.url, deadline: introDeadline });
+    res.status(200).json({ url: session.url });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Unable to start checkout' });

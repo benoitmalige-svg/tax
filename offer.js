@@ -1,8 +1,8 @@
-// Introduction-reader offer ($19 for 48 hours, normally $29).
+// Introduction-reader offer ($19 instead of $29, no deadline).
 // 1. Right after someone signs up for the free introduction, the "Check your inbox"
 //    card shows the offer.
-// 2. The /reader page (link in the 48-hour email) shows the same offer.
-// The 48-hour deadline is enforced server-side in /api/create-checkout-session-book.
+// 2. The /reader page (link in the offer email) shows the same offer.
+// Eligibility (signed up for the intro) is checked server-side in /api/create-checkout-session-book.
 (function () {
   var KEY = 'it_intro_signup';
   var WINDOW = 48 * 60 * 60 * 1000;
@@ -48,7 +48,7 @@
   document.head.appendChild(style);
 
   function offerHTML(opts) {
-    var ends = opts.deadline ? 'Reader price ends ' + fmtDeadline(opts.deadline) + '.' : 'Reader price available for 48 hours after you sign up.';
+    var ends = 'A thank-you price for people who read the introduction.';
     return '' +
       '<div class="io-box">' +
         '<p class="io-kicker">' + (opts.kicker || 'While you wait') + '</p>' +
@@ -89,7 +89,7 @@
       .then(function (res) {
         if (res.d && res.d.url) { window.location.assign(res.d.url); return; }
         if (res.d && res.d.expired) {
-          err.innerHTML = 'The $19 reader price has ended for this email (it lasts 48 hours after signing up). The book is still available for $29 <a href="/#offer">here</a>.';
+          err.innerHTML = 'We could not find an introduction signup for this email. Try the email you signed up with, or get the book for $29 <a href="/#offer">here</a>.';
           err.style.display = 'block';
         } else {
           err.textContent = (res.d && res.d.error) || 'Checkout is temporarily unavailable. Please try again.';
@@ -125,13 +125,13 @@
     }).observe(card, { attributes: true, attributeFilter: ['class'] });
   });
 
-  // 2. The dedicated /reader page (linked from the 48-hour email) shows the offer
+  // 2. The dedicated /reader page (linked from the offer email) shows the offer
   //    with an email field.
   var mountPoint = document.getElementById('reader-offer');
   if (mountPoint) {
     var s = load();
     var fresh = s && Date.now() - s.t <= WINDOW;
-    mountPoint.innerHTML = offerHTML({ kicker: 'Your introduction-reader price', title: 'Keep reading The Identity Tax.', askEmail: true, email: s ? s.email : '', deadline: fresh ? s.t + WINDOW : null });
+    mountPoint.innerHTML = offerHTML({ kicker: 'Your introduction-reader price', title: 'Keep reading The Identity Tax.', askEmail: true, email: s ? s.email : '', deadline: null });
     track('intro_offer_view_link');
     wire(mountPoint, function () { var i = mountPoint.querySelector('.io-email'); return i ? i.value : ''; }, function () { window.open('/', '_self'); });
   }
