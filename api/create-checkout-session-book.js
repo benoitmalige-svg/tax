@@ -37,7 +37,7 @@ export default async function handler(req, res) {
   }
 
   const body = parseBody(req);
-  const wantsIntro = body.offer === 'intro';
+  const wantsIntro = false; // $19 reader price retired: $29 for everyone
   const email = typeof body.email === 'string' ? body.email.trim().slice(0, 254) : '';
 
   let introEligible = false;

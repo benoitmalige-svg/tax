@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/reader", "destination": "/#offer", "permanent": false },
+    { "source": "/reader.html", "destination": "/#offer", "permanent": false }
+  ]
+}
