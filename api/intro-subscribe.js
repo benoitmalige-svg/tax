@@ -33,9 +33,12 @@ export default async function handler(req, res) {
     // Remember when they asked for the intro: the $19 reader price lasts 48h from here.
     const existing = await getContact(email).catch(() => null);
     const fields = (existing && existing.fields) || {};
-    if (!fields.intro_signed_up_at) {
-      await setFields(email, { intro_signed_up_at: new Date().toISOString() });
-    }
+    const variant = body.variant === 'b' ? 'b' : body.variant === 'a' ? 'a' : undefined;
+    const updates = {};
+    if (!fields.intro_signed_up_at) updates.intro_signed_up_at = new Date().toISOString();
+    // A/B test of the page: remember which version they signed up from (first one wins).
+    if (variant && !fields.intro_page_variant) updates.intro_page_variant = variant;
+    if (Object.keys(updates).length) await setFields(email, updates);
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error('intro-subscribe: eden failed', err);

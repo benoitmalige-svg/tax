@@ -57,7 +57,13 @@ export default async function handler(req, res) {
   }
 
   if (USE_EDEN) {
-    const url = introEligible ? `${EDEN_CHECKOUT_URL}?code=${EDEN_INTRO_CODE}` : EDEN_CHECKOUT_URL;
+    const qs = new URLSearchParams();
+    if (introEligible) qs.set('code', EDEN_INTRO_CODE);
+    // A/B test of the page: tag the sale with the version the buyer saw.
+    const variant = body.variant === 'b' ? 'b' : body.variant === 'a' ? 'a' : '';
+    if (variant) { qs.set('utm_source', 'identity-tax-page'); qs.set('utm_medium', 'version-' + variant); }
+    const q = qs.toString();
+    const url = q ? `${EDEN_CHECKOUT_URL}?${q}` : EDEN_CHECKOUT_URL;
     return res.status(200).json({ url });
   }
 
