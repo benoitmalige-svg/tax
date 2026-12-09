@@ -107,6 +107,10 @@ footer{margin-top:56px;font-size:14px;color:#888}
 .progress{position:fixed;top:0;right:0;width:2px;height:100vh;z-index:30;background:rgba(127,127,127,.12);pointer-events:none}
 .progress i{display:block;width:100%;height:0;background:#b9b2a5;transition:height .15s linear}
 @media(max-width:420px){.buybox{gap:16px}.buybox .cover-lg{width:84px}}
+
+.vid{margin:8px 0 34px;max-width:360px}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;border:1px solid #2a2a2a}
+.vid figcaption{color:#8a857c;margin-top:8px}
 </style>
 </head>
 <body>
@@ -161,6 +165,12 @@ footer{margin-top:56px;font-size:14px;color:#888}
 
 <section class="dark endwrap" id="next"><div class="inner">
 <div class="mono kick">The idea everything grows from</div>
+<figure class="vid">
+<video id="twocosts" controls playsinline preload="none" poster="/media/identity-tax-two-costs.webp" width="720" height="1280">
+<source src="/media/identity-tax-two-costs.mp4" type="video/mp4">
+</video>
+<figcaption class="mono">Two minutes · sound on</figcaption>
+</figure>
 <p class="lead">Every single thing you do carries two costs, not one.</p>
 <div class="formula">Total Cost = Objective Cost + (Identity Cost × Time)</div>
 <dl class="costs">
@@ -244,6 +254,13 @@ footer{margin-top:56px;font-size:14px;color:#888}
   var prog=document.getElementById('prog');
   function onScroll(){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight; prog.style.height=(max>0?Math.min(100,h.scrollTop/max*100):0)+'%'; }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  var v=document.getElementById('twocosts');
+  if(v){ var sent={};
+    v.addEventListener('play',function(){ if(sent.p) return; sent.p=1; try{ window.clarity&&window.clarity('event','video_play'); }catch(_){} });
+    v.addEventListener('timeupdate',function(){ if(!sent.h && v.duration && v.currentTime/v.duration>0.5){ sent.h=1; try{ window.clarity&&window.clarity('event','video_half'); }catch(_){} } });
+    v.addEventListener('ended',function(){ try{ window.clarity&&window.clarity('event','video_complete'); }catch(_){} });
+  }
   var a=document.getElementById('amazon');
   a.addEventListener('click',function(){ try { window.clarity && window.clarity('event','amazon_click'); } catch(_){} });
 })();
