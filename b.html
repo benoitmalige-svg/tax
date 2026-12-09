@@ -74,6 +74,39 @@ footer{margin-top:56px;font-size:14px;color:#888}
 .dark ol li.act{color:#9a9a9a}
 .dark hr{border-top-color:#2a2a2a}
 .dark footer{color:#777;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+
+.after{max-width:640px;margin:0 auto;padding:0 22px 56px}
+.rest{display:inline-block;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:15px;font-weight:500;color:#1b1b1b;text-decoration:none;border:1px solid #1b1b1b;border-radius:999px;padding:10px 18px}
+.rest:hover{background:#1b1b1b;color:#fbfaf7}
+.endwrap .kick{color:#9a9a9a;margin-bottom:14px}
+.formula{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:clamp(14px,3.8vw,17px);color:#F2F0EB;border:1px solid #333;padding:16px 16px;margin:6px 0 22px;line-height:1.5}
+.costs{margin:0 0 20px;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.costs dt{color:#F2F0EB;font-weight:500;font-size:16px;margin-top:12px}
+.costs dd{margin:4px 0 0;color:#C4C4C4;font-size:15px;line-height:1.55}
+.plain{font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#F2F0EB;font-size:18px;line-height:1.5;margin:24px 0 0}
+.acts{border-top:1px solid #2a2a2a;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.act{padding:16px 0;border-bottom:1px solid #2a2a2a}
+.act .mono{color:#8a857c;margin-bottom:4px}
+.act h3{font-size:17px;font-weight:500;color:#F2F0EB;margin:0 0 4px}
+.act p{font-size:15px;line-height:1.55;color:#C4C4C4;margin:0}
+.buybox{display:flex;gap:22px;align-items:flex-start;margin-top:56px;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.buybox .cover-lg{width:110px;margin:0;flex:none}
+.buybox .price{font-size:34px;font-weight:500;letter-spacing:-.02em;color:#F2F0EB;line-height:1}
+.buybox .incl{color:#C4C4C4;font-size:14px;line-height:1.5;margin:10px 0 16px}
+.buy{display:inline-flex;gap:10px;align-items:center;background:#F2F0EB;color:#111;border:0;border-radius:999px;padding:11px 20px;font:500 15px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}
+.buy:hover{background:#fff}
+.amz{display:block;margin-top:14px;color:#C4C4C4;font-size:14px;text-decoration:none;border-bottom:1px solid #444;width:max-content;padding-bottom:2px}
+.amz:hover{color:#F2F0EB}
+.endwrap .small{margin-top:22px;font-size:13px}
+.chapters{margin-top:44px;border-top:1px solid #2a2a2a;padding-top:16px}
+.chapters summary{cursor:pointer;color:#9a9a9a;list-style:none}
+.chapters summary::-webkit-details-marker{display:none}
+.chapters summary::after{content:" +"}
+.chapters[open] summary::after{content:" −"}
+.chapters ol{margin-top:12px}
+.progress{position:fixed;top:0;right:0;width:2px;height:100vh;z-index:30;background:rgba(127,127,127,.12);pointer-events:none}
+.progress i{display:block;width:100%;height:0;background:#b9b2a5;transition:height .15s linear}
+@media(max-width:420px){.buybox{gap:16px}.buybox .cover-lg{width:84px}}
 </style>
 </head>
 <body>
@@ -90,7 +123,7 @@ footer{margin-top:56px;font-size:14px;color:#888}
 <p>That was me. I spent a decade building a company, got the life I wanted, and realized I didn't want it. This book is what I found when I took that life apart.</p>
 <p>Below is the whole introduction. If it isn't for you, you'll know in a few minutes.</p>
 </div>
-<div class="jump"><a href="#read">Read the introduction ↓</a><a href="#book">Get the book ↓</a></div>
+<div class="jump"><a href="#read">Read the introduction ↓</a><a href="#next">Get the book ↓</a></div>
 </div>
 </header>
 
@@ -124,14 +157,38 @@ footer{margin-top:56px;font-size:14px;color:#888}
 <p>The life that’s actually yours won’t be handed to you any more than the first one was. This time, you hold the pen.</p>
 </main></div>
 
-<section class="dark endwrap" id="book"><div class="inner">
+<div class="paper"><div class="after"><a class="rest" href="#next">Get the rest of the book ↓</a></div></div>
+
+<section class="dark endwrap" id="next"><div class="inner">
+<div class="mono kick">The idea everything grows from</div>
+<p class="lead">Every single thing you do carries two costs, not one.</p>
+<div class="formula">Total Cost = Objective Cost + (Identity Cost × Time)</div>
+<dl class="costs">
+<dt>Objective cost</dt><dd>What the task actually takes. The hours, the effort, the thing itself. You pay it once.</dd>
+<dt>Identity cost</dt><dd>What it takes to hold up a particular version of yourself while you do it. It runs by the hour, for as long as you keep the performance going.</dd>
+</dl>
+<p class="plain">You are not tired from your life. You're tired from the person you're being while you live it.</p>
+
+<div class="mono kick" style="margin-top:56px">Three acts. The order is the method.</div>
+<div class="acts">
+<div class="act"><div class="mono">Act one</div><h3>The Tax</h3><p>Seeing it. Why smart people stay stuck, the fourteen-year-old still at the steering wheel, and why your personality is mostly a set of decisions you never got a vote on.</p></div>
+<div class="act"><div class="mono">Act two</div><h3>The Subtraction</h3><p>Clearing it. The architecture of hiding, why functional isn't the same as alive, and how to let go of the version of you that got you here.</p></div>
+<div class="act"><div class="mono">Act three</div><h3>The Second Life</h3><p>Becoming it. Who before how, choosing your rooms, and the Double Entry Protocol, the practice I use to turn what I know into what I actually do.</p></div>
+</div>
+
+<div class="buybox" id="book">
 <img class="cover-lg" src="/img/book-hero.webp" alt="The Identity Tax by Benoît Malige">
-<p class="lead">If you want the rest, there are two ways to get it.</p>
-<button class="opt main js-buy" type="button"><b>The digital book · $29</b><span>PDF and EPUB, in your inbox now. Includes a private invitation to read Purpose, a 33-page essay I usually only share with members of Les Essais.</span></button>
-<a class="opt" href="https://a.co/d/0h1I9rbc" id="amazon"><b>The paperback · on Amazon</b><span>If you'd rather hold it.</span></a>
+<div>
+<div class="mono kick" style="margin-bottom:8px">The digital book</div>
+<div class="price">$29</div>
+<p class="incl">PDF and EPUB, in your inbox now. Includes a private invitation to read <i>Purpose</i>, a 33-page essay I usually only share with members of Les Essais.</p>
+<button class="buy js-buy" type="button">Get the book <span>→</span></button>
+<a class="amz" href="https://a.co/d/0h1I9rbc" id="amazon">Or the paperback on Amazon ↗</a>
+</div>
+</div>
 <p class="small">If Act One doesn't land for you, reply to any of my emails and I'll refund the digital copy.</p>
-<hr>
-<h2>What's in it</h2>
+
+<details class="chapters"><summary class="mono">All 28 chapters</summary>
 <ol>
 <li class="act">Act One: The Tax</li>
 <li>Why Smart People Stay Stuck</li>
@@ -165,8 +222,10 @@ footer{margin-top:56px;font-size:14px;color:#888}
 <li>The Problem You Can’t Solve</li>
 <li>An Identity Worth Keeping Is One the Past Cannot Prove</li>
 </ol>
+</details>
 <footer>— Benoît · <a href="https://www.benoitmalige.com/">benoitmalige.com</a></footer>
 </div></section>
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
 <script>
 (function(){
   document.querySelectorAll('.js-buy').forEach(function(b){
@@ -181,6 +240,10 @@ footer{margin-top:56px;font-size:14px;color:#888}
       } catch(err){ alert('Checkout is temporarily unavailable. Please try again.'); b.innerHTML=orig; delete b.dataset.loading; }
     });
   });
+
+  var prog=document.getElementById('prog');
+  function onScroll(){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight; prog.style.height=(max>0?Math.min(100,h.scrollTop/max*100):0)+'%'; }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   var a=document.getElementById('amazon');
   a.addEventListener('click',function(){ try { window.clarity && window.clarity('event','amazon_click'); } catch(_){} });
 })();
