@@ -111,6 +111,10 @@ footer{margin-top:56px;font-size:14px;color:#888}
 .vid{margin:8px 0 34px;max-width:360px}
 .vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;border:1px solid #2a2a2a}
 .vid figcaption{color:#8a857c;margin-top:8px}
+
+.vwrap{position:relative}
+.unmute{position:absolute;left:12px;bottom:12px;background:rgba(17,17,17,.78);color:#F2F0EB;border:1px solid rgba(242,240,235,.35);border-radius:999px;padding:8px 14px;font:500 13px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
+.unmute[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -166,10 +170,13 @@ footer{margin-top:56px;font-size:14px;color:#888}
 <section class="dark endwrap" id="next"><div class="inner">
 <div class="mono kick">The idea everything grows from</div>
 <figure class="vid">
-<video id="twocosts" controls playsinline preload="none" poster="/media/identity-tax-two-costs.webp" width="720" height="1280">
+<div class="vwrap">
+<video id="twocosts" muted playsinline preload="none" poster="/media/identity-tax-two-costs.webp" width="720" height="1280">
 <source src="/media/identity-tax-two-costs.mp4" type="video/mp4">
 </video>
-<figcaption class="mono">Two minutes · sound on</figcaption>
+<button class="unmute" id="unmute" type="button">Tap for sound</button>
+</div>
+<figcaption class="mono">Two minutes</figcaption>
 </figure>
 <p class="lead">Every single thing you do carries two costs, not one.</p>
 <div class="formula">Total Cost = Objective Cost + (Identity Cost × Time)</div>
@@ -255,8 +262,27 @@ footer{margin-top:56px;font-size:14px;color:#888}
   function onScroll(){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight; prog.style.height=(max>0?Math.min(100,h.scrollTop/max*100):0)+'%'; }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
-  var v=document.getElementById('twocosts');
-  if(v){ var sent={};
+  var v=document.getElementById('twocosts'), um=document.getElementById('unmute');
+  if(v){
+    // Starts on its own (muted, browsers don't allow sound without a tap) when it scrolls into view,
+    // pauses when it leaves. Tapping turns the sound on and starts it from the beginning.
+    var userControlled=false;
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        var e=es[0];
+        if(e.isIntersecting && e.intersectionRatio>=0.5){ if(v.paused && !v.ended && !(userControlled && !v.muted && v.dataset.userPaused)){ v.preload='auto'; var p=v.play(); if(p&&p.catch) p.catch(function(){}); } }
+        else if(!v.paused){ v._auto=true; v.pause(); }
+      },{threshold:[0,0.5]}).observe(v);
+    }
+    um.addEventListener('click',function(){
+      userControlled=true; v.muted=false; v.currentTime=0; v.controls=true; um.hidden=true;
+      var p=v.play(); if(p&&p.catch) p.catch(function(){});
+      try{ window.clarity&&window.clarity('event','video_sound_on'); }catch(_){}
+    });
+    v.addEventListener('pause',function(){ if(v._auto){ v._auto=false; return; } if(userControlled && !v.muted) v.dataset.userPaused='1'; });
+    v.addEventListener('play',function(){ delete v.dataset.userPaused; });
+    v.addEventListener('ended',function(){ um.hidden=true; v.controls=true; });
+    var sent={};
     v.addEventListener('play',function(){ if(sent.p) return; sent.p=1; try{ window.clarity&&window.clarity('event','video_play'); }catch(_){} });
     v.addEventListener('timeupdate',function(){ if(!sent.h && v.duration && v.currentTime/v.duration>0.5){ sent.h=1; try{ window.clarity&&window.clarity('event','video_half'); }catch(_){} } });
     v.addEventListener('ended',function(){ try{ window.clarity&&window.clarity('event','video_complete'); }catch(_){} });
