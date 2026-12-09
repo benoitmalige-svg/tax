@@ -235,7 +235,7 @@ footer{margin-top:56px;font-size:14px;color:#888}
       b.dataset.loading='1'; var orig=b.innerHTML; b.innerHTML='<b>Loading…</b>';
       try { window.clarity && window.clarity('event','buy_click'); } catch(_){}
       try {
-        var r=await fetch('/api/create-checkout-session-book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({variant:'b'})});
+        var r=await fetch('/api/create-checkout-session-book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({variant:'b', source:(new URLSearchParams(location.search).get('utm_source')||'')})});
         var d=await r.json(); if(!r.ok||!d.url) throw new Error('x'); location.assign(d.url);
       } catch(err){ alert('Checkout is temporarily unavailable. Please try again.'); b.innerHTML=orig; delete b.dataset.loading; }
     });
