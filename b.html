@@ -104,8 +104,10 @@ footer{margin-top:56px;font-size:14px;color:#888}
 .chapters summary::after{content:" +"}
 .chapters[open] summary::after{content:" −"}
 .chapters ol{margin-top:12px}
-.progress{position:fixed;top:0;right:0;width:2px;height:100vh;z-index:30;background:rgba(127,127,127,.12);pointer-events:none}
-.progress i{display:block;width:100%;height:0;background:#b9b2a5;transition:height .15s linear}
+.progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:30;background:rgba(127,127,127,.18);pointer-events:none}
+.progress i{display:block;height:100%;width:0;background:#c8753f;transition:width .12s linear}
+.left{position:fixed;top:12px;right:12px;z-index:30;background:rgba(17,17,17,.82);color:#F2F0EB;border-radius:999px;padding:5px 10px;font-size:10px;opacity:0;transition:opacity .3s;pointer-events:none}
+.left.on{opacity:1}
 @media(max-width:420px){.buybox{gap:16px}.buybox .cover-lg{width:84px}}
 
 .vid{margin:8px 0 34px;max-width:360px}
@@ -129,14 +131,14 @@ footer{margin-top:56px;font-size:14px;color:#888}
 <p>I wrote a book.</p>
 <p>It's probably useful to you if you've done well. You built a business, or you run one, or you sold one. You made the money. You did the things you were told would make you feel like you'd figured it out. And at some point you looked at all of it and something in you said: wait. This is it?</p>
 <p>That was me. I spent a decade building a company, got the life I wanted, and realized I didn't want it. This book is what I found when I took that life apart.</p>
-<p>Below is the whole introduction. If it isn't for you, you'll know in a few minutes.</p>
+<p>Instead of asking for your email in exchange for a download, I put the whole introduction right here. It explains why I wrote the book, the idea at the center of it, and whether it's for you. It takes about seven minutes to read.</p>
 </div>
-<div class="jump"><a href="#read">Read the introduction ↓</a><a href="#next">Get the book ↓</a></div>
+<div class="jump"><a href="#read">Read the introduction · 7 min ↓</a><a href="#next">Get the book ↓</a></div>
 </div>
 </header>
 
 <div class="paper"><main id="read">
-<h2>Introduction</h2>
+<h2>Introduction · 7 min read</h2>
 <p>There’s a moment you don’t talk about.</p>
 <p>It comes right after something good. The deal closes. The house is yours. The title lands. The thing you chased for a decade finally has your name on it. Everyone’s happy for you, and you’re standing there waiting to feel it, the arrival, the finally, and it doesn’t come. There’s just a small voice behind your ribs, asking something you shove back down as fast as it surfaces.</p>
 <p class="beat">Is this it?</p>
@@ -242,7 +244,7 @@ footer{margin-top:56px;font-size:14px;color:#888}
 </details>
 <footer>— Benoît · <a href="https://www.benoitmalige.com/">benoitmalige.com</a></footer>
 </div></section>
-<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+<div class="progress" aria-hidden="true"><i id="prog"></i></div><div class="left mono" id="left" aria-hidden="true"></div>
 <script>
 (function(){
   document.querySelectorAll('.js-buy').forEach(function(b){
@@ -258,9 +260,18 @@ footer{margin-top:56px;font-size:14px;color:#888}
     });
   });
 
-  var prog=document.getElementById('prog');
-  function onScroll(){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight; prog.style.height=(max>0?Math.min(100,h.scrollTop/max*100):0)+'%'; }
-  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  // Reading progress through the introduction: a bar across the top and the minutes left.
+  var prog=document.getElementById('prog'), left=document.getElementById('left'), rd=document.getElementById('read'), TOTAL_MIN=7;
+  function onScroll(){
+    var r=rd.getBoundingClientRect(), vh=window.innerHeight;
+    var span=r.height-vh*0.6, done=Math.max(0,Math.min(1,(vh*0.4-r.top)/span));
+    prog.style.width=(done*100)+'%';
+    var inIntro=r.top<vh*0.3 && r.bottom>vh*0.7;
+    var mins=Math.max(1,Math.ceil(TOTAL_MIN*(1-done)));
+    left.textContent= done>0.97 ? 'Done' : (mins+' min left');
+    left.classList.toggle('on', inIntro);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); onScroll();
 
   var v=document.getElementById('twocosts'), um=document.getElementById('unmute');
   if(v){
