@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Identity Tax by Benoit Malige | Read the introduction</title>
-<meta name="description" content="I wrote a book. Here's the whole introduction.">
+<meta name="description" content="For people who made it and still feel off. Three years of studying my own behavior after success, in under 200 pages. Read the introduction free.">
 <link rel="canonical" href="https://identity-tax.benoitmalige.com/">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="book">
@@ -108,6 +108,21 @@ footer{margin-top:56px;font-size:14px;color:#888}
 .progress.off{opacity:0}
 .progress i{display:block;height:100%;width:0;background:#111;transition:width .12s linear}
 @media(max-width:420px){.buybox{gap:16px}.buybox .cover-lg{width:84px}}
+.top .sub i{font-style:italic;color:#C4C4C4}
+.cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:28px}
+.cta .buy{padding:14px 24px;font-size:16px}
+.startread{color:#C4C4C4;text-decoration:none;border-bottom:1px solid #444;padding-bottom:3px;font-size:15px}
+.startread:hover{color:#F2F0EB}
+.refund{color:#8a857c;font-size:13px;margin:16px 0 0}
+.dark-btn{background:#1b1b1b;color:#fbfaf7}
+.dark-btn:hover{background:#000}
+.after{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.seeinside{font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:15px;color:#555;text-decoration:none;border-bottom:1px solid #ccc;padding-bottom:2px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#111;color:#F2F0EB;font:14px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;border-top:1px solid #2a2a2a;transform:translateY(110%);transition:transform .25s}
+.sticky b{font-weight:500}
+.sticky .buy{padding:9px 16px;font-size:14px}
+.sticky.on{transform:none}
+@media(max-width:760px){.sticky{display:flex}}
 
 .vid{margin:8px 0 34px;max-width:360px}
 .vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;border:1px solid #2a2a2a}
@@ -123,16 +138,18 @@ footer{margin-top:56px;font-size:14px;color:#888}
 <div class="top">
 <nav><a class="home" href="https://www.benoitmalige.com/">Benoît Malige</a><a class="mono" href="https://www.benoitmalige.com/">benoitmalige.com</a></nav>
 <div class="faces"><img class="portrait" src="https://me.benoitmalige.com/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg" alt="Benoît Malige" width="112" height="112"><img class="cover-sm" src="/img/book-hero.webp" alt="The Identity Tax, book cover"></div>
-<div class="mono" style="color:#9a9a9a">A book by Benoît Malige</div>
-<h1>The Identity Tax</h1>
-<p class="sub">How to stop paying for a self you never chose.</p>
+<div class="mono" style="color:#9a9a9a">For people who made it and still feel off</div>
+<h1>You built the life. Why doesn't it feel like yours?</h1>
+<p class="sub"><i>The Identity Tax</i> is three years of studying my own behavior after success, in under 200 pages.</p>
 <div class="note">
-<p>I wrote a book.</p>
-<p>It's probably useful to you if you've done well. You built a business, or you run one, or you sold one. You made the money. You did the things you were told would make you feel like you'd figured it out. And at some point you looked at all of it and something in you said: wait. This is it?</p>
-<p>That was me. I spent a decade building a company, got the life I wanted, and realized I didn't want it. This book is what I found when I took that life apart.</p>
-<p>Instead of asking for your email in exchange for a download, I put the whole introduction right here. It explains why I wrote the book, the idea at the center of it, and whether it's for you. It takes about seven minutes to read.</p>
+<p>I spent a decade building a company, got the life I wanted, and realized I didn't want it. This book is what I found when I took that life apart.</p>
+<p>The whole introduction is below, free. Seven minutes. If it lands, the rest is $29.</p>
 </div>
-<div class="jump"><a href="#read">Read the introduction · 7 min ↓</a><a href="#next">Get the book ↓</a></div>
+<div class="cta">
+<button class="buy js-buy" type="button" data-where="hero">Get the book · $29 <span>→</span></button>
+<a class="startread" href="#read">Start reading ↓</a>
+</div>
+<p class="refund">If Act One doesn't land for you, reply to any of my emails and I'll refund you.</p>
 </div>
 </header>
 
@@ -166,7 +183,7 @@ footer{margin-top:56px;font-size:14px;color:#888}
 <p>The life that’s actually yours won’t be handed to you any more than the first one was. This time, you hold the pen.</p>
 </main></div>
 
-<div class="paper"><div class="after"><a class="rest" href="#next">Get the rest of the book ↓</a></div></div>
+<div class="paper"><div class="after"><button class="buy dark-btn js-buy" type="button" data-where="mid">Get the rest of the book · $29 <span>→</span></button><a class="seeinside" href="#next">or see what's inside first ↓</a></div></div>
 
 <section class="dark endwrap" id="next"><div class="inner">
 <div class="mono kick">The idea everything grows from</div>
@@ -200,7 +217,7 @@ footer{margin-top:56px;font-size:14px;color:#888}
 <div class="mono kick" style="margin-bottom:8px">The digital book</div>
 <div class="price">$29</div>
 <p class="incl">PDF and EPUB, in your inbox now. Includes a private invitation to read <i>Purpose</i>, a 33-page essay I usually only share with members of Les Essais.</p>
-<button class="buy js-buy" type="button">Get the book <span>→</span></button>
+<button class="buy js-buy" type="button" data-where="end">Get the book <span>→</span></button>
 <a class="amz" href="https://a.co/d/0h1I9rbc" id="amazon">Or the paperback on Amazon ↗</a>
 </div>
 </div>
@@ -244,6 +261,7 @@ footer{margin-top:56px;font-size:14px;color:#888}
 <footer>— Benoît · <a href="https://www.benoitmalige.com/">benoitmalige.com</a></footer>
 </div></section>
 <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+<div class="sticky" id="sticky" aria-hidden="true"><span><b>The Identity Tax</b> · $29</span><button class="buy js-buy" type="button" data-where="sticky" tabindex="-1">Get it <span>→</span></button></div>
 <script>
 (function(){
   document.querySelectorAll('.js-buy').forEach(function(b){
@@ -251,9 +269,9 @@ footer{margin-top:56px;font-size:14px;color:#888}
       e.preventDefault();
       if (b.dataset.loading) return;
       b.dataset.loading='1'; var orig=b.innerHTML; b.innerHTML='<b>Loading…</b>';
-      try { window.clarity && window.clarity('event','buy_click'); } catch(_){}
+      try { window.clarity && window.clarity('event','buy_click'); window.clarity && window.clarity('event','buy_click_'+(b.dataset.where||'x')); } catch(_){}
       try {
-        var r=await fetch('/api/create-checkout-session-book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({variant:'b', source:(new URLSearchParams(location.search).get('utm_source')||'')})});
+        var r=await fetch('/api/create-checkout-session-book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({variant:'b', where:(b.dataset.where||''), source:(new URLSearchParams(location.search).get('utm_source')||'')})});
         var d=await r.json(); if(!r.ok||!d.url) throw new Error('x'); location.assign(d.url);
       } catch(err){ alert('Checkout is temporarily unavailable. Please try again.'); b.innerHTML=orig; delete b.dataset.loading; }
     });
@@ -267,6 +285,14 @@ footer{margin-top:56px;font-size:14px;color:#888}
     prog.style.width=(done*100)+'%';
     bar.classList.toggle('off', r.bottom<0 || r.top>vh);
   }
+    var st=document.getElementById('sticky'), bx=document.getElementById('book'), hero=document.querySelector('.cta');
+  function onSticky(){
+    var vh=window.innerHeight, h=hero.getBoundingClientRect(), b=bx.getBoundingClientRect();
+    var show = h.bottom<0 && b.top>vh;
+    st.classList.toggle('on',show); st.setAttribute('aria-hidden',show?'false':'true');
+    st.querySelector('button').tabIndex = show?0:-1;
+  }
+  window.addEventListener('scroll',onSticky,{passive:true}); window.addEventListener('resize',onSticky); onSticky();
   window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); onScroll();
 
   var v=document.getElementById('twocosts'), um=document.getElementById('unmute');
