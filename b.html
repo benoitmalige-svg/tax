@@ -210,21 +210,53 @@ footer{margin-top:56px;font-size:14px;color:#888}
 .whilelead{color:#D9D6CF;font:17px/1.6 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;margin:6px 0 0}
 body.won .buybox,body.won .small{display:none}
 @media(max-width:480px){.stage{--s:78px}}
+/* One screen on phones: no repeated name, smaller photo/cover, compact die and form */
+.top{padding-top:26px}
+.faces{gap:12px;margin-bottom:18px}
+.portrait{width:72px;height:72px}
+.cover-sm{width:50px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6))}
+.top h1{margin-top:0}
+.top .note p:first-child{font-size:18px}
+.stage{margin:14px 0 6px}
+@media(max-width:480px){
+  .top{padding:18px 20px 40px}
+  .faces{margin-bottom:14px}
+  .top h1{font-size:31px;line-height:1.06;margin-bottom:10px}
+  .top .note p{font-size:16px;line-height:1.5;margin:0 0 8px}
+  .top .note p:first-child{font-size:16px;font-weight:500}
+  .stage{--s:54px;width:120px;height:92px;margin:10px 0 6px}
+  .rollform{flex-direction:row}
+  .rollform input[type=email]{padding:13px 12px;font-size:16px}
+  .rollform button{padding:0 14px;font-size:14px}
+  .rules{margin-top:8px;font-size:12px}
+  .result .r1{font-size:21px;margin-bottom:10px}
+  .result p{font-size:16px;margin-bottom:6px}
+}
+.playrow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:2px 0 14px}
+.playtxt{flex:1;min-width:0}
+.playtxt p:first-child{color:#D9D6CF!important;font-size:17px!important;font-weight:400!important}
+.playrow .stage{flex:none;margin:0}
+@media(max-width:480px){
+  .playrow{gap:10px;margin:0 0 12px}
+  .playtxt p,.playtxt p:first-child{font-size:16px!important}
+  .playrow .stage{--s:52px;width:104px;height:96px}
+}
 </style>
 </head>
 <body>
 <header class="dark">
 <div class="top">
-<nav><a class="home" href="https://www.benoitmalige.com/">Benoît Malige</a><a class="mono" href="https://www.benoitmalige.com/">benoitmalige.com</a></nav>
 <div class="faces"><img class="portrait" src="https://me.benoitmalige.com/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg" alt="Benoît Malige" width="112" height="112"><img class="cover-sm" src="/img/book-hero.webp" alt="The Identity Tax, book cover"></div>
-<div class="mono" style="color:#9a9a9a">The Identity Tax · a book by Benoît Malige</div>
 <h1>Smart enough to understand everything. Still losing to your own brain.</h1>
 <div class="note">
 <p>Enter your email below and I'll send you the introduction and the first chapter of <em>The Identity Tax</em>.</p>
-<p>But let's make this a little more interesting.</p>
-<p class="six">Roll a six and I'll send you the entire book.</p>
 </div>
 <div class="game" id="game">
+<div class="playrow">
+<div class="playtxt note">
+<p>But let's make this a little more interesting.</p>
+<p class="six">Roll a six and I'll send you the entire book for free.</p>
+</div>
 <div class="stage" id="stage" aria-hidden="true">
 <div class="dshadow" id="dshadow"></div>
 <div class="dlift" id="dlift"><div class="dtilt"><div class="cube" id="cube">
@@ -236,6 +268,7 @@ body.won .buybox,body.won .small{display:none}
 <div class="face" data-n="5"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><s></s></div>
 <div class="face" data-n="6"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><s></s></div>
 </div></div></div>
+</div>
 </div>
 <form class="rollform cta" id="rollform" novalidate>
 <input type="email" name="email" placeholder="Your email" required aria-label="Your email" autocomplete="email">
@@ -355,7 +388,7 @@ body.won .buybox,body.won .small{display:none}
   var D=Math.PI/180;
   function draw(h){ // h = height above the table, 0..1
     cube.style.transform='rotateX('+ang.x+'deg) rotateY('+ang.y+'deg) rotateZ('+ang.z+'deg)';
-    lift.style.transform='translateY('+(-h*44)+'px)';
+    lift.style.transform='translateY('+(-h*lift.offsetWidth*0.55)+'px)';
     shadow.style.transform='scale('+(1-h*0.45)+')'; shadow.style.opacity=String(1-h*0.6);
     faces.forEach(function(f){ // light follows the rotation
       var n=NORM[f.getAttribute('data-n')];
@@ -407,7 +440,8 @@ body.won .buybox,body.won .small{display:none}
   function esc(t){return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
   function show(lines){
     res.innerHTML=lines.map(function(l,i){ return '<p class="'+(i===0?'r1':(l==='Stay curious.'?'sig':''))+'">'+esc(l)+'</p>'; }).join('');
-    res.hidden=false; requestAnimationFrame(function(){ requestAnimationFrame(function(){ res.classList.add('show'); }); });
+    res.hidden=false; requestAnimationFrame(function(){ requestAnimationFrame(function(){ res.classList.add('show');
+      var rb=res.getBoundingClientRect(); if(rb.bottom>window.innerHeight-12){ window.scrollBy({top:rb.bottom-window.innerHeight+28, behavior: reduce?'auto':'smooth'}); } }); });
   }
   document.getElementById('stage').addEventListener('click',function(){ if(!form.hidden) form.email.focus(); });
   var busy=false;
@@ -450,7 +484,8 @@ body.won .buybox,body.won .small{display:none}
     }
     document.body.classList.add(win?'won':'played');
     document.getElementById('whilekick').textContent='While it lands in your inbox';
-    document.getElementById('whilelead').textContent='Here’s the idea the whole book grows from. Two minutes.';
+    document.getElementById('whilelead').textContent='Here’s the premise behind the book. Two minutes.';
+    setTimeout(function(){ var nx=document.getElementById('next'); if(nx){ nx.scrollIntoView({behavior: reduce?'auto':'smooth', block:'start'}); } }, 4000);
     try{ window.clarity && window.clarity('event', win?'roll_win':'roll_lose'); if(!data.already){ window.clarity('event','chapter1_signup'); } }catch(_){}
   });
     var st=document.getElementById('sticky'), bx=document.getElementById('book'), hero=document.querySelector('.cta');
