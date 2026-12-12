@@ -1,6 +1,19 @@
 {
   "redirects": [
-    { "source": "/reader", "destination": "/#offer", "permanent": false },
-    { "source": "/reader.html", "destination": "/#offer", "permanent": false }
+    {
+      "source": "/reader",
+      "destination": "/#offer",
+      "permanent": false
+    },
+    {
+      "source": "/reader.html",
+      "destination": "/#offer",
+      "permanent": false
+    },
+    {
+      "source": "/fb",
+      "destination": "/?v=b&utm_source=facebook",
+      "permanent": false
+    }
   ]
 }
