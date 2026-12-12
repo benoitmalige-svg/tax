@@ -16,6 +16,8 @@ import crypto from 'node:crypto';
 import { addContact, getContact, setFields, startAutomation, grantAccess } from './_eden.js';
 
 const ROLL_AUTOMATION = '364935e5-da82-49de-a832-030a452e7ff0';
+// "Die winners": a personal "You actually won" right away, then "How far did you get?" a week later.
+const WINNER_AUTOMATION = '22e2d5dc-b411-44ee-aeb1-68ad80085740';
 const IDENTITY_TAX_EDEN_PRODUCT = process.env.EDEN_PRODUCT_IDENTITY_TAX || '632892ce-94e6-401c-a7cc-f177e1d15183';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -63,6 +65,8 @@ export default async function handler(req, res) {
     await addContact(email);
     if (roll === 6) {
       await grantAccess(email, IDENTITY_TAX_EDEN_PRODUCT, { sendEmail: true });
+      // The book is delivered; the personal note must never block it.
+      try { await startAutomation(WINNER_AUTOMATION, email); } catch (err) { console.error('roll: winner note failed', email, err); }
     } else {
       await startAutomation(ROLL_AUTOMATION, email);
     }
