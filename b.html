@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Identity Tax by Benoit Malige | Read the introduction</title>
-<meta name="description" content="Successful on paper. Hollow underneath. The Identity Tax by Benoît Malige. Read the whole introduction free.">
+<title>The Identity Tax by Benoit Malige | The introduction, free</title>
+<meta name="description" content="Smart enough to understand everything. Still losing to your own brain. The introduction and first two chapters of The Identity Tax, free.">
 <link rel="canonical" href="https://identity-tax.benoitmalige.com/">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="book">
@@ -157,6 +157,34 @@ footer{margin-top:56px;font-size:14px;color:#888}
 .top .orbuy{color:#8a857c;font-size:14px;margin:18px 0 0}
 .linkbuy{background:none;border:0;padding:0;color:#C4C4C4;font:inherit;border-bottom:1px solid #444;cursor:pointer}
 .linkbuy:hover{color:#F2F0EB}
+.game{margin-top:30px}
+.die{width:76px;height:76px;border-radius:14px;background:#F2F0EB;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:11px;gap:2px;margin:0 0 20px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.die i{display:block;width:13px;height:13px;border-radius:50%;background:#111;margin:auto;opacity:0;transition:opacity .08s}
+.die[data-face="1"] i:nth-child(5),
+.die[data-face="2"] i:nth-child(1),.die[data-face="2"] i:nth-child(9),
+.die[data-face="3"] i:nth-child(1),.die[data-face="3"] i:nth-child(5),.die[data-face="3"] i:nth-child(9),
+.die[data-face="4"] i:nth-child(1),.die[data-face="4"] i:nth-child(3),.die[data-face="4"] i:nth-child(7),.die[data-face="4"] i:nth-child(9),
+.die[data-face="5"] i:nth-child(1),.die[data-face="5"] i:nth-child(3),.die[data-face="5"] i:nth-child(5),.die[data-face="5"] i:nth-child(7),.die[data-face="5"] i:nth-child(9),
+.die[data-face="6"] i:nth-child(1),.die[data-face="6"] i:nth-child(3),.die[data-face="6"] i:nth-child(4),.die[data-face="6"] i:nth-child(6),.die[data-face="6"] i:nth-child(7),.die[data-face="6"] i:nth-child(9){opacity:1}
+.die.rolling{animation:tumble .36s linear infinite}
+.die.landed{animation:land .35s ease-out}
+@keyframes tumble{0%{transform:rotate(0)}25%{transform:rotate(90deg) translateY(-6px)}50%{transform:rotate(180deg)}75%{transform:rotate(270deg) translateY(-6px)}100%{transform:rotate(360deg)}}
+@keyframes land{0%{transform:scale(1.15)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.die.rolling,.die.landed{animation:none}}
+.rollform{display:flex;max-width:460px;border:1px solid #F2F0EB;margin:0;gap:0}
+.rollform input[type=email]{flex:1;min-width:0;border:0;background:transparent;padding:15px 16px;font:16px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#F2F0EB}
+.rollform input:focus{outline:none}
+.rollform button{border:0;background:#F2F0EB;color:#111;padding:0 20px;font:500 15px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.rollform .hp{position:absolute;left:-9999px}
+.rollform[hidden],.rules[hidden]{display:none}
+.rollform.cta{flex-wrap:nowrap;align-items:stretch;gap:0;margin-top:0}
+.rollform.cta input[type=email]{width:100%}
+@media(max-width:480px){.rollform{flex-direction:column}.rollform button{padding:14px 18px}}
+.rules{color:#8a857c;font-size:13px;line-height:1.5;margin:12px 0 0;max-width:460px}
+.result .rbig{color:#F2F0EB;font-size:24px;font-weight:500;letter-spacing:-.01em;margin:0 0 8px}
+.result .rsmall{color:#C4C4C4;font-size:16px;line-height:1.55;margin:0}
+.whilelead{color:#D9D6CF;font:17px/1.6 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;margin:6px 0 0}
+body.won .buybox,body.won .small{display:none}
 </style>
 </head>
 <body>
@@ -165,11 +193,30 @@ footer{margin-top:56px;font-size:14px;color:#888}
 <nav><a class="home" href="https://www.benoitmalige.com/">Benoît Malige</a><a class="mono" href="https://www.benoitmalige.com/">benoitmalige.com</a></nav>
 <div class="faces"><img class="portrait" src="https://me.benoitmalige.com/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg" alt="Benoît Malige" width="112" height="112"><img class="cover-sm" src="/img/book-hero.webp" alt="The Identity Tax, book cover"></div>
 <div class="mono" style="color:#9a9a9a">The Identity Tax · a book by Benoît Malige</div>
-<h1>You can be genuinely wrong about who you are and never find out.</h1>
+<h1>Smart enough to understand everything. Still losing to your own brain.</h1>
 <div class="note">
-<p>That's what the video was about. It's also the first chapter of my book, <em>Why Smart People Stay Stuck</em>.</p>
-<p>Here's the idea the whole book grows from. Two minutes.</p>
+<p>You came for the introduction. I'll send it, with the first two chapters: <em>Why Smart People Stay Stuck</em> and <em>You Are Not a Noun</em>.</p>
+<p>And roll the die while you're here. Roll a 6 and I'll send you the whole book instead.</p>
 </div>
+<div class="game" id="game">
+<div class="die" id="die" data-face="6" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<form class="rollform cta" id="rollform" novalidate>
+<input type="email" name="email" placeholder="Your email" required aria-label="Your email" autocomplete="email">
+<input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit">Roll the die</button>
+</form>
+<p class="rules" id="rules">Everyone gets the introduction and Chapters 1 and 2. One in six gets all 28 chapters. One roll per email. Unsubscribe anytime.</p>
+<div class="result" id="result" hidden>
+<p class="rbig" id="rbig"></p>
+<p class="rsmall" id="rsmall"></p>
+</div>
+</div>
+</div>
+</header>
+
+<section class="dark endwrap" id="next"><div class="inner">
+<div class="mono kick" id="whilekick">The idea everything grows from</div>
+<p class="whilelead" id="whilelead">Here it is in two minutes.</p>
 <figure class="vid">
 <div class="vwrap">
 <video id="twocosts" muted playsinline preload="none" poster="/media/identity-tax-two-costs.webp" width="720" height="1280">
@@ -177,70 +224,8 @@ footer{margin-top:56px;font-size:14px;color:#888}
 </video>
 <button class="unmute" id="unmute" type="button">Tap for sound</button>
 </div>
-<figcaption class="mono">Two minutes</figcaption>
+<figcaption class="mono">Two minutes · tap for sound</figcaption>
 </figure>
-<div class="cta">
-<a class="readbtn" href="#read">Read the introduction ↓</a>
-</div>
-<p class="free">Free. No email needed. Seven minutes.</p>
-<p class="orbuy">Or <button class="linkbuy js-buy" type="button" data-where="hero">get the whole book · $29 →</button></p>
-<div class="ch1 ch1top" id="ch1top">
-<p class="ch1-ask">Want Chapter 1 too? I'll send it to your inbox.</p>
-<form class="ch1-form" novalidate>
-<input type="email" name="email" placeholder="Your email" required aria-label="Your email" autocomplete="email">
-<input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button type="submit">Send me Chapter 1</button>
-</form>
-<p class="ch1-note">Free · About 8 minutes to read · Unsubscribe anytime</p>
-</div>
-<p class="refund">If Act One doesn't land for you, reply to any of my emails and I'll refund you.</p>
-</div>
-</header>
-
-<div class="paper"><main id="read">
-<h2>Introduction · 7 min read</h2>
-<p>There’s a moment you don’t talk about.</p>
-<p>It comes right after something good. The deal closes. The house is yours. The title lands. The thing you chased for a decade finally has your name on it. Everyone’s happy for you, and you’re standing there waiting to feel it, the arrival, the finally, and it doesn’t come. There’s just a small voice behind your ribs, asking something you shove back down as fast as it surfaces.</p>
-<p class="beat">Is this it?</p>
-<p>You did everything right. That’s what makes it unspeakable. You can’t complain, because from the outside it’s a win. You built the life you were supposed to want. And some part of you, usually late at night, knows it doesn’t fit, and hasn’t for a long time.</p>
-<p>You are going to die. So am I. And most people spend their lives being strangely careful about their time in exactly the wrong direction. There is no creature on earth more protective of its hours than a person who is wasting their life. They guard the calendar. They resent interruptions. They complain that the years are moving too fast, all while handing those years over, one after another, to a life they have no real desire to be living. That’s the strange cruelty of being conscious. You can understand that your time is disappearing, watch it disappear, and still move through your days as though there will always be more, as though somewhere deep down you’ve confused knowing about death with being exempt from it.</p>
-<p class="beat">Time collects you anyway.</p>
-<p>Most people don’t die at the end of their lives. They die somewhere in the middle. The burial just happens later.</p>
-<p>That hollow feeling after the win, the is this it, is the sensation of someone already half-buried in a life that was never theirs, and knows it. That is what’s actually at stake. Not feeling better for an afternoon. Not reaching the end and finding the only word that fits is regret. Not dying as someone you were only ever pretending to be.</p>
-<p>Nothing in this book depends on the year you’re reading it. Tools change, technology changes, the surface of the world changes by the week. The thing this book is about does not. Being a conscious creature, handed one short life, maybe a hundred years and usually less, and left with the strange job of not wasting it, has been true since the first human sat up and wondered what they were doing here. It will be true long after all of you and I are gone. It’s about being human, and being human comes with an expiration date. That’s the only fact that really matters here, and it is never going out of date.</p>
-<p>This book isn’t for someone at the start of their life, full of potential, needing a push. You already spent your potential. You cashed it. You don’t need another pep talk about who you could become. You need to understand why who you did become feels like a coat that belongs to someone else.</p>
-<p>It isn’t for someone hunting for a hack, a five-step morning routine, one more system to bolt onto the life they already have. You have systems. You have discipline. You’ve proven that a hundred times. One more thing to add is the last thing you need.</p>
-<p>And it isn’t for someone who wants to feel good for an afternoon. Reading this honestly is going to cost you something. If you want comfort, there are gentler books, and I mean that without any contempt. This one is a mirror, and mirrors don’t flatter.</p>
-<p>The most celebrated idea of the last twenty years is that you become a new person by adding the right habits. Stack enough good ones, subtract enough bad ones, and a new you assembles itself. It’s a fine idea, as far as it goes. Millions of people tried it. The books sold by the truckload. And the readers are still tired, still stuck, still waking up as the same person with a slightly better morning routine, because the whole thing is aimed at the wrong layer. You cannot habit your way out of being someone you were never meant to be. You just get more disciplined at performing them.</p>
-<p>This book goes the other way. It’s about subtraction. About how much of what’s exhausting you was never yours to carry in the first place, and what happens when you finally set it down.</p>
-<p>That tiredness you can’t explain, the kind no weekend fixes, the kind you’ve renamed “burnout” or “getting older” or “just how I am,” has a cause. You are not tired from your life. You’re tired from performing it. Every day you hold up a version of yourself that a younger, frightened you built, for reasons that made sense at the time, and holding it up costs. By the hour. For years. There’s a name for that cost, and a way to measure it, and once you can read the bill you’ve been paying your whole adult life, you can stop paying it. Learning to read that bill is most of what this book does.</p>
-<p>There’s an order to it, and the order matters, so don’t skip.</p>
-<p>You can’t rebuild a life before you clear the old one. You can’t clear it before you can see it. And you can’t see it without the right instrument, because the thing running you stays invisible until someone hands you a way to measure it. So we go in sequence. The order is the method. Skip ahead and you’ll do what you’ve always done, lay the answer on top of the problem, and wonder why nothing holds.</p>
-<p>And since we’re being honest about what kind of book this is, one more thing. I’m going to talk about the brain and the body in here, and I want you to treat all of it as a model, not a map. I didn’t build it in a lab. I built it from watching myself closely and noticing the same patterns repeat in everyone around me, and I kept whatever held up when I actually used it. So somewhere out there is a person who won’t believe a word of it until they’ve found the study on ResearchGate with the right people’s names on it. If that’s you, godspeed, and I’ll see you on the other side of it. The only test I ever ran was whether it changed something real. Use what works, leave the rest, and don’t let the fact-check get in the way of the point.</p>
-<p>Along the way I’m going to name things you’ve felt for years and never had words for. That isn’t your failure. Nobody gave you the words. You were handed a life and a vocabulary that only describes its surface, so the real thing, the one underneath the good job and the nice house, stayed fog. This book drags it into language, piece by piece. Being named is a strange feeling, relief and exposure at the same time. That’s how you’ll know it’s true.</p>
-<p>But naming it was never the point. The point is agency.</p>
-<p>Almost everything about who you are right now was decided for you, most of it a long time ago. A scared kid picked it. The people around you reinforced it. Every room you ever walked into shaped it a little more. You’ve been living a life authored by everyone except you, and calling it your personality. This book hands you the pen. Not answers, I don’t have your answers. Authorship. The right to decide, on purpose, as an adult, who you’re going to be for the back half of this thing, instead of running a script a fourteen-year-old wrote and never revised.</p>
-<p>I didn’t build this for you. I built it to save myself. I was the one who understood everything and changed nothing. Successful on paper, hollow underneath, worn down by a life I’d chased for reasons I couldn’t even remember choosing. So I took my own life apart to find out why, and what I found worked. It gave me mine back. This book is the notes I kept while I did it.</p>
-<p>That’s the only kind of help I trust. A selfish act, made public, because doing the true thing for yourself and then handing it over is the most honest way I know to be of any use to another person at all.</p>
-<p>So, no. This is not a book about becoming more. You’re already carrying too much, and most of it was never yours. It’s a book about becoming less, until what’s left is the one who was there before the world started editing you.</p>
-<p>That voice you keep shoving down, the one asking is this it? The honest answer is no. It isn’t. And you do not have as much time as you’re pretending you do.</p>
-<p>The life that’s actually yours won’t be handed to you any more than the first one was. This time, you hold the pen.</p>
-</main></div>
-
-<div class="paper"><div class="ch1" id="ch1">
-<p class="ch1-lead">The introduction ends here. Chapter 1, <em>Why Smart People Stay Stuck</em>, is where the book starts taking the problem apart.</p>
-<p class="ch1-ask">Want it? I'll send it to your inbox.</p>
-<form class="ch1-form" novalidate>
-<input type="email" name="email" placeholder="Your email" required aria-label="Your email" autocomplete="email">
-<input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button type="submit">Send me Chapter 1</button>
-</form>
-<p class="ch1-note">Free · About 8 minutes to read · Unsubscribe anytime</p>
-</div></div>
-<div class="paper"><div class="after"><button class="buy dark-btn js-buy" type="button" data-where="mid">Get the rest of the book · $29 <span>→</span></button><a class="seeinside" href="#next">or see what's inside first ↓</a></div></div>
-
-<section class="dark endwrap" id="next"><div class="inner">
-<div class="mono kick">The idea everything grows from</div>
 <p class="lead">Every single thing you do carries two costs, not one.</p>
 <div class="formula">Total Cost = Objective Cost + (Identity Cost × Time)</div>
 <dl class="costs">
@@ -305,7 +290,6 @@ footer{margin-top:56px;font-size:14px;color:#888}
 </details>
 <footer>— Benoît · <a href="https://www.benoitmalige.com/">benoitmalige.com</a></footer>
 </div></section>
-<div class="progress" aria-hidden="true"><i id="prog"></i></div>
 <div class="sticky" id="sticky" aria-hidden="true"><span><b>The Identity Tax</b> · $29</span><button class="buy js-buy" type="button" data-where="sticky" tabindex="-1">Get it <span>→</span></button></div>
 <script>
 (function(){
@@ -323,38 +307,51 @@ footer{margin-top:56px;font-size:14px;color:#888}
   });
 
 
-  document.querySelectorAll('.ch1-form').forEach(function(cf){
-    var box=cf.closest('.ch1'), note=box.querySelector('.ch1-note'), btn=cf.querySelector('button');
-    cf.addEventListener('submit', async function(e){
-      e.preventDefault();
-      var em=cf.email.value.trim();
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ note.textContent='Please enter a valid email address.'; return; }
-      btn.disabled=true; btn.textContent='Sending…';
-      try{
-        var r=await fetch('/api/intro-subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em, company:cf.company.value, variant:'b', offer:'chapter1', where:(box.id==='ch1top'?'top':'end'), source:(new URLSearchParams(location.search).get('utm_source')||'')})});
-        if(!r.ok) throw new Error('x');
-        document.querySelectorAll('.ch1').forEach(function(b){ b.classList.add('done'); b.querySelector('.ch1-note').textContent='Done. Chapter 1 is on its way. Check your inbox (and the promotions tab).'; });
-        try{ window.clarity && window.clarity('event','chapter1_signup'); window.clarity && window.clarity('event','chapter1_signup_'+(box.id==='ch1top'?'top':'end')); }catch(_){}
-      }catch(err){ btn.disabled=false; btn.textContent='Send me Chapter 1'; note.textContent='Something went wrong. Please try again.'; }
-    });
+  var form=document.getElementById('rollform'), die=document.getElementById('die'), res=document.getElementById('result'),
+      rbig=document.getElementById('rbig'), rsmall=document.getElementById('rsmall'), rules=document.getElementById('rules');
+  function face(n){ die.setAttribute('data-face', String(n)); }
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var em=form.email.value.trim(), btn=form.querySelector('button');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ rules.textContent='Please enter a valid email address.'; return; }
+    btn.disabled=true; btn.textContent='Rolling…'; die.classList.add('rolling');
+    try{ window.clarity && window.clarity('event','roll_submit'); }catch(_){}
+    var spin=setInterval(function(){ face(1+Math.floor(Math.random()*6)); }, 90);
+    var started=Date.now(), data=null;
+    try{
+      var r=await fetch('/api/roll',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em, company:form.company.value, source:(new URLSearchParams(location.search).get('utm_source')||'')})});
+      data=await r.json(); if(!r.ok||!data.roll) throw new Error('x');
+    }catch(err){
+      clearInterval(spin); die.classList.remove('rolling'); face(6);
+      btn.disabled=false; btn.textContent='Roll the die'; rules.textContent='Something went wrong. Please try again.'; return;
+    }
+    await new Promise(function(ok){ setTimeout(ok, Math.max(0, 1400-(Date.now()-started))); });
+    clearInterval(spin); die.classList.remove('rolling'); face(data.roll); die.classList.add('landed');
+    form.hidden=true; rules.hidden=true; res.hidden=false;
+    var win=data.roll===6;
+    if(data.already){
+      rbig.textContent='You already rolled: a '+data.roll+'.';
+      rsmall.textContent= win ? 'The whole book is yours. Check your inbox for the access email.' : 'Your introduction and first two chapters went to your inbox. One roll per email.';
+    } else if(win){
+      rbig.textContent='A 6. The whole book is yours.';
+      rsmall.textContent='It’s on its way to your inbox now: all 28 chapters, PDF and EPUB. Check the promotions tab if you don’t see it.';
+    } else {
+      rbig.textContent='A '+data.roll+'. Not this time.';
+      rsmall.textContent='Your introduction and Chapters 1 and 2 are on their way to your inbox. Check the promotions tab if you don’t see them.';
+    }
+    document.body.classList.add(win?'won':'played');
+    document.getElementById('whilekick').textContent='While it lands in your inbox';
+    document.getElementById('whilelead').textContent='Here’s the idea the whole book grows from. Two minutes.';
+    try{ window.clarity && window.clarity('event', win?'roll_win':'roll_lose'); if(!data.already) window.clarity('event','chapter1_signup'); }catch(_){}
   });
-  // Reading progress through the introduction: a bar across the top and the minutes left.
-  var prog=document.getElementById('prog'), bar=prog.parentNode, rd=document.getElementById('read');
-  function onScroll(){
-    var r=rd.getBoundingClientRect(), vh=window.innerHeight;
-    var span=r.height-vh*0.6, done=Math.max(0,Math.min(1,(vh*0.4-r.top)/span));
-    prog.style.width=(done*100)+'%';
-    bar.classList.toggle('off', r.bottom<0 || r.top>vh);
-  }
     var st=document.getElementById('sticky'), bx=document.getElementById('book'), hero=document.querySelector('.cta');
   function onSticky(){
     var vh=window.innerHeight, h=hero.getBoundingClientRect(), b=bx.getBoundingClientRect();
-    var show = h.bottom<0 && b.top>vh;
+    var show = h.bottom<0 && b.top>vh && !document.body.classList.contains('won');
     st.classList.toggle('on',show); st.setAttribute('aria-hidden',show?'false':'true');
     st.querySelector('button').tabIndex = show?0:-1;
   }
   window.addEventListener('scroll',onSticky,{passive:true}); window.addEventListener('resize',onSticky); onSticky();
-  window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); onScroll();
 
   var v=document.getElementById('twocosts'), um=document.getElementById('unmute');
   if(v){
