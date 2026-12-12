@@ -142,6 +142,21 @@ footer{margin-top:56px;font-size:14px;color:#888}
 .vwrap{position:relative}
 .unmute{position:absolute;left:12px;bottom:12px;background:rgba(17,17,17,.78);color:#F2F0EB;border:1px solid rgba(242,240,235,.35);border-radius:999px;padding:8px 14px;font:500 13px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
 .unmute[hidden]{display:none}
+.readbtn{display:inline-flex;align-items:center;background:#F2F0EB;color:#111;border-radius:999px;padding:14px 24px;font:500 16px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;text-decoration:none}
+.readbtn:hover{background:#fff}
+.buy.ghost{background:transparent;color:#C4C4C4;border:1px solid #444;padding:13px 20px;font-size:15px}
+.buy.ghost:hover{color:#F2F0EB;border-color:#888;background:transparent}
+.top .free{color:#8a857c;font-size:13px;margin:12px 0 0}
+.top .vid{margin:22px 0 6px;max-width:300px}
+.ch1top{border-top:1px solid #2a2a2a;padding:0;margin-top:34px;max-width:none}
+.ch1top .ch1-ask{color:#F2F0EB;font-size:17px;margin:24px 0 12px}
+.ch1top .ch1-form{border-color:#F2F0EB;background:transparent}
+.ch1top .ch1-form input[type=email]{color:#F2F0EB}
+.ch1top .ch1-form button{background:#F2F0EB;color:#111}
+.ch1top .ch1-note{color:#8a857c}
+.top .orbuy{color:#8a857c;font-size:14px;margin:18px 0 0}
+.linkbuy{background:none;border:0;padding:0;color:#C4C4C4;font:inherit;border-bottom:1px solid #444;cursor:pointer}
+.linkbuy:hover{color:#F2F0EB}
 </style>
 </head>
 <body>
@@ -150,16 +165,33 @@ footer{margin-top:56px;font-size:14px;color:#888}
 <nav><a class="home" href="https://www.benoitmalige.com/">Benoît Malige</a><a class="mono" href="https://www.benoitmalige.com/">benoitmalige.com</a></nav>
 <div class="faces"><img class="portrait" src="https://me.benoitmalige.com/links/WhatsApp%20Image%202026-07-23%20at%2017.04.45.jpeg" alt="Benoît Malige" width="112" height="112"><img class="cover-sm" src="/img/book-hero.webp" alt="The Identity Tax, book cover"></div>
 <div class="mono" style="color:#9a9a9a">The Identity Tax · a book by Benoît Malige</div>
-<h1>Successful on paper. Hollow underneath.</h1>
+<h1>You can be genuinely wrong about who you are and never find out.</h1>
 <div class="note">
-<p>I wrote a book for people who know that feeling.</p>
-<p>It's probably useful to you if you've done well. You built a business, or you run one, or you sold one. You made the money. And at some point you looked at all of it and something in you said: wait. This is it?</p>
-<p>That was me. I spent a decade building a company, got the life I wanted, and realized I didn't want it. The book is three years of taking that life apart, in under 200 pages.</p>
-<p>The whole introduction is below. No email needed. Seven minutes. If it lands, the rest is $29.</p>
+<p>That's what the video was about. It's also the first chapter of my book, <em>Why Smart People Stay Stuck</em>.</p>
+<p>Here's the idea the whole book grows from. Two minutes.</p>
 </div>
+<figure class="vid">
+<div class="vwrap">
+<video id="twocosts" muted playsinline preload="none" poster="/media/identity-tax-two-costs.webp" width="720" height="1280">
+<source src="/media/identity-tax-two-costs.mp4" type="video/mp4">
+</video>
+<button class="unmute" id="unmute" type="button">Tap for sound</button>
+</div>
+<figcaption class="mono">Two minutes</figcaption>
+</figure>
 <div class="cta">
-<button class="buy js-buy" type="button" data-where="hero">Get the book · $29 <span>→</span></button>
-<a class="startread" href="#read">Start reading ↓</a>
+<a class="readbtn" href="#read">Read the introduction ↓</a>
+</div>
+<p class="free">Free. No email needed. Seven minutes.</p>
+<p class="orbuy">Or <button class="linkbuy js-buy" type="button" data-where="hero">get the whole book · $29 →</button></p>
+<div class="ch1 ch1top" id="ch1top">
+<p class="ch1-ask">Want Chapter 1 too? I'll send it to your inbox.</p>
+<form class="ch1-form" novalidate>
+<input type="email" name="email" placeholder="Your email" required aria-label="Your email" autocomplete="email">
+<input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit">Send me Chapter 1</button>
+</form>
+<p class="ch1-note">Free · About 8 minutes to read · Unsubscribe anytime</p>
 </div>
 <p class="refund">If Act One doesn't land for you, reply to any of my emails and I'll refund you.</p>
 </div>
@@ -198,26 +230,17 @@ footer{margin-top:56px;font-size:14px;color:#888}
 <div class="paper"><div class="ch1" id="ch1">
 <p class="ch1-lead">The introduction ends here. Chapter 1, <em>Why Smart People Stay Stuck</em>, is where the book starts taking the problem apart.</p>
 <p class="ch1-ask">Want it? I'll send it to your inbox.</p>
-<form class="ch1-form" id="ch1form" novalidate>
+<form class="ch1-form" novalidate>
 <input type="email" name="email" placeholder="Your email" required aria-label="Your email" autocomplete="email">
 <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button type="submit">Send me Chapter 1</button>
 </form>
-<p class="ch1-note" id="ch1note">Free · About 8 minutes to read · Unsubscribe anytime</p>
+<p class="ch1-note">Free · About 8 minutes to read · Unsubscribe anytime</p>
 </div></div>
 <div class="paper"><div class="after"><button class="buy dark-btn js-buy" type="button" data-where="mid">Get the rest of the book · $29 <span>→</span></button><a class="seeinside" href="#next">or see what's inside first ↓</a></div></div>
 
 <section class="dark endwrap" id="next"><div class="inner">
 <div class="mono kick">The idea everything grows from</div>
-<figure class="vid">
-<div class="vwrap">
-<video id="twocosts" muted playsinline preload="none" poster="/media/identity-tax-two-costs.webp" width="720" height="1280">
-<source src="/media/identity-tax-two-costs.mp4" type="video/mp4">
-</video>
-<button class="unmute" id="unmute" type="button">Tap for sound</button>
-</div>
-<figcaption class="mono">Two minutes</figcaption>
-</figure>
 <p class="lead">Every single thing you do carries two costs, not one.</p>
 <div class="formula">Total Cost = Objective Cost + (Identity Cost × Time)</div>
 <dl class="costs">
@@ -300,20 +323,21 @@ footer{margin-top:56px;font-size:14px;color:#888}
   });
 
 
-  var cf=document.getElementById('ch1form');
-  if(cf){ cf.addEventListener('submit', async function(e){
-    e.preventDefault();
-    var em=cf.email.value.trim(), note=document.getElementById('ch1note'), btn=cf.querySelector('button');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ note.textContent='Please enter a valid email address.'; return; }
-    btn.disabled=true; btn.textContent='Sending…';
-    try{
-      var r=await fetch('/api/intro-subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em, company:cf.company.value, variant:'b', offer:'chapter1', source:(new URLSearchParams(location.search).get('utm_source')||'')})});
-      if(!r.ok) throw new Error('x');
-      document.getElementById('ch1').classList.add('done');
-      note.textContent='Done. Chapter 1 is on its way. Check your inbox (and the promotions tab).';
-      try{ window.clarity && window.clarity('event','chapter1_signup'); }catch(_){}
-    }catch(err){ btn.disabled=false; btn.textContent='Send me Chapter 1'; note.textContent='Something went wrong. Please try again.'; }
-  }); }
+  document.querySelectorAll('.ch1-form').forEach(function(cf){
+    var box=cf.closest('.ch1'), note=box.querySelector('.ch1-note'), btn=cf.querySelector('button');
+    cf.addEventListener('submit', async function(e){
+      e.preventDefault();
+      var em=cf.email.value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ note.textContent='Please enter a valid email address.'; return; }
+      btn.disabled=true; btn.textContent='Sending…';
+      try{
+        var r=await fetch('/api/intro-subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em, company:cf.company.value, variant:'b', offer:'chapter1', where:(box.id==='ch1top'?'top':'end'), source:(new URLSearchParams(location.search).get('utm_source')||'')})});
+        if(!r.ok) throw new Error('x');
+        document.querySelectorAll('.ch1').forEach(function(b){ b.classList.add('done'); b.querySelector('.ch1-note').textContent='Done. Chapter 1 is on its way. Check your inbox (and the promotions tab).'; });
+        try{ window.clarity && window.clarity('event','chapter1_signup'); window.clarity && window.clarity('event','chapter1_signup_'+(box.id==='ch1top'?'top':'end')); }catch(_){}
+      }catch(err){ btn.disabled=false; btn.textContent='Send me Chapter 1'; note.textContent='Something went wrong. Please try again.'; }
+    });
+  });
   // Reading progress through the introduction: a bar across the top and the minutes left.
   var prog=document.getElementById('prog'), bar=prog.parentNode, rd=document.getElementById('read');
   function onScroll(){
