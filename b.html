@@ -114,6 +114,17 @@ footer{margin-top:56px;font-size:14px;color:#888}
 .startread{color:#C4C4C4;text-decoration:none;border-bottom:1px solid #444;padding-bottom:3px;font-size:15px}
 .startread:hover{color:#F2F0EB}
 .refund{color:#8a857c;font-size:13px;margin:16px 0 0}
+.ch1{max-width:640px;margin:0 auto;padding:8px 22px 40px;border-top:1px solid #e4e1da}
+.ch1-lead{font-size:19px;line-height:1.55;margin:28px 0 6px;color:#1b1b1b}
+.ch1-ask{font-size:19px;line-height:1.55;margin:0 0 16px;color:#1b1b1b}
+.ch1-form{display:flex;max-width:460px;border:1px solid #1b1b1b;background:#fff}
+.ch1-form input[type=email]{flex:1;min-width:0;border:0;background:transparent;padding:14px 16px;font:16px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1b1b1b}
+.ch1-form input:focus{outline:none}
+.ch1-form button{border:0;background:#1b1b1b;color:#fbfaf7;padding:0 18px;font:500 15px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.ch1-form .hp{position:absolute;left:-9999px}
+.ch1-note{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#777;margin:10px 0 0}
+.ch1.done .ch1-form{display:none}
+@media(max-width:480px){.ch1-form{flex-direction:column}.ch1-form button{padding:13px 18px}}
 .dark-btn{background:#1b1b1b;color:#fbfaf7}
 .dark-btn:hover{background:#000}
 .after{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
@@ -184,6 +195,16 @@ footer{margin-top:56px;font-size:14px;color:#888}
 <p>The life that’s actually yours won’t be handed to you any more than the first one was. This time, you hold the pen.</p>
 </main></div>
 
+<div class="paper"><div class="ch1" id="ch1">
+<p class="ch1-lead">The introduction ends here. Chapter 1, <em>Why Smart People Stay Stuck</em>, is where the book starts taking the problem apart.</p>
+<p class="ch1-ask">Want it? I'll send it to your inbox.</p>
+<form class="ch1-form" id="ch1form" novalidate>
+<input type="email" name="email" placeholder="Your email" required aria-label="Your email" autocomplete="email">
+<input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit">Send me Chapter 1</button>
+</form>
+<p class="ch1-note" id="ch1note">Free · About 8 minutes to read · Unsubscribe anytime</p>
+</div></div>
 <div class="paper"><div class="after"><button class="buy dark-btn js-buy" type="button" data-where="mid">Get the rest of the book · $29 <span>→</span></button><a class="seeinside" href="#next">or see what's inside first ↓</a></div></div>
 
 <section class="dark endwrap" id="next"><div class="inner">
@@ -278,6 +299,21 @@ footer{margin-top:56px;font-size:14px;color:#888}
     });
   });
 
+
+  var cf=document.getElementById('ch1form');
+  if(cf){ cf.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var em=cf.email.value.trim(), note=document.getElementById('ch1note'), btn=cf.querySelector('button');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ note.textContent='Please enter a valid email address.'; return; }
+    btn.disabled=true; btn.textContent='Sending…';
+    try{
+      var r=await fetch('/api/intro-subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em, company:cf.company.value, variant:'b', offer:'chapter1', source:(new URLSearchParams(location.search).get('utm_source')||'')})});
+      if(!r.ok) throw new Error('x');
+      document.getElementById('ch1').classList.add('done');
+      note.textContent='Done. Chapter 1 is on its way. Check your inbox (and the promotions tab).';
+      try{ window.clarity && window.clarity('event','chapter1_signup'); }catch(_){}
+    }catch(err){ btn.disabled=false; btn.textContent='Send me Chapter 1'; note.textContent='Something went wrong. Please try again.'; }
+  }); }
   // Reading progress through the introduction: a bar across the top and the minutes left.
   var prog=document.getElementById('prog'), bar=prog.parentNode, rd=document.getElementById('read');
   function onScroll(){

@@ -28,14 +28,18 @@ export default async function handler(req, res) {
   }
 
   try {
-    // Tagging intro-reader starts the Eden "Read the Introduction" sequence.
-    await addContact(email, { tags: ['intro-reader'] });
+    // Version B offers Chapter 1 after the full introduction: tag chapter1-reader
+    // (starts the Eden "Chapter 1 readers" sequence). Everything else: intro-reader.
+    const offer = body.offer === 'chapter1' ? 'chapter1' : 'intro';
+    await addContact(email, { tags: [offer === 'chapter1' ? 'chapter1-reader' : 'intro-reader'] });
     // Remember when they asked for the intro: the $19 reader price lasts 48h from here.
     const existing = await getContact(email).catch(() => null);
     const fields = (existing && existing.fields) || {};
     const variant = body.variant === 'b' ? 'b' : body.variant === 'a' ? 'a' : undefined;
     const updates = {};
-    if (!fields.intro_signed_up_at) updates.intro_signed_up_at = new Date().toISOString();
+    if (offer === 'chapter1') {
+      if (!fields.chapter1_signed_up_at) updates.chapter1_signed_up_at = new Date().toISOString();
+    } else if (!fields.intro_signed_up_at) updates.intro_signed_up_at = new Date().toISOString();
     // A/B test of the page: remember which version they signed up from (first one wins).
     if (variant && !fields.intro_page_variant) updates.intro_page_variant = variant;
     if (Object.keys(updates).length) await setFields(email, updates);
