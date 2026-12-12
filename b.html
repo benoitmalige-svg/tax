@@ -241,6 +241,12 @@ body.won .buybox,body.won .small{display:none}
   .playtxt p,.playtxt p:first-child{font-size:16px!important}
   .playrow .stage{--s:52px;width:104px;height:96px}
 }
+/* Die gets its own strip between the offer and the email box, and rolls across it */
+.playrow{display:block;margin:0}
+.playrow .stage{--s:56px;width:100%;max-width:460px;height:calc(var(--s)*1.8);margin:8px 0 18px;perspective:800px}
+.playrow .dlift{left:calc(var(--s)*.2);top:auto;bottom:calc(var(--s)*.3);margin:0}
+.playrow .dshadow{left:calc(var(--s)*.2 + var(--s)*.5);bottom:calc(var(--s)*.16)}
+@media(max-width:480px){ .playrow .stage{--s:48px;width:100%;height:calc(var(--s)*1.95);margin:6px 0 16px} }
 </style>
 </head>
 <body>
@@ -382,14 +388,16 @@ body.won .buybox,body.won .small{display:none}
   var NORM={1:[0,0,1],6:[0,0,-1],3:[1,0,0],4:[-1,0,0],2:[0,-1,0],5:[0,1,0]};
   var LIGHT=(function(v){var l=Math.hypot(v[0],v[1],v[2]);return [v[0]/l,v[1]/l,v[2]/l];})([-0.45,-0.8,0.55]);
   var ang={x:REST[5][0],y:REST[5][1],z:REST[5][2]};
+  var posX=0, xFrom=0, xTo=0; // sideways position across the strip (px)
+  function travel(){ return Math.max(0, document.getElementById('stage').clientWidth - lift.offsetWidth*1.5); }
   function rx(v,a){var c=Math.cos(a),s=Math.sin(a);return [v[0],v[1]*c-v[2]*s,v[1]*s+v[2]*c];}
   function ry(v,a){var c=Math.cos(a),s=Math.sin(a);return [v[0]*c+v[2]*s,v[1],-v[0]*s+v[2]*c];}
   function rz(v,a){var c=Math.cos(a),s=Math.sin(a);return [v[0]*c-v[1]*s,v[0]*s+v[1]*c,v[2]];}
   var D=Math.PI/180;
   function draw(h){ // h = height above the table, 0..1
     cube.style.transform='rotateX('+ang.x+'deg) rotateY('+ang.y+'deg) rotateZ('+ang.z+'deg)';
-    lift.style.transform='translateY('+(-h*lift.offsetWidth*0.55)+'px)';
-    shadow.style.transform='scale('+(1-h*0.45)+')'; shadow.style.opacity=String(1-h*0.6);
+    lift.style.transform='translate('+posX.toFixed(1)+'px,'+(-h*lift.offsetWidth*0.5).toFixed(1)+'px)';
+    shadow.style.transform='translateX('+posX.toFixed(1)+'px) scale('+(1-h*0.45)+')'; shadow.style.opacity=String(1-h*0.6);
     faces.forEach(function(f){ // light follows the rotation
       var n=NORM[f.getAttribute('data-n')];
       n=rz(n,ang.z*D); n=ry(n,ang.y*D); n=rx(n,ang.x*D); n=ry(n,TILT[1]*D); n=rx(n,TILT[0]*D);
@@ -401,6 +409,7 @@ body.won .buybox,body.won .small{display:none}
   var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var spinning=false, vel, t0, raf;
   function startSpin(){
+    var T=travel(); xFrom=posX; xTo = posX < T*0.5 ? T*(0.62+Math.random()*0.38) : T*(Math.random()*0.3);
     spinning=true; t0=performance.now();
     vel={x:560+Math.random()*160, y:430+Math.random()*160, z:120+Math.random()*90};
     var last=t0;
@@ -408,6 +417,7 @@ body.won .buybox,body.won .small{display:none}
       if(!spinning) return;
       var dt=(now-last)/1000; last=now;
       ang.x+=vel.x*dt; ang.y+=vel.y*dt; ang.z+=vel.z*dt;
+      posX = xFrom + (xTo-xFrom)*0.5*Math.min(1,(now-t0)/750); // halfway across while in the air
       var t=(now-t0)/1000;
       draw(Math.min(1,t*3.5)*(0.75+0.25*Math.abs(Math.sin(t*7)))); // up into the air, a little float
       raf=requestAnimationFrame(tick);
@@ -415,21 +425,23 @@ body.won .buybox,body.won .small{display:none}
   }
   function land(n){ // glide from the current spin to face n, with two small bounces
     return new Promise(function(done){
+      if(!spinning){ xTo=posX; }
       spinning=false; cancelAnimationFrame(raf);
       if(reduce){ ang={x:REST[n][0],y:REST[n][1],z:REST[n][2]}; draw(0); return done(); }
       function target(cur,goal,extra){ var base=cur+extra; return base+(((goal-base)%360)+360)%360; }
-      var from={x:ang.x,y:ang.y,z:ang.z};
+      var from={x:ang.x,y:ang.y,z:ang.z}, px0=posX;
       var to={x:target(ang.x,REST[n][0],300), y:target(ang.y,REST[n][1],240), z:target(ang.z,REST[n][2],90)};
       var h0=Math.min(1,(performance.now()-t0)/1000*3.5), T=1250, s=performance.now();
       (function tick(now){
         var p=Math.min(1,(now-s)/T), e=1-Math.pow(1-p,4);
         ang.x=from.x+(to.x-from.x)*e; ang.y=from.y+(to.y-from.y)*e; ang.z=from.z+(to.z-from.z)*e;
+        posX=px0+(xTo-px0)*e;
         var h;
         if(p<0.45){ h=h0*(1-p/0.45)*(1-p/0.45); }                       // falls to the table
         else if(p<0.75){ var q=(p-0.45)/0.3; h=0.22*Math.sin(Math.PI*q); } // first bounce
         else { var r=(p-0.75)/0.25; h=0.06*Math.sin(Math.PI*Math.min(1,r*1.4)); } // small settle
         draw(Math.max(0,h));
-        if(p<1) raf=requestAnimationFrame(tick); else { ang={x:REST[n][0],y:REST[n][1],z:REST[n][2]}; draw(0); done(); }
+        if(p<1) raf=requestAnimationFrame(tick); else { ang={x:REST[n][0],y:REST[n][1],z:REST[n][2]}; posX=xTo; draw(0); done(); }
       })(s);
     });
   }
