@@ -247,6 +247,12 @@ body.won .buybox,body.won .small{display:none}
 .playrow .dlift{left:calc(var(--s)*.2);top:auto;bottom:calc(var(--s)*.3);margin:0}
 .playrow .dshadow{left:calc(var(--s)*.2 + var(--s)*.5);bottom:calc(var(--s)*.16)}
 @media(max-width:480px){ .playrow .stage{--s:48px;width:100%;height:calc(var(--s)*1.95);margin:6px 0 16px} }
+.reader{max-width:460px;margin:44px 0 0;padding:22px 0 0;border-top:1px solid #2a2a2a}
+.reader blockquote{margin:0}
+.reader p{color:#D9D6CF;font:16px/1.6 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;margin:0 0 12px}
+.reader figcaption{color:#9a9a9a;font:13px/1.4 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;margin-top:6px}
+.reader figcaption em{font-style:italic}
+@media(max-width:480px){.reader{margin-top:36px}.reader p{font-size:15px}}
 </style>
 </head>
 <body>
@@ -284,6 +290,7 @@ body.won .buybox,body.won .small{display:none}
 <p class="rules" id="rules">One roll per email. Nothing to lose. Unsubscribe anytime.</p>
 <div class="result" id="result" aria-live="polite" hidden></div>
 </div>
+<figure class="reader" aria-label="From a reader"><blockquote><p>“My return to IG for the post was inspired by your literature and I reached out to a music buddy for a jam that I haven’t jammed with in 5+ years… now I might be performing in Brooklyn in early November out of nowhere. Literally in the blink of an eye.”</p><p>“Just reflecting on cutting out the false identity. I am a music guy, and I know I can make sick beats. I need to stop asking for permission…”</p></blockquote><figcaption>Eric M., musician, four chapters into <em>The Identity Tax</em></figcaption></figure>
 </div>
 </header>
 
