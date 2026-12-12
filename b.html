@@ -163,7 +163,7 @@ footer{margin-top:56px;font-size:14px;color:#888}
 .stage{--s:86px;position:relative;width:calc(var(--s)*2.2);height:calc(var(--s)*1.9);margin:22px 0 8px;perspective:900px;perspective-origin:50% 30%}
 .dshadow{position:absolute;left:50%;bottom:6px;width:calc(var(--s)*1.15);height:calc(var(--s)*.22);margin-left:calc(var(--s)*-.575);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,0));filter:blur(3px);transform-origin:50% 50%}
 .dlift{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)*-.55) 0 0 calc(var(--s)*-.5);transform-style:preserve-3d}
-.dtilt{width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(-32deg)}
+.dtilt{width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-40deg) rotateY(-30deg)}
 .cube{position:relative;width:100%;height:100%;transform-style:preserve-3d}
 .cube .face,.cube .core{position:absolute;inset:0;border-radius:19%}
 .core{background:#cfc6b4}
@@ -344,11 +344,11 @@ body.won .buybox,body.won .small{display:none}
   // ---- The die: a CSS 3D cube driven by requestAnimationFrame ----
   var cube=document.getElementById('cube'), lift=document.getElementById('dlift'), shadow=document.getElementById('dshadow'),
       faces=[].slice.call(cube.querySelectorAll('.face'));
-  var REST={1:[0,0],6:[0,180],3:[0,-90],4:[0,90],2:[-90,0],5:[90,0]}; // [rotateX, rotateY] that brings face n to the front
-  var TILT=[-24,-32]; // the fixed viewing angle from .dtilt
+  var REST={2:[0,0,0],5:[180,0,0],1:[90,0,0],6:[-90,0,0],3:[0,0,-90],4:[0,0,90]}; // [rotateX, rotateY, rotateZ] that turns face n to the top, the way a die is read
+  var TILT=[-40,-30]; // the fixed viewing angle from .dtilt
   var NORM={1:[0,0,1],6:[0,0,-1],3:[1,0,0],4:[-1,0,0],2:[0,-1,0],5:[0,1,0]};
   var LIGHT=(function(v){var l=Math.hypot(v[0],v[1],v[2]);return [v[0]/l,v[1]/l,v[2]/l];})([-0.45,-0.8,0.55]);
-  var ang={x:REST[5][0],y:REST[5][1],z:0};
+  var ang={x:REST[5][0],y:REST[5][1],z:REST[5][2]};
   function rx(v,a){var c=Math.cos(a),s=Math.sin(a);return [v[0],v[1]*c-v[2]*s,v[1]*s+v[2]*c];}
   function ry(v,a){var c=Math.cos(a),s=Math.sin(a);return [v[0]*c+v[2]*s,v[1],-v[0]*s+v[2]*c];}
   function rz(v,a){var c=Math.cos(a),s=Math.sin(a);return [v[0]*c-v[1]*s,v[0]*s+v[1]*c,v[2]];}
@@ -383,10 +383,10 @@ body.won .buybox,body.won .small{display:none}
   function land(n){ // glide from the current spin to face n, with two small bounces
     return new Promise(function(done){
       spinning=false; cancelAnimationFrame(raf);
-      if(reduce){ ang={x:REST[n][0],y:REST[n][1],z:0}; draw(0); return done(); }
+      if(reduce){ ang={x:REST[n][0],y:REST[n][1],z:REST[n][2]}; draw(0); return done(); }
       function target(cur,goal,extra){ var base=cur+extra; return base+(((goal-base)%360)+360)%360; }
       var from={x:ang.x,y:ang.y,z:ang.z};
-      var to={x:target(ang.x,REST[n][0],300), y:target(ang.y,REST[n][1],240), z:target(ang.z,0,90)};
+      var to={x:target(ang.x,REST[n][0],300), y:target(ang.y,REST[n][1],240), z:target(ang.z,REST[n][2],90)};
       var h0=Math.min(1,(performance.now()-t0)/1000*3.5), T=1250, s=performance.now();
       (function tick(now){
         var p=Math.min(1,(now-s)/T), e=1-Math.pow(1-p,4);
@@ -396,7 +396,7 @@ body.won .buybox,body.won .small{display:none}
         else if(p<0.75){ var q=(p-0.45)/0.3; h=0.22*Math.sin(Math.PI*q); } // first bounce
         else { var r=(p-0.75)/0.25; h=0.06*Math.sin(Math.PI*Math.min(1,r*1.4)); } // small settle
         draw(Math.max(0,h));
-        if(p<1) raf=requestAnimationFrame(tick); else { ang={x:REST[n][0],y:REST[n][1],z:0}; draw(0); done(); }
+        if(p<1) raf=requestAnimationFrame(tick); else { ang={x:REST[n][0],y:REST[n][1],z:REST[n][2]}; draw(0); done(); }
       })(s);
     });
   }
