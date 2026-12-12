@@ -63,3 +63,10 @@ export async function removeTags(email, tags) {
 export function tagNames(contact) {
   return ((contact && contact.tags) || []).map((t) => (typeof t === 'string' ? t : t && t.name)).filter(Boolean);
 }
+
+// Puts people into a live Eden email automation (e.g. a manual-start flow).
+export async function startAutomation(automationId, email) {
+  const r = await call('POST', `/email-automations/${automationId}/contacts`, { email });
+  if (!r.ok) throw new Error(`Eden start automation failed (${r.status}): ${JSON.stringify(r.data)}`);
+  return r.data;
+}
