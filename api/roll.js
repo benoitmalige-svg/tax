@@ -64,7 +64,7 @@ export default async function handler(req, res) {
     roll = rollFor(email);
     await addContact(email);
     if (roll === 6) {
-      await grantAccess(email, IDENTITY_TAX_EDEN_PRODUCT, { sendEmail: true });
+      await grantAccess(email, IDENTITY_TAX_EDEN_PRODUCT, { sendEmail: false }); // no generic Eden email: the winner's own emails carry the book
       // The book is delivered; the personal note must never block it.
       try { await startAutomation(WINNER_AUTOMATION, email); } catch (err) { console.error('roll: winner note failed', email, err); }
     } else {
