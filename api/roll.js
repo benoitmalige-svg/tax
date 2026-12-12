@@ -1,8 +1,17 @@
 // Version B: "roll the die" signup.
-// Everyone who rolls gets the introduction + Chapters 1 and 2 (Eden automation
-// "Chapter 1 signup (Identity Tax page, version B)"). A 6 gets the whole book free
-// (Eden access to The Identity Tax, Eden's own access email).
-// The roll happens here, on the server: exactly 1 in 6, one roll per email.
+//
+// The outcome is decided here, never in the browser:
+//  - Each email has exactly one outcome. It is derived from a server-only secret and the
+//    email (HMAC-SHA256, unbiased 1..6), so resubmitting or refreshing can never produce
+//    a different number, even if two requests race. Each face has probability 1/6.
+//  - The first outcome is also stored on the Eden contact (dice_roll); a stored value wins.
+//
+// Delivery:
+//  - 6:   free access to The Identity Tax on Eden (Eden sends its access email).
+//  - 1-5: the Eden automation "Chapter 1 signup (Identity Tax page, version B)", whose
+//         first email sends the introduction + Chapters 1 and 2.
+// The page only shows "on its way" after this returns ok, i.e. after delivery was started.
+// If delivery fails nothing is recorded, so trying again delivers (with the same number).
 import crypto from 'node:crypto';
 import { addContact, getContact, setFields, startAutomation, grantAccess } from './_eden.js';
 
@@ -12,6 +21,18 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function clean(value, max = 100) {
   return typeof value === 'string' ? value.trim().slice(0, max) : undefined;
+}
+
+// Unbiased 1..6 from HMAC bytes: bytes >= 252 are skipped (252 = 6 * 42).
+export function rollFor(email) {
+  const secret = process.env.DICE_SECRET || ('dice-v1:' + (process.env.EDEN_API_KEY || ''));
+  if (secret.length < 12) throw new Error('No secret for the die');
+  let counter = 0;
+  for (;;) {
+    const h = crypto.createHmac('sha256', secret).update(`${email}#${counter}`).digest();
+    for (const byte of h) if (byte < 252) return (byte % 6) + 1;
+    counter += 1;
+  }
 }
 
 export default async function handler(req, res) {
@@ -24,38 +45,46 @@ export default async function handler(req, res) {
   if (!email || !EMAIL_RE.test(email)) {
     return res.status(400).json({ error: 'Please enter a valid email address.' });
   }
-  // Honeypot: real people never fill this hidden field.
+  // Honeypot: real people never fill this hidden field. Pretend, deliver nothing.
   if (clean(body.company)) return res.status(200).json({ ok: true, roll: 1 + crypto.randomInt(5) });
 
+  let roll;
+  let fields = {};
   try {
     const existing = await getContact(email).catch(() => null);
-    const fields = (existing && existing.fields) || {};
-
-    // One roll per email: show the earlier result again, send nothing new.
-    const earlier = Number(fields.dice_roll);
-    if (earlier >= 1 && earlier <= 6) {
-      return res.status(200).json({ ok: true, roll: earlier, already: true });
+    fields = (existing && existing.fields) || {};
+    const stored = Number(fields.dice_roll);
+    if (stored >= 1 && stored <= 6) {
+      // Already rolled and delivered: same number, nothing sent again.
+      return res.status(200).json({ ok: true, roll: stored, already: true });
     }
 
-    const roll = crypto.randomInt(1, 7); // 1..6, uniform
+    roll = rollFor(email);
     await addContact(email);
-    await setFields(email, {
-      dice_roll: String(roll),
-      dice_rolled_at: new Date().toISOString(),
-      ...(fields.intro_page_variant ? {} : { intro_page_variant: 'b' }),
-      ...(fields.chapter1_signed_up_at ? {} : { chapter1_signed_up_at: new Date().toISOString() }),
-    });
-
     if (roll === 6) {
       await grantAccess(email, IDENTITY_TAX_EDEN_PRODUCT, { sendEmail: true });
     } else {
       await startAutomation(ROLL_AUTOMATION, email);
     }
-    return res.status(200).json({ ok: true, roll });
   } catch (err) {
-    console.error('roll: eden failed', err);
-    return res.status(502).json({ error: 'Something went wrong. Please try again.' });
+    console.error('roll: delivery failed', email, err);
+    return res.status(502).json({ error: 'delivery_failed' });
   }
+
+  // Record after delivery. If this fails, the number still can't change (it's derived
+  // from the email); the worst case is a duplicate delivery on a later resubmit.
+  try {
+    const now = new Date().toISOString();
+    await setFields(email, {
+      dice_roll: String(roll),
+      dice_rolled_at: now,
+      ...(fields.intro_page_variant ? {} : { intro_page_variant: 'b' }),
+      ...(fields.chapter1_signed_up_at ? {} : { chapter1_signed_up_at: now }),
+    });
+  } catch (err) {
+    console.error('roll: could not record the roll', email, err);
+  }
+  return res.status(200).json({ ok: true, roll });
 }
 
 function safeParse(text) {

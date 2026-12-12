@@ -157,34 +157,59 @@ footer{margin-top:56px;font-size:14px;color:#888}
 .top .orbuy{color:#8a857c;font-size:14px;margin:18px 0 0}
 .linkbuy{background:none;border:0;padding:0;color:#C4C4C4;font:inherit;border-bottom:1px solid #444;cursor:pointer}
 .linkbuy:hover{color:#F2F0EB}
-.game{margin-top:30px}
-.die{width:76px;height:76px;border-radius:14px;background:#F2F0EB;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:11px;gap:2px;margin:0 0 20px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.die i{display:block;width:13px;height:13px;border-radius:50%;background:#111;margin:auto;opacity:0;transition:opacity .08s}
-.die[data-face="1"] i:nth-child(5),
-.die[data-face="2"] i:nth-child(1),.die[data-face="2"] i:nth-child(9),
-.die[data-face="3"] i:nth-child(1),.die[data-face="3"] i:nth-child(5),.die[data-face="3"] i:nth-child(9),
-.die[data-face="4"] i:nth-child(1),.die[data-face="4"] i:nth-child(3),.die[data-face="4"] i:nth-child(7),.die[data-face="4"] i:nth-child(9),
-.die[data-face="5"] i:nth-child(1),.die[data-face="5"] i:nth-child(3),.die[data-face="5"] i:nth-child(5),.die[data-face="5"] i:nth-child(7),.die[data-face="5"] i:nth-child(9),
-.die[data-face="6"] i:nth-child(1),.die[data-face="6"] i:nth-child(3),.die[data-face="6"] i:nth-child(4),.die[data-face="6"] i:nth-child(6),.die[data-face="6"] i:nth-child(7),.die[data-face="6"] i:nth-child(9){opacity:1}
-.die.rolling{animation:tumble .36s linear infinite}
-.die.landed{animation:land .35s ease-out}
-@keyframes tumble{0%{transform:rotate(0)}25%{transform:rotate(90deg) translateY(-6px)}50%{transform:rotate(180deg)}75%{transform:rotate(270deg) translateY(-6px)}100%{transform:rotate(360deg)}}
-@keyframes land{0%{transform:scale(1.15)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.die.rolling,.die.landed{animation:none}}
-.rollform{display:flex;max-width:460px;border:1px solid #F2F0EB;margin:0;gap:0}
-.rollform input[type=email]{flex:1;min-width:0;border:0;background:transparent;padding:15px 16px;font:16px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#F2F0EB}
+.game{margin-top:8px}
+.note .six{color:#F2F0EB}
+/* The die */
+.stage{--s:86px;position:relative;width:calc(var(--s)*2.2);height:calc(var(--s)*1.9);margin:22px 0 8px;perspective:900px;perspective-origin:50% 30%}
+.dshadow{position:absolute;left:50%;bottom:6px;width:calc(var(--s)*1.15);height:calc(var(--s)*.22);margin-left:calc(var(--s)*-.575);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,0));filter:blur(3px);transform-origin:50% 50%}
+.dlift{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)*-.55) 0 0 calc(var(--s)*-.5);transform-style:preserve-3d}
+.dtilt{width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(-32deg)}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.cube .face,.cube .core{position:absolute;inset:0;border-radius:19%}
+.core{background:#cfc6b4}
+.core.cx{transform:rotateY(90deg)}
+.core.cy{transform:rotateX(90deg)}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:15%;
+  background:radial-gradient(120% 120% at 30% 25%,#fbf8f1 0%,#f1ebdf 55%,#e4dccb 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 -6px 10px rgba(120,105,80,.18),inset 0 5px 8px rgba(255,255,255,.6)}
+.face s{position:absolute;inset:0;border-radius:inherit;background:#1d1a14;opacity:var(--shade,0);pointer-events:none}
+.face b{display:block;width:62%;height:62%;margin:auto;border-radius:50%;visibility:hidden;
+  background:radial-gradient(circle at 50% 38%,#000 0%,#141210 55%,#2b261e 100%);
+  box-shadow:inset 0 2px 2px rgba(0,0,0,.9),inset 0 -1px 1px rgba(255,255,255,.12),0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(120,105,80,.25)}
+.face[data-n="1"]{transform:translateZ(calc(var(--s)/2))}
+.face[data-n="6"]{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.face[data-n="3"]{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.face[data-n="4"]{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.face[data-n="2"]{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+.face[data-n="5"]{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+.face[data-n="1"] b:nth-child(5),
+.face[data-n="2"] b:nth-child(1),.face[data-n="2"] b:nth-child(9),
+.face[data-n="3"] b:nth-child(1),.face[data-n="3"] b:nth-child(5),.face[data-n="3"] b:nth-child(9),
+.face[data-n="4"] b:nth-child(1),.face[data-n="4"] b:nth-child(3),.face[data-n="4"] b:nth-child(7),.face[data-n="4"] b:nth-child(9),
+.face[data-n="5"] b:nth-child(1),.face[data-n="5"] b:nth-child(3),.face[data-n="5"] b:nth-child(5),.face[data-n="5"] b:nth-child(7),.face[data-n="5"] b:nth-child(9),
+.face[data-n="6"] b:nth-child(1),.face[data-n="6"] b:nth-child(3),.face[data-n="6"] b:nth-child(4),.face[data-n="6"] b:nth-child(6),.face[data-n="6"] b:nth-child(7),.face[data-n="6"] b:nth-child(9){visibility:visible}
+.face[data-n="1"] b:nth-child(5){width:74%;height:74%}
+/* Form */
+.rollform{display:flex;max-width:460px;border:1px solid #F2F0EB;margin:0}
+.rollform.cta{flex-wrap:nowrap;align-items:stretch;gap:0;margin-top:0}
+.rollform input[type=email]{flex:1;min-width:0;width:100%;border:0;background:transparent;padding:15px 16px;font:16px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#F2F0EB;border-radius:0}
 .rollform input:focus{outline:none}
-.rollform button{border:0;background:#F2F0EB;color:#111;padding:0 20px;font:500 15px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.rollform button{border:0;background:#F2F0EB;color:#111;padding:0 20px;font:500 15px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer;white-space:nowrap;border-radius:0}
+.rollform button:disabled{opacity:.75;cursor:default}
 .rollform .hp{position:absolute;left:-9999px}
 .rollform[hidden],.rules[hidden]{display:none}
-.rollform.cta{flex-wrap:nowrap;align-items:stretch;gap:0;margin-top:0}
-.rollform.cta input[type=email]{width:100%}
-@media(max-width:480px){.rollform{flex-direction:column}.rollform button{padding:14px 18px}}
+@media(max-width:480px){.rollform{flex-direction:column}.rollform button{padding:15px 18px}}
 .rules{color:#8a857c;font-size:13px;line-height:1.5;margin:12px 0 0;max-width:460px}
-.result .rbig{color:#F2F0EB;font-size:24px;font-weight:500;letter-spacing:-.01em;margin:0 0 8px}
-.result .rsmall{color:#C4C4C4;font-size:16px;line-height:1.55;margin:0}
+.rules.err{color:#e8c9c0}
+/* Result */
+.result{max-width:460px;opacity:0;transform:translateY(6px);transition:opacity .6s ease,transform .6s ease}
+.result.show{opacity:1;transform:none}
+.result p{margin:0 0 10px;color:#D9D6CF;font-size:17px;line-height:1.55}
+.result .r1{color:#F2F0EB;font-size:24px;font-weight:500;letter-spacing:-.01em;line-height:1.3;margin-bottom:14px}
+.result .sig{color:#9a9a9a;font-style:italic;margin-top:16px}
 .whilelead{color:#D9D6CF;font:17px/1.6 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;margin:6px 0 0}
 body.won .buybox,body.won .small{display:none}
+@media(max-width:480px){.stage{--s:78px}}
 </style>
 </head>
 <body>
@@ -195,21 +220,30 @@ body.won .buybox,body.won .small{display:none}
 <div class="mono" style="color:#9a9a9a">The Identity Tax · a book by Benoît Malige</div>
 <h1>Smart enough to understand everything. Still losing to your own brain.</h1>
 <div class="note">
-<p>You came for the introduction. I'll send it, with the first two chapters: <em>Why Smart People Stay Stuck</em> and <em>You Are Not a Noun</em>.</p>
-<p>And roll the die while you're here. Roll a 6 and I'll send you the whole book instead.</p>
+<p>Enter your email below and I'll send you the introduction and the first chapter of <em>The Identity Tax</em>.</p>
+<p>But let's make this a little more interesting.</p>
+<p class="six">Roll a six and I'll send you the entire book.</p>
 </div>
 <div class="game" id="game">
-<div class="die" id="die" data-face="6" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="stage" id="stage" aria-hidden="true">
+<div class="dshadow" id="dshadow"></div>
+<div class="dlift" id="dlift"><div class="dtilt"><div class="cube" id="cube">
+<div class="core cx"></div><div class="core cy"></div><div class="core cz"></div>
+<div class="face" data-n="1"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><s></s></div>
+<div class="face" data-n="2"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><s></s></div>
+<div class="face" data-n="3"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><s></s></div>
+<div class="face" data-n="4"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><s></s></div>
+<div class="face" data-n="5"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><s></s></div>
+<div class="face" data-n="6"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><s></s></div>
+</div></div></div>
+</div>
 <form class="rollform cta" id="rollform" novalidate>
 <input type="email" name="email" placeholder="Your email" required aria-label="Your email" autocomplete="email">
 <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button type="submit">Roll the die</button>
 </form>
-<p class="rules" id="rules">Everyone gets the introduction and Chapters 1 and 2. One in six gets all 28 chapters. One roll per email. Unsubscribe anytime.</p>
-<div class="result" id="result" hidden>
-<p class="rbig" id="rbig"></p>
-<p class="rsmall" id="rsmall"></p>
-</div>
+<p class="rules" id="rules">One roll per email. Nothing to lose. Unsubscribe anytime.</p>
+<div class="result" id="result" aria-live="polite" hidden></div>
 </div>
 </div>
 </header>
@@ -307,42 +341,117 @@ body.won .buybox,body.won .small{display:none}
   });
 
 
-  var form=document.getElementById('rollform'), die=document.getElementById('die'), res=document.getElementById('result'),
-      rbig=document.getElementById('rbig'), rsmall=document.getElementById('rsmall'), rules=document.getElementById('rules');
-  function face(n){ die.setAttribute('data-face', String(n)); }
+  // ---- The die: a CSS 3D cube driven by requestAnimationFrame ----
+  var cube=document.getElementById('cube'), lift=document.getElementById('dlift'), shadow=document.getElementById('dshadow'),
+      faces=[].slice.call(cube.querySelectorAll('.face'));
+  var REST={1:[0,0],6:[0,180],3:[0,-90],4:[0,90],2:[-90,0],5:[90,0]}; // [rotateX, rotateY] that brings face n to the front
+  var TILT=[-24,-32]; // the fixed viewing angle from .dtilt
+  var NORM={1:[0,0,1],6:[0,0,-1],3:[1,0,0],4:[-1,0,0],2:[0,-1,0],5:[0,1,0]};
+  var LIGHT=(function(v){var l=Math.hypot(v[0],v[1],v[2]);return [v[0]/l,v[1]/l,v[2]/l];})([-0.45,-0.8,0.55]);
+  var ang={x:REST[5][0],y:REST[5][1],z:0};
+  function rx(v,a){var c=Math.cos(a),s=Math.sin(a);return [v[0],v[1]*c-v[2]*s,v[1]*s+v[2]*c];}
+  function ry(v,a){var c=Math.cos(a),s=Math.sin(a);return [v[0]*c+v[2]*s,v[1],-v[0]*s+v[2]*c];}
+  function rz(v,a){var c=Math.cos(a),s=Math.sin(a);return [v[0]*c-v[1]*s,v[0]*s+v[1]*c,v[2]];}
+  var D=Math.PI/180;
+  function draw(h){ // h = height above the table, 0..1
+    cube.style.transform='rotateX('+ang.x+'deg) rotateY('+ang.y+'deg) rotateZ('+ang.z+'deg)';
+    lift.style.transform='translateY('+(-h*44)+'px)';
+    shadow.style.transform='scale('+(1-h*0.45)+')'; shadow.style.opacity=String(1-h*0.6);
+    faces.forEach(function(f){ // light follows the rotation
+      var n=NORM[f.getAttribute('data-n')];
+      n=rz(n,ang.z*D); n=ry(n,ang.y*D); n=rx(n,ang.x*D); n=ry(n,TILT[1]*D); n=rx(n,TILT[0]*D);
+      var d=Math.max(0,n[0]*LIGHT[0]+n[1]*LIGHT[1]+n[2]*LIGHT[2]);
+      f.style.setProperty('--shade',(0.42*(1-d)).toFixed(3));
+    });
+  }
+  draw(0);
+  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var spinning=false, vel, t0, raf;
+  function startSpin(){
+    spinning=true; t0=performance.now();
+    vel={x:560+Math.random()*160, y:430+Math.random()*160, z:120+Math.random()*90};
+    var last=t0;
+    (function tick(now){
+      if(!spinning) return;
+      var dt=(now-last)/1000; last=now;
+      ang.x+=vel.x*dt; ang.y+=vel.y*dt; ang.z+=vel.z*dt;
+      var t=(now-t0)/1000;
+      draw(Math.min(1,t*3.5)*(0.75+0.25*Math.abs(Math.sin(t*7)))); // up into the air, a little float
+      raf=requestAnimationFrame(tick);
+    })(t0);
+  }
+  function land(n){ // glide from the current spin to face n, with two small bounces
+    return new Promise(function(done){
+      spinning=false; cancelAnimationFrame(raf);
+      if(reduce){ ang={x:REST[n][0],y:REST[n][1],z:0}; draw(0); return done(); }
+      function target(cur,goal,extra){ var base=cur+extra; return base+(((goal-base)%360)+360)%360; }
+      var from={x:ang.x,y:ang.y,z:ang.z};
+      var to={x:target(ang.x,REST[n][0],300), y:target(ang.y,REST[n][1],240), z:target(ang.z,0,90)};
+      var h0=Math.min(1,(performance.now()-t0)/1000*3.5), T=1250, s=performance.now();
+      (function tick(now){
+        var p=Math.min(1,(now-s)/T), e=1-Math.pow(1-p,4);
+        ang.x=from.x+(to.x-from.x)*e; ang.y=from.y+(to.y-from.y)*e; ang.z=from.z+(to.z-from.z)*e;
+        var h;
+        if(p<0.45){ h=h0*(1-p/0.45)*(1-p/0.45); }                       // falls to the table
+        else if(p<0.75){ var q=(p-0.45)/0.3; h=0.22*Math.sin(Math.PI*q); } // first bounce
+        else { var r=(p-0.75)/0.25; h=0.06*Math.sin(Math.PI*Math.min(1,r*1.4)); } // small settle
+        draw(Math.max(0,h));
+        if(p<1) raf=requestAnimationFrame(tick); else { ang={x:REST[n][0],y:REST[n][1],z:0}; draw(0); done(); }
+      })(s);
+    });
+  }
+
+  // ---- Playing ----
+  var form=document.getElementById('rollform'), res=document.getElementById('result'), rules=document.getElementById('rules');
+  var RULES=rules.textContent;
+  function esc(t){return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function show(lines){
+    res.innerHTML=lines.map(function(l,i){ return '<p class="'+(i===0?'r1':(l==='Stay curious.'?'sig':''))+'">'+esc(l)+'</p>'; }).join('');
+    res.hidden=false; requestAnimationFrame(function(){ requestAnimationFrame(function(){ res.classList.add('show'); }); });
+  }
+  document.getElementById('stage').addEventListener('click',function(){ if(!form.hidden) form.email.focus(); });
+  var busy=false;
   form.addEventListener('submit', async function(e){
-    e.preventDefault();
+    e.preventDefault(); if(busy) return;
     var em=form.email.value.trim(), btn=form.querySelector('button');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ rules.textContent='Please enter a valid email address.'; return; }
-    btn.disabled=true; btn.textContent='Rolling…'; die.classList.add('rolling');
+    rules.classList.remove('err'); rules.textContent=RULES;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ rules.classList.add('err'); rules.textContent='Please enter a valid email address.'; form.email.focus(); return; }
+    busy=true; btn.disabled=true; btn.textContent='Rolling…'; form.email.blur();
     try{ window.clarity && window.clarity('event','roll_submit'); }catch(_){}
-    var spin=setInterval(function(){ face(1+Math.floor(Math.random()*6)); }, 90);
-    var started=Date.now(), data=null;
+    if(!reduce) startSpin();
+    var started=performance.now(), data=null, failed=false;
     try{
-      var r=await fetch('/api/roll',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em, company:form.company.value, source:(new URLSearchParams(location.search).get('utm_source')||'')})});
-      data=await r.json(); if(!r.ok||!data.roll) throw new Error('x');
-    }catch(err){
-      clearInterval(spin); die.classList.remove('rolling'); face(6);
-      btn.disabled=false; btn.textContent='Roll the die'; rules.textContent='Something went wrong. Please try again.'; return;
+      var ctl=new AbortController(), timer=setTimeout(function(){ ctl.abort(); }, 20000);
+      var r=await fetch('/api/roll',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
+        body:JSON.stringify({email:em, company:form.company.value, source:(new URLSearchParams(location.search).get('utm_source')||'')})});
+      clearTimeout(timer);
+      data=await r.json().catch(function(){return null;});
+      if(!r.ok||!data||!(data.roll>=1&&data.roll<=6)) failed=true;
+    }catch(err){ failed=true; }
+    if(failed){
+      await land(5);
+      busy=false; btn.disabled=false; btn.textContent='Roll the die';
+      rules.classList.add('err'); rules.textContent='Something went wrong on my side and nothing was sent. Please try again.';
+      try{ window.clarity && window.clarity('event','roll_error'); }catch(_){}
+      return;
     }
-    await new Promise(function(ok){ setTimeout(ok, Math.max(0, 1400-(Date.now()-started))); });
-    clearInterval(spin); die.classList.remove('rolling'); face(data.roll); die.classList.add('landed');
-    form.hidden=true; rules.hidden=true; res.hidden=false;
+    // Keep the tumble at about two seconds in total.
+    var wait=Math.max(0, 750-(performance.now()-started)); if(wait) await new Promise(function(ok){ setTimeout(ok, wait); });
+    await land(data.roll);
+    await new Promise(function(ok){ setTimeout(ok, 350); });
+    form.hidden=true; rules.hidden=true;
     var win=data.roll===6;
     if(data.already){
-      rbig.textContent='You already rolled: a '+data.roll+'.';
-      rsmall.textContent= win ? 'The whole book is yours. Check your inbox for the access email.' : 'Your introduction and first two chapters went to your inbox. One roll per email.';
+      show(['You already rolled this one: a '+data.roll+'.', win ? 'The whole book went to your inbox the first time.' : 'Everything went to your inbox the first time.', 'Stay curious.']);
     } else if(win){
-      rbig.textContent='A 6. The whole book is yours.';
-      rsmall.textContent='It’s on its way to your inbox now: all 28 chapters, PDF and EPUB. Check the promotions tab if you don’t see it.';
+      show(['Well, that worked in your favor.','All 28 chapters are on their way to your inbox.','Stay curious.']);
     } else {
-      rbig.textContent='A '+data.roll+'. Not this time.';
-      rsmall.textContent='Your introduction and Chapters 1 and 2 are on their way to your inbox. Check the promotions tab if you don’t see them.';
+      show(['Not a six. But I appreciate a little curiosity.','I’ll throw in Chapter 2 as well.','Check your inbox.','Stay curious.']);
     }
     document.body.classList.add(win?'won':'played');
     document.getElementById('whilekick').textContent='While it lands in your inbox';
     document.getElementById('whilelead').textContent='Here’s the idea the whole book grows from. Two minutes.';
-    try{ window.clarity && window.clarity('event', win?'roll_win':'roll_lose'); if(!data.already) window.clarity('event','chapter1_signup'); }catch(_){}
+    try{ window.clarity && window.clarity('event', win?'roll_win':'roll_lose'); if(!data.already){ window.clarity('event','chapter1_signup'); } }catch(_){}
   });
     var st=document.getElementById('sticky'), bx=document.getElementById('book'), hero=document.querySelector('.cta');
   function onSticky(){
