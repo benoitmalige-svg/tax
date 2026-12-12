@@ -1,7 +1,10 @@
 // Free introduction signup.
 // Adds the email to Eden with the intro-reader tag, which starts the Eden
 // "Read the Introduction" sequence (intro PDF, then 4 emails leading to the $29 book).
-import { addContact, getContact, setFields } from './_eden.js';
+import { addContact, getContact, setFields, startAutomation } from './_eden.js';
+
+// Eden automation "Chapter 1 signup (Identity Tax page, version B)": sends Chapter 1, then 2 emails.
+const CHAPTER1_AUTOMATION = '364935e5-da82-49de-a832-030a452e7ff0';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -28,14 +31,24 @@ export default async function handler(req, res) {
   }
 
   try {
-    // Tagging intro-reader starts the Eden "Read the Introduction" sequence.
-    await addContact(email, { tags: ['intro-reader'] });
+    // Version B offers Chapter 1 after the full introduction: no tag (the store is at
+    // its 100-tag limit); they go into the Chapter 1 automation instead.
+    // Everything else: the intro-reader tag starts the "Read the Introduction" sequence.
+    const offer = body.offer === 'chapter1' ? 'chapter1' : 'intro';
+    if (offer === 'chapter1') {
+      await addContact(email);
+      await startAutomation(CHAPTER1_AUTOMATION, email);
+    } else {
+      await addContact(email, { tags: ['intro-reader'] });
+    }
     // Remember when they asked for the intro: the $19 reader price lasts 48h from here.
     const existing = await getContact(email).catch(() => null);
     const fields = (existing && existing.fields) || {};
     const variant = body.variant === 'b' ? 'b' : body.variant === 'a' ? 'a' : undefined;
     const updates = {};
-    if (!fields.intro_signed_up_at) updates.intro_signed_up_at = new Date().toISOString();
+    if (offer === 'chapter1') {
+      if (!fields.chapter1_signed_up_at) updates.chapter1_signed_up_at = new Date().toISOString();
+    } else if (!fields.intro_signed_up_at) updates.intro_signed_up_at = new Date().toISOString();
     // A/B test of the page: remember which version they signed up from (first one wins).
     if (variant && !fields.intro_page_variant) updates.intro_page_variant = variant;
     if (Object.keys(updates).length) await setFields(email, updates);
