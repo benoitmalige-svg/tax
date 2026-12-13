@@ -15,7 +15,7 @@
 import crypto from 'node:crypto';
 import { addContact, getContact, setFields, startAutomation, grantAccess } from './_eden.js';
 
-const ROLL_AUTOMATION = '364935e5-da82-49de-a832-030a452e7ff0';
+const ROLL_AUTOMATION = 'd531f5d2-45a6-451d-aef1-1f7c5d472ada'; // v2 since Dec 13: intro + Ch1, Chapter 2 next day (old flow: 364935e5)
 // "Die winners": a personal "You actually won" right away, then "How far did you get?" a week later.
 const WINNER_AUTOMATION = '22e2d5dc-b411-44ee-aeb1-68ad80085740';
 const IDENTITY_TAX_EDEN_PRODUCT = process.env.EDEN_PRODUCT_IDENTITY_TAX || '632892ce-94e6-401c-a7cc-f177e1d15183';
