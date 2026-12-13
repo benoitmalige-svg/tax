@@ -519,11 +519,14 @@ body.won .buybox,body.won .small{display:none}
         else if(!v.paused){ v._auto=true; v.pause(); }
       },{threshold:[0,0.5]}).observe(v);
     }
-    um.addEventListener('click',function(){
+    function soundOn(){
       userControlled=true; v.muted=false; v.currentTime=0; v.controls=true; um.hidden=true;
       var p=v.play(); if(p&&p.catch) p.catch(function(){});
       try{ window.clarity&&window.clarity('event','video_sound_on'); }catch(_){}
-    });
+    }
+    um.addEventListener('click',soundOn);
+    // Most people tap the video itself, not the small button: the first tap anywhere on it turns the sound on too.
+    v.addEventListener('click',function(){ if(v.muted) soundOn(); });
     v.addEventListener('pause',function(){ if(v._auto){ v._auto=false; return; } if(userControlled && !v.muted) v.dataset.userPaused='1'; });
     v.addEventListener('play',function(){ delete v.dataset.userPaused; });
     v.addEventListener('ended',function(){ um.hidden=true; v.controls=true; });
