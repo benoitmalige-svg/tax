@@ -89,7 +89,7 @@ footer{margin-top:56px;font-size:14px;color:#888}
 .act .mono{color:#8a857c;margin-bottom:4px}
 .act h3{font-size:17px;font-weight:500;color:#F2F0EB;margin:0 0 4px}
 .act p{font-size:15px;line-height:1.55;color:#C4C4C4;margin:0}
-.buybox{display:flex;gap:22px;align-items:flex-start;margin-top:56px;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.buybox{display:flex;gap:22px;align-items:flex-start;margin-top:56px;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;background:#1B1B1A;border:1px solid #2E2D2B;border-radius:14px;padding:28px 26px 26px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 .buybox .cover-lg{width:110px;margin:0;flex:none}
 .buybox .price{font-size:34px;font-weight:500;letter-spacing:-.02em;color:#F2F0EB;line-height:1}
 .buybox .incl{color:#C4C4C4;font-size:14px;line-height:1.5;margin:12px 0 18px;padding:0;list-style:none}
@@ -110,7 +110,7 @@ footer{margin-top:56px;font-size:14px;color:#888}
 .progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:30;background:rgba(17,17,17,.08);pointer-events:none;transition:opacity .3s}
 .progress.off{opacity:0}
 .progress i{display:block;height:100%;width:0;background:#111;transition:width .12s linear}
-@media(max-width:420px){.buybox{gap:16px}.buybox .cover-lg{width:84px}}
+@media(max-width:520px){.buybox{display:grid;grid-template-columns:76px 1fr;column-gap:18px;padding:22px 20px 22px}.buybox .cover-lg{width:76px;grid-row:1}.buybox>div{display:contents}.buybox .kick{grid-column:2;align-self:end}.buybox .price{grid-column:2;align-self:start;margin-top:4px}.buybox .cover-lg{grid-row:1 / span 2}.buybox .incl,.buybox .buy{grid-column:1 / -1}.buybox .incl{margin:20px 0 6px}.buybox .buy{justify-self:start}}
 .top .sub i{font-style:italic;color:#C4C4C4}
 .cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:28px}
 .cta .buy{padding:14px 24px;font-size:16px}
@@ -356,7 +356,7 @@ body.won .buybox,body.won .small{display:none}
 <button class="buy js-buy" type="button" data-where="end">Get the book <span>→</span></button>
 </div>
 </div>
-<p class="small">If Act One doesn't land for you, reply to any of my emails and I'll refund the digital copy.</p>
+<p class="small" style="margin-top:16px">If Act One doesn't land for you, reply to any of my emails and I'll refund the digital copy.</p>
 
 <footer>— Benoît · <a href="https://www.benoitmalige.com/">benoitmalige.com</a></footer>
 </div></section>
