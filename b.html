@@ -96,6 +96,7 @@ footer{margin-top:56px;font-size:14px;color:#888}
 .buybox .incl li{margin:0 0 9px;padding-left:16px;position:relative}
 .buybox .incl li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:1px;background:#888}
 .buybox .incl b{color:#F2F0EB;font-weight:500}
+.buybox .guar{color:#A9A9A9;font-size:13px;line-height:1.5;margin:14px 0 0}
 .buy{display:inline-flex;gap:10px;align-items:center;background:#F2F0EB;color:#111;border:0;border-radius:999px;padding:11px 20px;font:500 15px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}
 .buy:hover{background:#fff}
 .amz{display:block;margin-top:14px;color:#C4C4C4;font-size:14px;text-decoration:none;border-bottom:1px solid #444;width:max-content;padding-bottom:2px}
@@ -110,7 +111,7 @@ footer{margin-top:56px;font-size:14px;color:#888}
 .progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:30;background:rgba(17,17,17,.08);pointer-events:none;transition:opacity .3s}
 .progress.off{opacity:0}
 .progress i{display:block;height:100%;width:0;background:#111;transition:width .12s linear}
-@media(max-width:520px){.buybox{display:grid;grid-template-columns:76px 1fr;column-gap:18px;padding:22px 20px 22px}.buybox .cover-lg{width:76px;grid-row:1}.buybox>div{display:contents}.buybox .kick{grid-column:2;align-self:end}.buybox .price{grid-column:2;align-self:start;margin-top:4px}.buybox .cover-lg{grid-row:1 / span 2}.buybox .incl,.buybox .buy{grid-column:1 / -1}.buybox .incl{margin:20px 0 6px}.buybox .buy{justify-self:start}}
+@media(max-width:520px){.buybox{display:grid;grid-template-columns:76px 1fr;column-gap:18px;padding:22px 20px 22px}.buybox .cover-lg{width:76px;grid-row:1}.buybox>div{display:contents}.buybox .kick{grid-column:2;align-self:end}.buybox .price{grid-column:2;align-self:start;margin-top:4px}.buybox .cover-lg{grid-row:1 / span 2}.buybox .incl,.buybox .buy,.buybox .guar{grid-column:1 / -1}.buybox .incl{margin:20px 0 6px}.buybox .buy{justify-self:start}}
 .top .sub i{font-style:italic;color:#C4C4C4}
 .cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:28px}
 .cta .buy{padding:14px 24px;font-size:16px}
@@ -349,14 +350,14 @@ body.won .buybox,body.won .small{display:none}
 <div class="mono kick" style="margin-bottom:8px">The digital edition</div>
 <div class="price">$29</div>
 <ul class="incl">
-<li><b>The full book</b>, all 28 chapters, as a PDF and an EPUB. Read it tonight on your computer, phone or Kindle.</li>
-<li><b><i>Purpose</i></b>, a 33-page essay from <i>Les Essais</i>, the printed correspondence I send members each month. It isn't sold anywhere. It comes with the book.</li>
-<li><b>Short notes from me</b> as you read, one for each part of the book, with one thing to try.</li>
+<li><b>See what's been running your life, and how to stop paying for it.</b> All 28 chapters, PDF and EPUB. Start tonight on your phone or Kindle.</li>
+<li><b><i>Purpose</i>, the essay my members get.</b> 33 pages from <i>Les Essais</i>. Not sold anywhere. Yours with the book.</li>
+<li><b>You're not doing it alone.</b> Short notes from me as you read, each with one thing to try.</li>
 </ul>
 <button class="buy js-buy" type="button" data-where="end">Get the book <span>→</span></button>
+<p class="guar">Read Act One. If it doesn't land, reply to any email and I'll refund you. Keep the book.</p>
 </div>
 </div>
-<p class="small" style="margin-top:16px">If Act One doesn't land for you, reply to any of my emails and I'll refund the digital copy.</p>
 
 <footer>— Benoît · <a href="https://www.benoitmalige.com/">benoitmalige.com</a></footer>
 </div></section>
