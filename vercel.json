@@ -14,6 +14,66 @@
       "source": "/fb",
       "destination": "/?v=b&utm_source=facebook",
       "permanent": false
+    },
+    {
+      "source": "/r1",
+      "destination": "/?utm_source=facebook&utm_medium=reel&utm_campaign=r1",
+      "permanent": false
+    },
+    {
+      "source": "/r2",
+      "destination": "/?utm_source=facebook&utm_medium=reel&utm_campaign=r2",
+      "permanent": false
+    },
+    {
+      "source": "/r3",
+      "destination": "/?utm_source=facebook&utm_medium=reel&utm_campaign=r3",
+      "permanent": false
+    },
+    {
+      "source": "/r4",
+      "destination": "/?utm_source=facebook&utm_medium=reel&utm_campaign=r4",
+      "permanent": false
+    },
+    {
+      "source": "/r5",
+      "destination": "/?utm_source=facebook&utm_medium=reel&utm_campaign=r5",
+      "permanent": false
+    },
+    {
+      "source": "/r6",
+      "destination": "/?utm_source=facebook&utm_medium=reel&utm_campaign=r6",
+      "permanent": false
+    },
+    {
+      "source": "/r7",
+      "destination": "/?utm_source=facebook&utm_medium=reel&utm_campaign=r7",
+      "permanent": false
+    },
+    {
+      "source": "/r8",
+      "destination": "/?utm_source=facebook&utm_medium=reel&utm_campaign=r8",
+      "permanent": false
+    },
+    {
+      "source": "/r9",
+      "destination": "/?utm_source=facebook&utm_medium=reel&utm_campaign=r9",
+      "permanent": false
+    },
+    {
+      "source": "/r10",
+      "destination": "/?utm_source=facebook&utm_medium=reel&utm_campaign=r10",
+      "permanent": false
+    },
+    {
+      "source": "/r11",
+      "destination": "/?utm_source=facebook&utm_medium=reel&utm_campaign=r11",
+      "permanent": false
+    },
+    {
+      "source": "/r12",
+      "destination": "/?utm_source=facebook&utm_medium=reel&utm_campaign=r12",
+      "permanent": false
     }
   ]
 }
