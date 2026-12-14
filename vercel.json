@@ -74,6 +74,11 @@
       "source": "/r12",
       "destination": "/?utm_source=facebook&utm_medium=reel&utm_campaign=r12",
       "permanent": false
+    },
+    {
+      "source": "/r/:id",
+      "destination": "/?utm_source=facebook&utm_medium=reel&utm_campaign=:id",
+      "permanent": false
     }
   ]
 }
