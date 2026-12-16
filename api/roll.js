@@ -14,6 +14,7 @@
 // If delivery fails nothing is recorded, so trying again delivers (with the same number).
 import crypto from 'node:crypto';
 import { addContact, getContact, setFields, startAutomation, grantAccess } from './_eden.js';
+import { readTicket } from './roll-start.js';
 
 const ROLL_AUTOMATION = 'd531f5d2-45a6-451d-aef1-1f7c5d472ada'; // v2 since Dec 13: intro + Ch1, Chapter 2 next day (old flow: 364935e5)
 // "Die winners": a personal "You actually won" right away, then "How far did you get?" a week later.
@@ -25,10 +26,19 @@ function clean(value, max = 100) {
   return typeof value === 'string' ? value.trim().slice(0, max) : undefined;
 }
 
-// Unbiased 1..6 from HMAC bytes: bytes >= 252 are skipped (252 = 6 * 42).
-export function rollFor(email) {
+function diceSecret() {
   const secret = process.env.DICE_SECRET || ('dice-v1:' + (process.env.EDEN_API_KEY || ''));
   if (secret.length < 12) throw new Error('No secret for the die');
+  return secret;
+}
+// Separate key for version C's roll-first tickets (see roll-start.js).
+export function ticketSecret() {
+  return 'ticket-v1:' + diceSecret();
+}
+
+// Unbiased 1..6 from HMAC bytes: bytes >= 252 are skipped (252 = 6 * 42).
+export function rollFor(email) {
+  const secret = diceSecret();
   let counter = 0;
   for (;;) {
     const h = crypto.createHmac('sha256', secret).update(`${email}#${counter}`).digest();
@@ -61,7 +71,9 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, roll: stored, already: true });
     }
 
-    roll = rollFor(email);
+    // Version C: the visitor already rolled (signed ticket from /api/roll-start); deliver that number.
+    const ticketRoll = body.ticket ? readTicket(body.ticket) : null;
+    roll = ticketRoll || rollFor(email);
     await addContact(email);
     if (roll === 6) {
       await grantAccess(email, IDENTITY_TAX_EDEN_PRODUCT, { sendEmail: false }); // no generic Eden email: the winner's own emails carry the book
@@ -82,7 +94,7 @@ export default async function handler(req, res) {
     await setFields(email, {
       dice_roll: String(roll),
       dice_rolled_at: now,
-      ...(fields.intro_page_variant ? {} : { intro_page_variant: 'b' }),
+      ...(fields.intro_page_variant ? {} : { intro_page_variant: body.variant === 'c' ? 'c' : 'b' }),
       ...(fields.chapter1_signed_up_at ? {} : { chapter1_signed_up_at: now }),
     });
   } catch (err) {
