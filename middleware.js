@@ -1,13 +1,15 @@
 // A/B split for the Identity Tax page.
 // Since Dec 16 every visitor sees c.html (C, roll first, then email). B (b.html) stays at ?v=b, A (index.html) at ?v=a.
-// Force a version for checking with ?v=a, ?v=b or ?v=c.
+// To look at an old version: ?v=b&preview=1 (or ?v=a&preview=1). A bare ?v=b now shows C.
 import { rewrite, next } from '@vercel/edge';
 
 export const config = { matcher: ['/'] };
 
 export default function middleware(request) {
   const url = new URL(request.url);
-  const forced = url.searchParams.get('v');
+  // Old links in emails, bios and posts still carry ?v=b. Only a link with &preview=1 can show an old version now.
+  const asked = url.searchParams.get('v');
+  const forced = asked && (asked === 'c' || url.searchParams.get('preview') === '1') ? asked : null;
   const cookie = request.headers.get('cookie') || '';
   const saved = (cookie.match(/(?:^|;\s*)it_v=(a|b|c)\b/) || [])[1];
   // Saved 'b' from before Dec 16 is ignored: everyone sees C unless a version is forced in the link.
