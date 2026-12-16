@@ -535,7 +535,7 @@ body.won .buybox,body.won .small{display:none}
       c2.textContent='The whole book is yours. Where should I send it?';
     } else {
       c1.textContent='You rolled a '+rolled+'.';
-      c2.textContent='Not a six, but the introduction and Chapter 1 are yours. Where should I send them?';
+      c2.textContent='Not a six. But you followed your curiosity, so you get the introduction and Chapter 1 now, and Chapter 2 tomorrow. Where should I send them?';
     }
     reveal(claim); form.hidden=false; rules.hidden=false;
     requestAnimationFrame(function(){ keepInView(rules); });
@@ -584,7 +584,7 @@ body.won .buybox,body.won .small{display:none}
     } else if(win){
       show(['Done. All 28 chapters are on their way to your inbox.','Stay curious.']);
     } else {
-      show(['Done. The introduction and Chapter 1 are in your inbox now.','I’ll send you Chapter 2 tomorrow as well.','Stay curious.']);
+      show(['Done. The introduction and Chapter 1 are in your inbox now.','Chapter 2 comes tomorrow.','Stay curious.']);
     }
     document.body.classList.add(win?'won':'played');
     document.getElementById('whilekick').textContent='While it lands in your inbox';
