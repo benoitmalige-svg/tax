@@ -345,6 +345,22 @@ body.won .buybox,body.won .small{display:none}
 .quoteband .pull figcaption{color:#7a756c}
 .band.endwrap .buybox{margin-top:0}
 .band.dark .bandh{color:#F2F0EB}.band.light .bandh{color:#111}
+
+/* Equation and premise */
+.eq{margin:30px 0 18px;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.eq-total{font:500 30px/1.1 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;color:#111;margin:0 0 12px}
+.eq-row{display:flex;align-items:center;gap:12px;margin:0 0 8px}
+.eq .op{width:22px;text-align:center;font:400 24px/1 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#8a857c}
+.eq .chip{display:inline-flex;align-items:baseline;gap:10px;border-radius:999px;padding:10px 18px;font:500 18px/1.2 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.eq .chip.lite{background:#fff;border:1px solid #ddd8cd;color:#111}
+.eq .chip.ink{background:#111;color:#F2F0EB}
+.eq .times{color:#9a9a9a;font-weight:400}
+.premise{margin:40px 0 0;padding:28px 0 0;border-top:1px solid #d8d3c8;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.premise .kick{color:#7a756c;margin-bottom:10px}
+.premise .big{font:500 clamp(23px,6vw,28px)/1.25 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;color:#111;margin:0 0 16px}
+.premise p{color:#3a3a3a;font-size:17px;line-height:1.6;margin:0 0 12px}
+.premise .moves b{color:#111;font-weight:500;border-bottom:2px solid #111}
+.premise .tobook{color:#111;font-weight:500;margin-top:18px}
 </style>
 </head>
 <body>
@@ -401,12 +417,22 @@ body.won .buybox,body.won .small{display:none}
 </div>
 <figcaption class="mono">Two minutes · tap for sound</figcaption>
 </figure>
-<div class="formula">Total Cost = Objective Cost + (Identity Cost × Time)</div>
+<div class="eq" aria-label="Total cost equals objective cost plus identity cost times time">
+<div class="eq-total">Total cost</div>
+<div class="eq-row"><span class="op">=</span><span class="chip lite">Objective cost</span></div>
+<div class="eq-row"><span class="op">+</span><span class="chip ink">Identity cost<span class="times">× Time</span></span></div>
+</div>
 <div class="costs2">
 <div class="cost"><div class="mono">Paid once</div><h3>Objective cost</h3><p>What the task actually takes. The hours, the effort, the thing itself. You pay it once.</p></div>
 <div class="cost id"><div class="mono">Paid by the hour</div><h3>Identity cost</h3><p>What it takes to hold up a particular version of yourself while you do it. It runs by the hour, for as long as you keep the performance going.</p></div>
 </div>
-<p class="plain">You are not tired from your life. <b>You're tired from the person you're being while you live it.</b></p>
+<div class="premise">
+<div class="mono kick">So here's the premise</div>
+<p class="big">You are not tired from your life. You're tired from the person you're being while you live it.</p>
+<p>That person was never really chosen. It was assembled early, by other people, and you've been paying for it by the hour ever since. You can't out-work a cost that grows with time. You can only stop paying it.</p>
+<p class="moves">That takes three moves, in this order: <b>see</b> the tax, <b>clear</b> what it charges you for, and <b>become</b> the person who's left.</p>
+<p class="tobook">The book is built the same way.</p>
+</div>
 </div></section>
 
 <section class="band dark"><div class="inner">
