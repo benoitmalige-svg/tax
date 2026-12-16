@@ -361,6 +361,22 @@ body.won .buybox,body.won .small{display:none}
 .premise p{color:#3a3a3a;font-size:17px;line-height:1.6;margin:0 0 12px}
 .premise .moves b{color:#111;font-weight:500;border-bottom:2px solid #111}
 .premise .tobook{color:#111;font-weight:500;margin-top:18px}
+
+/* The equation, set like a law */
+.law{margin:30px 0 20px;background:#fbfaf7;border-top:3px double #111;border-bottom:3px double #111;padding:14px 4px 16px}
+.law-top{display:flex;justify-content:space-between;font:11px/1 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#8a857c;padding:0 10px}
+.law-eq{display:flex;align-items:flex-start;justify-content:center;gap:clamp(8px,3vw,18px);margin:22px 0 14px}
+.law-eq .t{display:flex;flex-direction:column;align-items:center}
+.law-eq .sym{font:400 clamp(44px,13vw,64px)/1 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;color:#111;white-space:nowrap}
+.law-eq .sym i{font-style:italic}
+.law-eq .x{font-style:normal;margin:0 .12em;font-size:.8em}
+.law-eq .op{font:300 clamp(36px,10vw,52px)/1.15 Charter,Georgia,serif;color:#8a857c}
+.law-eq .cap{margin-top:10px;font:10.5px/1.2 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:#7a756c;white-space:nowrap}
+.law-eq .hot .cap{color:#111;border-top:1.5px solid #111;padding-top:6px;margin-top:4px;align-self:stretch;text-align:center}
+.law-key{display:flex;justify-content:center;gap:18px;margin:0;padding-top:12px;border-top:1px solid #e4e0d6;font:13px/1.3 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#555}
+.law-key div{display:flex;gap:6px;align-items:baseline}
+.law-key dt{font:italic 17px Charter,Georgia,serif;color:#111}
+.law-key dd{margin:0}
 </style>
 </head>
 <body>
@@ -417,11 +433,17 @@ body.won .buybox,body.won .small{display:none}
 </div>
 <figcaption class="mono">Two minutes · tap for sound</figcaption>
 </figure>
-<div class="eq" aria-label="Total cost equals objective cost plus identity cost times time">
-<div class="eq-total">Total cost</div>
-<div class="eq-row"><span class="op">=</span><span class="chip lite">Objective cost</span></div>
-<div class="eq-row"><span class="op">+</span><span class="chip ink">Identity cost<span class="times">× Time</span></span></div>
+<figure class="law" aria-label="Total cost equals objective cost plus identity cost times time">
+<div class="law-top"><span>Eq. 01</span><span>The Identity Tax</span></div>
+<div class="law-eq">
+<div class="t"><span class="sym"><i>C</i></span><span class="cap">total cost</span></div>
+<div class="op">=</div>
+<div class="t"><span class="sym"><i>O</i></span><span class="cap">paid once</span></div>
+<div class="op">+</div>
+<div class="t hot"><span class="sym">(<i>I</i><span class="x">×</span><i>t</i>)</span><span class="cap">paid by the hour</span></div>
 </div>
+<dl class="law-key"><div><dt><i>O</i></dt><dd>objective cost</dd></div><div><dt><i>I</i></dt><dd>identity cost</dd></div><div><dt><i>t</i></dt><dd>time</dd></div></dl>
+</figure>
 <div class="costs2">
 <div class="cost"><div class="mono">Paid once</div><h3>Objective cost</h3><p>What the task actually takes. The hours, the effort, the thing itself. You pay it once.</p></div>
 <div class="cost id"><div class="mono">Paid by the hour</div><h3>Identity cost</h3><p>What it takes to hold up a particular version of yourself while you do it. It runs by the hour, for as long as you keep the performance going.</p></div>
