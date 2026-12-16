@@ -379,6 +379,27 @@ body.won .buybox,body.won .small{display:none}
 .lw.hot .note{color:#111}
 .law-sym{margin-top:10px;padding-top:8px;border-top:1px solid #eee9df;text-align:right;font:11px/1 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#a8a399}
 @media(max-width:380px){.lw .term{font-size:16px}.lw .note{font-size:9.5px}}
+
+/* Reader notes and reviews */
+.rnote{margin:14px 0 12px;padding:12px 14px;border-radius:10px;background:#232321;border:1px solid #2E2D2B;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.rnote blockquote{margin:0;color:#E8E5DE;font-size:15px;line-height:1.5}
+.rnote figcaption{margin-top:8px;font:11px/1.3 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.05em;text-transform:uppercase;color:#8a857c}
+.rnote figcaption b{color:#C4C4C4;font-weight:400}
+.premise .rnote{background:#fff;border-color:#ddd8cd;margin-top:22px}
+.premise .rnote blockquote{color:#1b1b1b}
+.premise .rnote figcaption b{color:#111}
+.review{margin:14px 0 0;background:#fff;border:1px solid #ddd8cd;border-radius:14px;padding:18px 18px 16px;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.rv-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.rv-top .mono{color:#8a857c;font-size:10.5px}
+.rv-top .mono:first-child::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#111;margin-right:8px;vertical-align:1px}
+.review blockquote{margin:0;color:#111;font-size:16px;line-height:1.5}
+.review .rv-lead{font-weight:500;font-size:clamp(20px,5.4vw,24px);line-height:1.3;letter-spacing:-.015em}
+.review .rv-body{color:#444;font-size:15.5px;line-height:1.55;margin:12px 0 0}
+.review figcaption{margin-top:12px;font:11px/1.3 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.05em;text-transform:uppercase;color:#8a857c}
+.review figcaption b{color:#111;font-weight:500}
+.rv-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.rv-pair{grid-template-columns:1fr}}
+.quoteband .kick{color:#7a756c}
 </style>
 </head>
 <body>
@@ -455,6 +476,7 @@ body.won .buybox,body.won .small{display:none}
 <p>That person was never really chosen. It was assembled early, by other people, and you've been paying for it by the hour ever since. You can't out-work a cost that grows with time. You can only stop paying it.</p>
 <p class="moves">That takes three moves, in this order: <b>see</b> the tax, <b>clear</b> what it charges you for, and <b>become</b> the person who's left.</p>
 <p class="tobook">The book is built the same way.</p>
+<figure class="rnote"><blockquote>“My biggest takeaway so far is that our identity is a verb and not a noun. It was really enlightening to see myself in that way.”</blockquote><figcaption><b>Jenn W.</b> · reader</figcaption></figure>
 </div>
 </div></section>
 
@@ -462,14 +484,24 @@ body.won .buybox,body.won .small{display:none}
 <div class="mono kick">What's inside</div>
 <h2 class="bandh">Three acts. The order is the method.</h2>
 <div class="acts2">
-<div class="act card"><div class="num">01</div><div class="mono">Act one</div><h3>The Tax</h3><p>Seeing it. Why smart people stay stuck, the fourteen-year-old still at the steering wheel, and why your personality is mostly a set of decisions you never got a vote on.</p><p class="promise">Find out how much of the person you call “you” was decided before you ever got a vote.</p><details class="actch"><summary>Explore the chapters <span class="chev" aria-hidden="true">⌄</span></summary><ol start="1"><li>Why Smart People Stay Stuck</li><li>You Are Not a Noun</li><li>The Second Tax</li><li>The Case for Being Selfish</li><li>You Have Three Brains, and Two Don’t Speak English</li><li>The Cracks</li><li>The Fourteen-Year-Old at the Steering Wheel</li><li>Your Personality Is a Lie</li><li>Desire Paths</li><li>The Words That Built the Cage</li></ol></details></div>
-<div class="act card"><div class="num">02</div><div class="mono">Act two</div><h3>The Subtraction</h3><p>Clearing it. The architecture of hiding, why functional isn't the same as alive, and how to let go of the version of you that got you here.</p><p class="promise">Stop improving a life you already know you don’t want. Start removing the person who keeps choosing it.</p><details class="actch"><summary>Explore the chapters <span class="chev" aria-hidden="true">⌄</span></summary><ol start="11"><li>The Architecture of Hiding</li><li>Functional Isn’t the Same as Alive</li><li>Know Less</li><li>The Arbitrary Cages</li><li>Focus on What You Hate</li><li>The Undefeated Life</li><li>Let Go of the Version That Got You Here</li><li>Interlude: The Regret That Produced Me</li></ol></details></div>
+<div class="act card"><div class="num">01</div><div class="mono">Act one</div><h3>The Tax</h3><p>Seeing it. Why smart people stay stuck, the fourteen-year-old still at the steering wheel, and why your personality is mostly a set of decisions you never got a vote on.</p><p class="promise">Find out how much of the person you call “you” was decided before you ever got a vote.</p><figure class="rnote"><blockquote>“The chapter about smart people hit home. I’m one of them even though I don’t see myself as smart.”</blockquote><figcaption><b>Alexander S.</b> · on Chapter 1</figcaption></figure><details class="actch"><summary>Explore the chapters <span class="chev" aria-hidden="true">⌄</span></summary><ol start="1"><li>Why Smart People Stay Stuck</li><li>You Are Not a Noun</li><li>The Second Tax</li><li>The Case for Being Selfish</li><li>You Have Three Brains, and Two Don’t Speak English</li><li>The Cracks</li><li>The Fourteen-Year-Old at the Steering Wheel</li><li>Your Personality Is a Lie</li><li>Desire Paths</li><li>The Words That Built the Cage</li></ol></details></div>
+<div class="act card"><div class="num">02</div><div class="mono">Act two</div><h3>The Subtraction</h3><p>Clearing it. The architecture of hiding, why functional isn't the same as alive, and how to let go of the version of you that got you here.</p><p class="promise">Stop improving a life you already know you don’t want. Start removing the person who keeps choosing it.</p><figure class="rnote"><blockquote>“I absolutely love that and relate to it so well! I have spent most of my life so incredibly anxious about the decisions I’ve made…”</blockquote><figcaption><b>Simon</b> · on the interlude, The Regret That Produced Me</figcaption></figure><details class="actch"><summary>Explore the chapters <span class="chev" aria-hidden="true">⌄</span></summary><ol start="11"><li>The Architecture of Hiding</li><li>Functional Isn’t the Same as Alive</li><li>Know Less</li><li>The Arbitrary Cages</li><li>Focus on What You Hate</li><li>The Undefeated Life</li><li>Let Go of the Version That Got You Here</li><li>Interlude: The Regret That Produced Me</li></ol></details></div>
 <div class="act card"><div class="num">03</div><div class="mono">Act three</div><h3>The Second Life</h3><p>Becoming it. Who before how, choosing your rooms, and the Double Entry Protocol, the practice I use to turn what I know into what I actually do.</p><p class="promise">Knowing exactly what needs to change won’t change much. This is where you become it.</p><details class="actch"><summary>Explore the chapters <span class="chev" aria-hidden="true">⌄</span></summary><ol start="19"><li>Awareness Without Embodiment Is Sophisticated Suffering</li><li>Running From vs. Running Toward</li><li>Choose Your Rooms</li><li>When to Break the Rules You Set for Yourself</li><li>Who Before How</li><li>The Double Entry Protocol</li><li>How to Become Unrecognizable</li><li>Unbreakable</li><li>The Problem You Can’t Solve</li><li>An Identity Worth Keeping Is One the Past Cannot Prove</li></ol></details></div>
 </div>
 </div></section>
 
-<section class="band light quoteband"><div class="inner">
-<figure class="pull pull-buy"><blockquote>“I finished the book today! Great stuff… Will go through it a second time.”</blockquote><figcaption>liighthouse, reader</figcaption></figure>
+<section class="band light quoteband" id="readers"><div class="inner">
+<div class="mono kick">From readers</div>
+<figure class="review">
+<div class="rv-top"><span class="mono">Reader review</span><span class="rv-book mono">The Identity Tax</span></div>
+<blockquote class="rv-lead">“I’ve been released from the subconscious loop of over-responsibility that numbed me to my choices as a child.”</blockquote>
+<p class="rv-body">“I am already experiencing a consistency in self-care routines that was not there before. … I look forward to gleaning more from The Identity Tax, forever thankful that I have been released into feeling safe within myself.”</p>
+<figcaption><b>Frances B.</b> · wrote this after reading the book</figcaption>
+</figure>
+<div class="rv-pair">
+<figure class="review small"><div class="rv-top"><span class="mono">Reader</span></div><blockquote>“I thought the Identity Tax was incredible. It resonated with me deeply. … It’s amazing to feel understood.”</blockquote><figcaption><b>Francesca A.</b></figcaption></figure>
+<figure class="review small"><div class="rv-top"><span class="mono">Reader</span></div><blockquote>“I finished the book today! Great stuff… Will go through it a second time.”</blockquote><figcaption><b>liighthouse</b></figcaption></figure>
+</div>
 </div></section>
 
 <section class="band dark endwrap"><div class="inner">
