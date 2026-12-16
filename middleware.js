@@ -1,6 +1,6 @@
 // A/B split for the Identity Tax page.
 // Since Dec 16 every visitor sees c.html (C, roll first, then email). B (b.html) stays at ?v=b, A (index.html) at ?v=a.
-// Force a version for checking with ?v=a or ?v=b. ?v=c previews version C (roll first, email second); nobody gets C unless they ask for it.
+// Force a version for checking with ?v=a, ?v=b or ?v=c.
 import { rewrite, next } from '@vercel/edge';
 
 export const config = { matcher: ['/'] };
