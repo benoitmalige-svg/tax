@@ -377,6 +377,18 @@ body.won .buybox,body.won .small{display:none}
 .law-key div{display:flex;gap:6px;align-items:baseline}
 .law-key dt{font:italic 17px Charter,Georgia,serif;color:#111}
 .law-key dd{margin:0}
+
+.law-title{font:500 clamp(22px,6vw,26px)/1.2 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;color:#111;padding:14px 10px 4px}
+.law-words{padding:10px 10px 4px;font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;color:#111}
+.lw{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:7px 0}
+.lw.total{font-size:clamp(26px,7.5vw,32px);font-style:italic;padding-bottom:4px}
+.lw .op{width:22px;flex:none;color:#8a857c;font-size:26px;line-height:1}
+.lw .term{font-size:clamp(22px,6.2vw,27px);line-height:1.2}
+.lw .x{color:#8a857c;font-size:.85em;margin:0 .1em}
+.lw .note{flex-basis:100%;margin-left:34px;font:10.5px/1.2 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;color:#8a857c}
+.lw.hot .term{border-bottom:2px solid #111;padding-bottom:2px}
+.lw.hot .note{color:#111}
+.law-sym{margin:10px 10px 0;padding-top:10px;border-top:1px solid #e4e0d6;text-align:right;font:italic 15px Charter,Georgia,serif;color:#8a857c;letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -435,14 +447,13 @@ body.won .buybox,body.won .small{display:none}
 </figure>
 <figure class="law" aria-label="Total cost equals objective cost plus identity cost times time">
 <div class="law-top"><span>Eq. 01</span><span>The Identity Tax</span></div>
-<div class="law-eq">
-<div class="t"><span class="sym"><i>C</i></span><span class="cap">total cost</span></div>
-<div class="op">=</div>
-<div class="t"><span class="sym"><i>O</i></span><span class="cap">paid once</span></div>
-<div class="op">+</div>
-<div class="t hot"><span class="sym">(<i>I</i><span class="x">×</span><i>t</i>)</span><span class="cap">paid by the hour</span></div>
+<div class="law-title">The math behind the hollow feeling</div>
+<div class="law-words">
+<div class="lw total">Total cost</div>
+<div class="lw"><span class="op">=</span><span class="term">Objective cost</span><span class="note">paid once</span></div>
+<div class="lw hot"><span class="op">+</span><span class="term">Identity cost <span class="x">×</span> Time</span><span class="note">paid by the hour</span></div>
 </div>
-<dl class="law-key"><div><dt><i>O</i></dt><dd>objective cost</dd></div><div><dt><i>I</i></dt><dd>identity cost</dd></div><div><dt><i>t</i></dt><dd>time</dd></div></dl>
+<div class="law-sym"><i>C</i> = <i>O</i> + (<i>I</i> × <i>t</i>)</div>
 </figure>
 <div class="costs2">
 <div class="cost"><div class="mono">Paid once</div><h3>Objective cost</h3><p>What the task actually takes. The hours, the effort, the thing itself. You pay it once.</p></div>
