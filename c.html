@@ -362,33 +362,23 @@ body.won .buybox,body.won .small{display:none}
 .premise .moves b{color:#111;font-weight:500;border-bottom:2px solid #111}
 .premise .tobook{color:#111;font-weight:500;margin-top:18px}
 
-/* The equation, set like a law */
-.law{margin:30px 0 20px;background:#fbfaf7;border-top:3px double #111;border-bottom:3px double #111;padding:14px 4px 16px}
-.law-top{display:flex;justify-content:space-between;font:11px/1 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#8a857c;padding:0 10px}
-.law-eq{display:flex;align-items:flex-start;justify-content:center;gap:clamp(8px,3vw,18px);margin:22px 0 14px}
-.law-eq .t{display:flex;flex-direction:column;align-items:center}
-.law-eq .sym{font:400 clamp(44px,13vw,64px)/1 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;color:#111;white-space:nowrap}
-.law-eq .sym i{font-style:italic}
-.law-eq .x{font-style:normal;margin:0 .12em;font-size:.8em}
-.law-eq .op{font:300 clamp(36px,10vw,52px)/1.15 Charter,Georgia,serif;color:#8a857c}
-.law-eq .cap{margin-top:10px;font:10.5px/1.2 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:#7a756c;white-space:nowrap}
-.law-eq .hot .cap{color:#111;border-top:1.5px solid #111;padding-top:6px;margin-top:4px;align-self:stretch;text-align:center}
-.law-key{display:flex;justify-content:center;gap:18px;margin:0;padding-top:12px;border-top:1px solid #e4e0d6;font:13px/1.3 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#555}
-.law-key div{display:flex;gap:6px;align-items:baseline}
-.law-key dt{font:italic 17px Charter,Georgia,serif;color:#111}
-.law-key dd{margin:0}
 
-.law-title{font:500 clamp(22px,6vw,26px)/1.2 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;color:#111;padding:14px 10px 4px}
-.law-words{padding:10px 10px 4px;font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;color:#111}
-.lw{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:7px 0}
-.lw.total{font-size:clamp(26px,7.5vw,32px);font-style:italic;padding-bottom:4px}
-.lw .op{width:22px;flex:none;color:#8a857c;font-size:26px;line-height:1}
-.lw .term{font-size:clamp(22px,6.2vw,27px);line-height:1.2}
-.lw .x{color:#8a857c;font-size:.85em;margin:0 .1em}
-.lw .note{flex-basis:100%;margin-left:34px;font:10.5px/1.2 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;color:#8a857c}
-.lw.hot .term{border-bottom:2px solid #111;padding-bottom:2px}
+/* The equation card: same family as the cost cards */
+.law{margin:26px 0 12px;background:#fff;border:1px solid #ddd8cd;border-radius:14px;padding:16px 18px 14px;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.law-top{display:flex;justify-content:space-between;font:11px/1 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;color:#8a857c}
+.law-title{font-weight:500;font-size:19px;line-height:1.25;letter-spacing:-.015em;color:#111;margin:12px 0 12px}
+.law-words{border-top:1px solid #eee9df;padding-top:10px}
+.lw{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:4px 0;color:#111}
+.lw.total{font-weight:500;font-size:17px;color:#555}
+.lw .op{width:14px;flex:none;color:#8a857c;font-size:17px}
+.lw .term{font-size:17px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.lw .x{color:#8a857c;font-weight:400;margin:0 .15em}
+.lw .note{margin-left:auto;white-space:nowrap;font:10.5px/1 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:#8a857c}
+.lw.hot .term{background:#111;color:#F2F0EB;border-radius:6px;padding:2px 8px;margin-left:-2px}
+.lw.hot .x{color:#9a9a9a}
 .lw.hot .note{color:#111}
-.law-sym{margin:10px 10px 0;padding-top:10px;border-top:1px solid #e4e0d6;text-align:right;font:italic 15px Charter,Georgia,serif;color:#8a857c;letter-spacing:.02em}
+.law-sym{margin-top:10px;padding-top:8px;border-top:1px solid #eee9df;text-align:right;font:11px/1 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#a8a399}
+@media(max-width:380px){.lw .term{font-size:16px}.lw .note{font-size:9.5px}}
 </style>
 </head>
 <body>
@@ -453,7 +443,7 @@ body.won .buybox,body.won .small{display:none}
 <div class="lw"><span class="op">=</span><span class="term">Objective cost</span><span class="note">paid once</span></div>
 <div class="lw hot"><span class="op">+</span><span class="term">Identity cost <span class="x">×</span> Time</span><span class="note">paid by the hour</span></div>
 </div>
-<div class="law-sym"><i>C</i> = <i>O</i> + (<i>I</i> × <i>t</i>)</div>
+<div class="law-sym">C = O + (I × t)</div>
 </figure>
 <div class="costs2">
 <div class="cost"><div class="mono">Paid once</div><h3>Objective cost</h3><p>What the task actually takes. The hours, the effort, the thing itself. You pay it once.</p></div>
