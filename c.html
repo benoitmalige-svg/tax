@@ -220,6 +220,7 @@ footer{margin-top:56px;font-size:14px;color:#888}
 .result .sig{color:#9a9a9a;font-style:italic;margin-top:16px}
 .whilelead{color:#D9D6CF;font:17px/1.6 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;margin:6px 0 0}
 body.won .buybox,body.won .small{display:none}
+.result a.resbtn{display:inline-block;margin:12px 0 10px;padding:13px 20px;background:#F2F0EB;color:#111;font-weight:600;text-decoration:none;border-radius:4px;line-height:1.3}
 @media(max-width:480px){.stage{--s:78px}}
 /* One screen on phones: no repeated name, smaller photo/cover, compact die and form */
 .top{padding-top:26px}
@@ -411,8 +412,8 @@ body.won .buybox,body.won .small{display:none}
 <div class="game" id="game">
 <div class="playrow">
 <div class="playtxt note">
-<p class="six">Roll a six and I'll send you the entire book for free.</p>
-<p class="else">Anything else gets you the introduction and the first chapter of <em>The Identity Tax</em>.</p>
+<p class="six">Roll a six and when you get the book, I'll add my other one, on why sharp minds overthink, with the audiobook. A $39 value, free.</p>
+<p class="else">Whatever you roll, you get the introduction and the first chapter of <em>The Identity Tax</em>.</p>
 </div>
 <div class="stage idle" id="stage" role="button" tabindex="0" aria-label="Roll the die">
 <div class="dshadow" id="dshadow"></div>
@@ -616,6 +617,7 @@ body.won .buybox,body.won .small{display:none}
   function esc(t){return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
   function reveal(el){ el.hidden=false; requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.add('show'); }); }); }
   function keepInView(el){ var rb=el.getBoundingClientRect(); if(rb.bottom>window.innerHeight-12){ window.scrollBy({top:rb.bottom-window.innerHeight+28, behavior: reduce?'auto':'smooth'}); } }
+  function addBtn(href,label,kind){ var a=document.createElement('a'); a.className='resbtn'; a.href=href; a.textContent=label; if(kind==='audit'){ a.target='_blank'; a.rel='noopener'; } a.addEventListener('click',function(){ ev(kind==='six'?'six_offer_click':'audit_click'); }); res.appendChild(a); var sg=document.createElement('p'); sg.className='sig'; sg.textContent='Stay curious.'; res.appendChild(sg); }
   function show(lines){
     res.innerHTML=lines.map(function(l,i){ return '<p class="'+(i===0?'r1':(l==='Stay curious.'?'sig':''))+'">'+esc(l)+'</p>'; }).join('');
     reveal(res); requestAnimationFrame(function(){ keepInView(res); });
@@ -640,7 +642,7 @@ body.won .buybox,body.won .small{display:none}
       // Couldn't roll on the server: fall back to the old order (email first, the roll comes with it).
       legacy=true; await land(5); rolling=false;
       tapline.hidden=true;
-      c1.textContent='Where should I send your roll?'; c2.textContent='Leave your email and the die rolls on my side. A six gets you the whole book.';
+      c1.textContent='Where should I send your roll?'; c2.textContent='Leave your email and the die rolls on my side. A six adds my other book, free with this one.';
       form.querySelector('button').textContent='Roll the die';
       reveal(claim); form.hidden=false; rules.hidden=false; ev('roll_start_error');
       return;
@@ -654,7 +656,7 @@ body.won .buybox,body.won .small{display:none}
     if(win){
       claim.classList.add('won');
       c1.textContent='You rolled a six.';
-      c2.textContent='The whole book is yours. Where should I send it?';
+      c2.textContent='Where should I send your chapters?';
     } else {
       c1.textContent='You rolled a '+rolled+'.';
       c2.textContent='Not a six. But you followed your curiosity, so you get the introduction and Chapter 1 now, and Chapter 2 tomorrow. Where should I send them?';
@@ -702,11 +704,13 @@ body.won .buybox,body.won .small{display:none}
     if(data.already){
       var same = !rolled || rolled===data.roll;
       show([same ? 'This email already rolled: a '+data.roll+'.' : 'This email already rolled once before, and got a '+data.roll+'. The first roll stands.',
-            win ? 'The whole book went to your inbox the first time.' : 'Everything went to your inbox the first time.', 'Stay curious.']);
+            'Everything went to your inbox the first time.', 'Stay curious.']);
     } else if(win){
-      show(['Done. All 28 chapters are on their way to your inbox.','Stay curious.']);
+      show(['Done. The introduction and Chapter 1 are in your inbox.','Your six: get The Identity Tax now for $29 and I\u2019ll add Unf*ck Your Thinking, my book on why sharp minds overthink, with the audiobook. A $39 value, free. This holds for 48 hours.']);
+      addBtn(data.offer ? '/api/six?t='+encodeURIComponent(data.offer) : '#book', 'Get The Identity Tax, second book included', 'six');
     } else {
-      show(['Done. The introduction and Chapter 1 are in your inbox now.','Chapter 2 comes tomorrow.','Stay curious.']);
+      show(['Done. The introduction and Chapter 1 are in your inbox.','A bonus for rolling: your personal Identity Audit, free. Answer 20 questions about how you actually live, and get back a written report on the pattern underneath, built from your own answers. About 15 minutes.']);
+      addBtn('https://tally.so/r/woXLQM?utm_source=identity-tax&utm_medium=page&utm_campaign=bonus-audit', 'Get my free Identity Audit', 'audit');
     }
     document.body.classList.add(win?'won':'played');
     document.getElementById('whilekick').textContent='While it lands in your inbox';

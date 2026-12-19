@@ -7,19 +7,20 @@
 //  - The first outcome is also stored on the Eden contact (dice_roll); a stored value wins.
 //
 // Delivery:
-//  - 6:   free access to The Identity Tax on Eden (Eden sends its access email).
+//  - 6:   (since Dec 19) the same chapters, plus a 48-hour offer: the book with Unf*ck Your Thinking included (see SIX_AUTOMATION, /api/six).
 //  - 1-5: the Eden automation "Chapter 1 signup (Identity Tax page, version B)", whose
 //         first email sends the introduction + Chapters 1 and 2.
 // The page only shows "on its way" after this returns ok, i.e. after delivery was started.
 // If delivery fails nothing is recorded, so trying again delivers (with the same number).
 import crypto from 'node:crypto';
-import { addContact, getContact, setFields, startAutomation, grantAccess } from './_eden.js';
+import { addContact, getContact, setFields, startAutomation } from './_eden.js';
 import { readTicket } from './roll-start.js';
 
 const ROLL_AUTOMATION = '7a1a7e5a-9ca6-40f9-a383-3469012573ff'; // v3 48-hour book sequence (restored Dec 16 18:55)
 // "Die winners": a personal "You actually won" right away, then "How far did you get?" a week later.
-const WINNER_AUTOMATION = '22e2d5dc-b411-44ee-aeb1-68ad80085740';
-const IDENTITY_TAX_EDEN_PRODUCT = process.env.EDEN_PRODUCT_IDENTITY_TAX || '632892ce-94e6-401c-a7cc-f177e1d15183';
+// Old "Die winners" automation (free book), no longer started: 22e2d5dc-b411-44ee-aeb1-68ad80085740
+// Sixes from Dec 19: 48h offer emails (sequence a1a7b0f2, deadline offer on the two-book bundle).
+const SIX_AUTOMATION = '449f8da5-20cc-4585-ac9c-0b58ce23044a';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function clean(value, max = 100) {
@@ -75,12 +76,11 @@ export default async function handler(req, res) {
     const ticketRoll = body.ticket ? readTicket(body.ticket) : null;
     roll = ticketRoll || rollFor(email);
     await addContact(email);
+    // Everyone gets the introduction and chapters. A six also gets a 48-hour offer:
+    // The Identity Tax at $29 with Unf*ck Your Thinking + audiobook included (Dec 19 change; sixes no longer get the book free).
+    await startAutomation(ROLL_AUTOMATION, email);
     if (roll === 6) {
-      await grantAccess(email, IDENTITY_TAX_EDEN_PRODUCT, { sendEmail: false }); // no generic Eden email: the winner's own emails carry the book
-      // The book is delivered; the personal note must never block it.
-      try { await startAutomation(WINNER_AUTOMATION, email); } catch (err) { console.error('roll: winner note failed', email, err); }
-    } else {
-      await startAutomation(ROLL_AUTOMATION, email);
+      try { await startAutomation(SIX_AUTOMATION, email); } catch (err) { console.error('roll: six offer emails failed', email, err); }
     }
   } catch (err) {
     console.error('roll: delivery failed', email, err);
@@ -100,7 +100,26 @@ export default async function handler(req, res) {
   } catch (err) {
     console.error('roll: could not record the roll', email, err);
   }
-  return res.status(200).json({ ok: true, roll });
+  const out = { ok: true, roll };
+  if (roll === 6) out.offer = signOffer(Math.floor(Date.now() / 1000) + SIX_OFFER_S);
+  return res.status(200).json(out);
+}
+
+// The page's own six link: a signed expiry, checked by /api/six before it sends anyone to checkout.
+export const SIX_OFFER_S = 48 * 3600;
+export function signOffer(exp) {
+  const sig = crypto.createHmac('sha256', 'six-v1:' + diceSecret()).update('six:' + exp).digest('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return exp + '.' + sig;
+}
+export function readOffer(t) {
+  if (typeof t !== 'string' || t.length > 120) return null;
+  const [e] = t.split('.');
+  const exp = Number(e);
+  if (!Number.isFinite(exp)) return null;
+  const good = signOffer(exp);
+  const a = Buffer.from(good), b = Buffer.from(t);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+  return exp;
 }
 
 function safeParse(text) {
