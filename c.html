@@ -412,8 +412,8 @@ body.won .buybox,body.won .small{display:none}
 <div class="game" id="game">
 <div class="playrow">
 <div class="playtxt note">
-<p class="six">Roll a six and when you get the book, I'll add my other one, on why sharp minds overthink, with the audiobook. A $39 value, free.</p>
-<p class="else">Whatever you roll, you get the introduction and the first chapter of <em>The Identity Tax</em>.</p>
+<p class="six">Roll a six to unlock a secret offer.</p>
+<p class="else">Whatever you roll, you'll get the introduction and first chapter of <em>The Identity Tax</em>.</p>
 </div>
 <div class="stage idle" id="stage" role="button" tabindex="0" aria-label="Roll the die">
 <div class="dshadow" id="dshadow"></div>
@@ -642,7 +642,7 @@ body.won .buybox,body.won .small{display:none}
       // Couldn't roll on the server: fall back to the old order (email first, the roll comes with it).
       legacy=true; await land(5); rolling=false;
       tapline.hidden=true;
-      c1.textContent='Where should I send your roll?'; c2.textContent='Leave your email and the die rolls on my side. A six adds my other book, free with this one.';
+      c1.textContent='Where should I send your roll?'; c2.textContent='Leave your email and the die rolls on my side. A six unlocks the secret offer.';
       form.querySelector('button').textContent='Roll the die';
       reveal(claim); form.hidden=false; rules.hidden=false; ev('roll_start_error');
       return;
@@ -656,7 +656,7 @@ body.won .buybox,body.won .small{display:none}
     if(win){
       claim.classList.add('won');
       c1.textContent='You rolled a six.';
-      c2.textContent='Where should I send your chapters?';
+      c2.textContent='Your secret offer is unlocked. Where should I send it, with your chapters?';
     } else {
       c1.textContent='You rolled a '+rolled+'.';
       c2.textContent='Not a six. But you followed your curiosity, so you get the introduction and Chapter 1 now, and Chapter 2 tomorrow. Where should I send them?';
@@ -706,7 +706,7 @@ body.won .buybox,body.won .small{display:none}
       show([same ? 'This email already rolled: a '+data.roll+'.' : 'This email already rolled once before, and got a '+data.roll+'. The first roll stands.',
             'Everything went to your inbox the first time.', 'Stay curious.']);
     } else if(win){
-      show(['Done. The introduction and Chapter 1 are in your inbox.','Your six: get The Identity Tax now for $29 and I\u2019ll add Unf*ck Your Thinking, my book on why sharp minds overthink, with the audiobook. A $39 value, free. This holds for 48 hours.']);
+      show(['Done. The introduction and Chapter 1 are in your inbox.','Your secret offer: get The Identity Tax now for $29 and I\u2019ll add Unf*ck Your Thinking, my book on why sharp minds overthink, with the audiobook. A $39 value, free. This holds for 48 hours.']);
       addBtn(data.offer ? '/api/six?t='+encodeURIComponent(data.offer) : '#book', 'Get The Identity Tax, second book included', 'six');
     } else {
       show(['Done. The introduction and Chapter 1 are in your inbox.','A bonus for rolling: your personal Identity Audit, free. Answer 20 questions about how you actually live, and get back a written report on the pattern underneath, built from your own answers. About 15 minutes.']);
