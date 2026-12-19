@@ -220,6 +220,7 @@ footer{margin-top:56px;font-size:14px;color:#888}
 .result .sig{color:#9a9a9a;font-style:italic;margin-top:16px}
 .whilelead{color:#D9D6CF;font:17px/1.6 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;margin:6px 0 0}
 body.won .buybox,body.won .small{display:none}
+.result a.vidlink{display:block;margin:2px 0 12px;color:#D9D6CF;font-size:15px;line-height:1.5;text-decoration:underline;text-underline-offset:3px}
 .result a.resbtn{display:inline-block;margin:12px 0 10px;padding:13px 20px;background:#F2F0EB;color:#111;font-weight:600;text-decoration:none;border-radius:4px;line-height:1.3}
 @media(max-width:480px){.stage{--s:78px}}
 /* One screen on phones: no repeated name, smaller photo/cover, compact die and form */
@@ -617,7 +618,7 @@ body.won .buybox,body.won .small{display:none}
   function esc(t){return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
   function reveal(el){ el.hidden=false; requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.add('show'); }); }); }
   function keepInView(el){ var rb=el.getBoundingClientRect(); if(rb.bottom>window.innerHeight-12){ window.scrollBy({top:rb.bottom-window.innerHeight+28, behavior: reduce?'auto':'smooth'}); } }
-  function addBtn(href,label,kind){ var a=document.createElement('a'); a.className='resbtn'; a.href=href; a.textContent=label; if(kind==='audit'){ a.target='_blank'; a.rel='noopener'; } a.addEventListener('click',function(){ ev(kind==='six'?'six_offer_click':'audit_click'); }); res.appendChild(a); var sg=document.createElement('p'); sg.className='sig'; sg.textContent='Stay curious.'; res.appendChild(sg); }
+  function addBtn(href,label,kind){ var a=document.createElement('a'); a.className='resbtn'; a.href=href; a.textContent=label; if(kind==='audit'){ a.target='_blank'; a.rel='noopener'; } a.addEventListener('click',function(){ ev(kind==='six'?'six_offer_click':'audit_click'); }); res.appendChild(a); var vl=document.createElement('a'); vl.className='vidlink'; vl.href='#next'; vl.textContent='Not ready yet? First, see the two costs behind everything you do. Two minutes.'; vl.addEventListener('click',function(e){ e.preventDefault(); ev('video_link_click'); var nx=document.getElementById('next'); if(nx){ nx.scrollIntoView({behavior: reduce?'auto':'smooth', block:'start'}); } var v=document.getElementById('twocosts'); if(v){ try{ v.muted=false; var p=v.play(); if(p&&p.catch){ p.catch(function(){ v.muted=true; v.play().catch(function(){}); }); } }catch(_){} } }); res.appendChild(vl); var sg=document.createElement('p'); sg.className='sig'; sg.textContent='Stay curious.'; res.appendChild(sg); }
   function show(lines){
     res.innerHTML=lines.map(function(l,i){ return '<p class="'+(i===0?'r1':(l==='Stay curious.'?'sig':''))+'">'+esc(l)+'</p>'; }).join('');
     reveal(res); requestAnimationFrame(function(){ keepInView(res); });
