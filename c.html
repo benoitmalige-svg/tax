@@ -715,7 +715,7 @@ body.won .buybox,body.won .small{display:none}
     document.body.classList.add(win?'won':'played');
     document.getElementById('whilekick').textContent='While it lands in your inbox';
     document.getElementById('whilelead').textContent='Here’s the premise behind the book. Two minutes.';
-    setTimeout(function(){ var nx=document.getElementById('next'); if(nx){ nx.scrollIntoView({behavior: reduce?'auto':'smooth', block:'start'}); } }, 4000);
+    // No auto-scroll: the result now holds the six offer / audit button, keep it in view (Dec 19).
     ev(win?'roll_win':'roll_lose'); if(!data.already){ ev('chapter1_signup'); }
   });
 
