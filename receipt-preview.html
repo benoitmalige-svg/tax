@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Identity Tax by Benoit Malige | The introduction, free</title>
+<meta name="description" content="Smart enough to understand everything. Still losing to your own brain. The introduction and first two chapters of The Identity Tax, free.">
+<link rel="canonical" href="https://identity-tax.benoitmalige.com/">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="book">
+<meta property="og:title" content="The Identity Tax by Benoit Malige">
+<meta property="og:description" content="How to stop paying for a self you never chose.">
+<meta property="og:image" content="https://identity-tax.benoitmalige.com/img/og.jpg">
+<link rel="preload" href="/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/img/portrait-224.webp" as="image" fetchpriority="high">
+<script>
+// Clarity loads right away (async, never blocks the page), so quick leavers are counted the same way as on version B.
+window.clarity=function(){};
+window.clarity('set','variant','c');
+</script>
+<style>
+@font-face{font-family:Geist;src:url(/fonts/Geist-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Geist;src:url(/fonts/Geist-Medium.woff2) format("woff2");font-weight:500 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(/fonts/GeistMono-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#fbfaf7;color:#1b1b1b;font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;padding:56px 22px 80px}
+a{color:inherit}
+.by{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7a756c}
+h1{font-size:clamp(34px,8vw,48px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:10px 0 6px}
+.sub{font-style:italic;color:#555;margin:0 0 40px}
+p{margin:0 0 1.1em}
+.note p{margin-bottom:.9em}
+hr{border:0;border-top:1px solid #ddd8cd;margin:44px 0}
+h2{font-size:15px;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#7a756c;margin:0 0 24px}
+.beat{font-weight:700;margin:1.4em 0}
+.end{margin-top:48px}
+.opt{display:block;border:1.5px solid #1b1b1b;padding:18px 20px;margin:0 0 14px;text-decoration:none;cursor:pointer;background:#fff;width:100%;text-align:left;font:inherit;color:inherit}
+.opt:hover{background:#1b1b1b;color:#fbfaf7}
+.opt b{display:block;font-size:20px}
+.opt span{display:block;font-size:16px;color:inherit;opacity:.75;margin-top:2px}
+.small{font-size:15px;color:#666}
+ol{padding:0;margin:0;list-style:none;counter-reset:c}
+ol li{counter-increment:c;font-size:16px;padding:4px 0}
+ol li::before{content:counter(c) ".";display:inline-block;width:2.2em;color:#9a958b;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+ol li.act{counter-increment:none;font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7a756c;margin-top:18px}
+ol li.act::before{content:"";width:0}
+footer{margin-top:56px;font-size:14px;color:#888}
+
+.dark{background:#111;color:#F2F0EB}
+.top{max-width:640px;margin:0 auto;padding:22px 22px 56px;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.top nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px}
+.top nav a{text-decoration:none}
+.top .home{font-size:15px;font-weight:500;letter-spacing:-.01em}
+.mono{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.top nav .mono{color:#9a9a9a}
+.faces{display:flex;align-items:flex-end;gap:18px;margin-bottom:28px}
+.portrait{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:50% 40%;filter:grayscale(1)}
+.cover-sm{width:78px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.6))}
+.top h1{font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;letter-spacing:-.03em;font-size:clamp(34px,9vw,48px);line-height:1.05;margin:8px 0 6px}
+.top .sub{font-style:normal;color:#9a9a9a;font-size:17px;margin:0 0 30px}
+.top .note p{color:#D9D6CF;font-size:17px;line-height:1.6;margin:0 0 14px}
+.top .note p:first-child{color:#F2F0EB;font-size:20px;font-weight:500}
+.jump{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:15px}
+.jump a{text-decoration:none;border-bottom:1px solid #444;padding-bottom:3px;color:#C4C4C4}
+.jump a:hover{color:#F2F0EB}
+.paper{background:#fbfaf7}
+.paper main{padding-top:52px}
+.endwrap{padding:56px 22px 70px}
+.endwrap .inner{max-width:640px;margin:0 auto}
+.endwrap .lead{font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:22px;font-weight:500;letter-spacing:-.02em;color:#F2F0EB;margin:0 0 22px}
+.endwrap .cover-lg{display:block;width:140px;margin:0 0 28px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.dark .opt{background:transparent;border-color:#F2F0EB;color:#F2F0EB;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.dark .opt:hover{background:#F2F0EB;color:#111}
+.dark .opt.main{background:#F2F0EB;color:#111}
+.dark .opt.main:hover{background:#fff}
+.dark .small{color:#9a9a9a;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.dark h2{color:#9a9a9a}
+.dark ol li{color:#D9D6CF;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:15px}
+.dark ol li.act{color:#9a9a9a}
+.dark hr{border-top-color:#2a2a2a}
+.dark footer{color:#777;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+
+.after{max-width:640px;margin:0 auto;padding:0 22px 56px}
+.rest{display:inline-block;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:15px;font-weight:500;color:#1b1b1b;text-decoration:none;border:1px solid #1b1b1b;border-radius:999px;padding:10px 18px}
+.rest:hover{background:#1b1b1b;color:#fbfaf7}
+.endwrap .kick{color:#9a9a9a;margin-bottom:14px}
+.formula{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:clamp(14px,3.8vw,17px);color:#F2F0EB;border:1px solid #333;padding:16px 16px;margin:6px 0 22px;line-height:1.5}
+.costs{margin:0 0 20px;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.costs dt{color:#F2F0EB;font-weight:500;font-size:16px;margin-top:12px}
+.costs dd{margin:4px 0 0;color:#C4C4C4;font-size:15px;line-height:1.55}
+.plain{font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#F2F0EB;font-size:18px;line-height:1.5;margin:24px 0 0}
+.acts{border-top:1px solid #2a2a2a;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.act{padding:16px 0;border-bottom:1px solid #2a2a2a}
+.act .mono{color:#8a857c;margin-bottom:4px}
+.act h3{font-size:17px;font-weight:500;color:#F2F0EB;margin:0 0 4px}
+.act p{font-size:15px;line-height:1.55;color:#C4C4C4;margin:0}
+.buybox{display:flex;gap:22px;align-items:flex-start;margin-top:56px;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;background:#1B1B1A;border:1px solid #2E2D2B;border-radius:14px;padding:28px 26px 26px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.buybox .cover-lg{width:110px;margin:0;flex:none}
+.buybox .price{font-size:34px;font-weight:500;letter-spacing:-.02em;color:#F2F0EB;line-height:1}
+.buybox .incl{color:#C4C4C4;font-size:14px;line-height:1.5;margin:12px 0 18px;padding:0;list-style:none}
+.buybox .incl li{margin:0 0 9px;padding-left:16px;position:relative}
+.buybox .incl li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:1px;background:#888}
+.buybox .incl b{color:#F2F0EB;font-weight:500}
+.buybox .guar{color:#A9A9A9;font-size:13px;line-height:1.5;margin:14px 0 0}
+.buy{display:inline-flex;gap:10px;align-items:center;background:#F2F0EB;color:#111;border:0;border-radius:999px;padding:11px 20px;font:500 15px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}
+.buy:hover{background:#fff}
+.amz{display:block;margin-top:14px;color:#C4C4C4;font-size:14px;text-decoration:none;border-bottom:1px solid #444;width:max-content;padding-bottom:2px}
+.amz:hover{color:#F2F0EB}
+.endwrap .small{margin-top:22px;font-size:13px}
+.chapters{margin-top:44px;border-top:1px solid #2a2a2a;padding-top:16px}
+.chapters summary{cursor:pointer;color:#9a9a9a;list-style:none}
+.chapters summary::-webkit-details-marker{display:none}
+.chapters summary::after{content:" +"}
+.chapters[open] summary::after{content:" −"}
+.chapters ol{margin-top:12px}
+.progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:30;background:rgba(17,17,17,.08);pointer-events:none;transition:opacity .3s}
+.progress.off{opacity:0}
+.progress i{display:block;height:100%;width:0;background:#111;transition:width .12s linear}
+@media(max-width:520px){.buybox{display:grid;grid-template-columns:76px 1fr;column-gap:18px;padding:22px 20px 22px}.buybox .cover-lg{width:76px;grid-row:1}.buybox>div{display:contents}.buybox .kick{grid-column:2;align-self:end}.buybox .price{grid-column:2;align-self:start;margin-top:4px}.buybox .cover-lg{grid-row:1 / span 2}.buybox .incl,.buybox .buy,.buybox .guar{grid-column:1 / -1}.buybox .incl{margin:20px 0 6px}.buybox .buy{justify-self:start}}
+.top .sub i{font-style:italic;color:#C4C4C4}
+.cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:28px}
+.cta .buy{padding:14px 24px;font-size:16px}
+.startread{color:#C4C4C4;text-decoration:none;border-bottom:1px solid #444;padding-bottom:3px;font-size:15px}
+.startread:hover{color:#F2F0EB}
+.refund{color:#8a857c;font-size:13px;margin:16px 0 0}
+.ch1{max-width:640px;margin:0 auto;padding:8px 22px 40px;border-top:1px solid #e4e1da}
+.ch1-lead{font-size:19px;line-height:1.55;margin:28px 0 6px;color:#1b1b1b}
+.ch1-ask{font-size:19px;line-height:1.55;margin:0 0 16px;color:#1b1b1b}
+.ch1-form{display:flex;max-width:460px;border:1px solid #1b1b1b;background:#fff}
+.ch1-form input[type=email]{flex:1;min-width:0;border:0;background:transparent;padding:14px 16px;font:16px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1b1b1b}
+.ch1-form input:focus{outline:none}
+.ch1-form button{border:0;background:#1b1b1b;color:#fbfaf7;padding:0 18px;font:500 15px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.ch1-form .hp{position:absolute;left:-9999px}
+.ch1-note{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#777;margin:10px 0 0}
+.ch1.done .ch1-form{display:none}
+@media(max-width:480px){.ch1-form{flex-direction:column}.ch1-form button{padding:13px 18px}}
+.dark-btn{background:#1b1b1b;color:#fbfaf7}
+.dark-btn:hover{background:#000}
+.after{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.seeinside{font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:15px;color:#555;text-decoration:none;border-bottom:1px solid #ccc;padding-bottom:2px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#111;color:#F2F0EB;font:14px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;border-top:1px solid #2a2a2a;transform:translateY(110%);transition:transform .25s}
+.sticky b{font-weight:500}
+.sticky .buy{padding:9px 16px;font-size:14px}
+.sticky.on{transform:none}
+@media(max-width:760px){.sticky{display:flex}}
+
+.vid{margin:8px 0 34px;max-width:360px}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;border:1px solid #2a2a2a}
+.vid figcaption{color:#8a857c;margin-top:8px}
+
+.vwrap{position:relative}
+.unmute{position:absolute;left:12px;bottom:12px;background:rgba(17,17,17,.78);color:#F2F0EB;border:1px solid rgba(242,240,235,.35);border-radius:999px;padding:8px 14px;font:500 13px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
+.unmute[hidden]{display:none}
+.readbtn{display:inline-flex;align-items:center;background:#F2F0EB;color:#111;border-radius:999px;padding:14px 24px;font:500 16px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;text-decoration:none}
+.readbtn:hover{background:#fff}
+.buy.ghost{background:transparent;color:#C4C4C4;border:1px solid #444;padding:13px 20px;font-size:15px}
+.buy.ghost:hover{color:#F2F0EB;border-color:#888;background:transparent}
+.top .free{color:#8a857c;font-size:13px;margin:12px 0 0}
+.top .vid{margin:22px 0 6px;max-width:300px}
+.ch1top{border-top:1px solid #2a2a2a;padding:0;margin-top:34px;max-width:none}
+.ch1top .ch1-ask{color:#F2F0EB;font-size:17px;margin:24px 0 12px}
+.ch1top .ch1-form{border-color:#F2F0EB;background:transparent}
+.ch1top .ch1-form input[type=email]{color:#F2F0EB}
+.ch1top .ch1-form button{background:#F2F0EB;color:#111}
+.ch1top .ch1-note{color:#8a857c}
+.top .orbuy{color:#8a857c;font-size:14px;margin:18px 0 0}
+.linkbuy{background:none;border:0;padding:0;color:#C4C4C4;font:inherit;border-bottom:1px solid #444;cursor:pointer}
+.linkbuy:hover{color:#F2F0EB}
+.game{margin-top:8px}
+.note .six{color:#F2F0EB}
+/* The die */
+.stage{--s:86px;position:relative;width:calc(var(--s)*2.2);height:calc(var(--s)*1.9);margin:22px 0 8px;perspective:900px;perspective-origin:50% 30%}
+.dshadow{position:absolute;left:50%;bottom:6px;width:calc(var(--s)*1.15);height:calc(var(--s)*.22);margin-left:calc(var(--s)*-.575);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,0));filter:blur(3px);transform-origin:50% 50%}
+.dlift{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)*-.55) 0 0 calc(var(--s)*-.5);transform-style:preserve-3d}
+.dtilt{width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-40deg) rotateY(-30deg)}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.cube .face,.cube .core{position:absolute;inset:0;border-radius:19%}
+.core{background:#cfc6b4}
+.core.cx{transform:rotateY(90deg)}
+.core.cy{transform:rotateX(90deg)}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:15%;
+  background:radial-gradient(120% 120% at 30% 25%,#fbf8f1 0%,#f1ebdf 55%,#e4dccb 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 -6px 10px rgba(120,105,80,.18),inset 0 5px 8px rgba(255,255,255,.6)}
+.face s{position:absolute;inset:0;border-radius:inherit;background:#1d1a14;opacity:var(--shade,0);pointer-events:none}
+.face b{display:block;width:62%;height:62%;margin:auto;border-radius:50%;visibility:hidden;
+  background:radial-gradient(circle at 50% 38%,#000 0%,#141210 55%,#2b261e 100%);
+  box-shadow:inset 0 2px 2px rgba(0,0,0,.9),inset 0 -1px 1px rgba(255,255,255,.12),0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(120,105,80,.25)}
+.face[data-n="1"]{transform:translateZ(calc(var(--s)/2))}
+.face[data-n="6"]{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.face[data-n="3"]{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.face[data-n="4"]{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.face[data-n="2"]{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+.face[data-n="5"]{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+.face[data-n="1"] b:nth-child(5),
+.face[data-n="2"] b:nth-child(1),.face[data-n="2"] b:nth-child(9),
+.face[data-n="3"] b:nth-child(1),.face[data-n="3"] b:nth-child(5),.face[data-n="3"] b:nth-child(9),
+.face[data-n="4"] b:nth-child(1),.face[data-n="4"] b:nth-child(3),.face[data-n="4"] b:nth-child(7),.face[data-n="4"] b:nth-child(9),
+.face[data-n="5"] b:nth-child(1),.face[data-n="5"] b:nth-child(3),.face[data-n="5"] b:nth-child(5),.face[data-n="5"] b:nth-child(7),.face[data-n="5"] b:nth-child(9),
+.face[data-n="6"] b:nth-child(1),.face[data-n="6"] b:nth-child(3),.face[data-n="6"] b:nth-child(4),.face[data-n="6"] b:nth-child(6),.face[data-n="6"] b:nth-child(7),.face[data-n="6"] b:nth-child(9){visibility:visible}
+.face[data-n="1"] b:nth-child(5){width:74%;height:74%}
+/* Form */
+.rollform{display:flex;max-width:460px;border:1px solid #F2F0EB;margin:0}
+.rollform.cta{flex-wrap:nowrap;align-items:stretch;gap:0;margin-top:0}
+.rollform input[type=email]{flex:1;min-width:0;width:100%;border:0;background:transparent;padding:15px 16px;font:16px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#F2F0EB;border-radius:0}
+.rollform input:focus{outline:none}
+.rollform button{border:0;background:#F2F0EB;color:#111;padding:0 20px;font:500 15px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer;white-space:nowrap;border-radius:0}
+.rollform button:disabled{opacity:.75;cursor:default}
+.rollform .hp{position:absolute;left:-9999px}
+.rollform[hidden],.rules[hidden]{display:none}
+@media(max-width:480px){.rollform{flex-direction:column}.rollform button{padding:15px 18px}}
+.rules{color:#8a857c;font-size:13px;line-height:1.5;margin:12px 0 0;max-width:460px}
+.rules.err{color:#e8c9c0}
+/* Result */
+.result{max-width:460px;opacity:0;transform:translateY(6px);transition:opacity .6s ease,transform .6s ease}
+.result.show{opacity:1;transform:none}
+.result p{margin:0 0 10px;color:#D9D6CF;font-size:17px;line-height:1.55}
+.result .r1{color:#F2F0EB;font-size:24px;font-weight:500;letter-spacing:-.01em;line-height:1.3;margin-bottom:14px}
+.result .sig{color:#9a9a9a;font-style:italic;margin-top:16px}
+.whilelead{color:#D9D6CF;font:17px/1.6 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;margin:6px 0 0}
+body.won .buybox,body.won .small{display:none}
+.result a.vidlink{display:block;margin:2px 0 12px;color:#D9D6CF;font-size:15px;line-height:1.5;text-decoration:underline;text-underline-offset:3px}
+.result a.resbtn{display:inline-block;margin:12px 0 10px;padding:13px 20px;background:#F2F0EB;color:#111;font-weight:600;text-decoration:none;border-radius:4px;line-height:1.3}
+@media(max-width:480px){.stage{--s:78px}}
+/* One screen on phones: no repeated name, smaller photo/cover, compact die and form */
+.top{padding-top:26px}
+.faces{gap:12px;margin-bottom:18px}
+.portrait{width:72px;height:72px}
+.cover-sm{width:50px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6))}
+.top h1{margin-top:0}
+.top .note p:first-child{font-size:18px}
+.stage{margin:14px 0 6px}
+@media(max-width:480px){
+  .top{padding:18px 20px 40px}
+  .faces{margin-bottom:14px}
+  .top h1{font-size:31px;line-height:1.06;margin-bottom:10px}
+  .top .note p{font-size:16px;line-height:1.5;margin:0 0 8px}
+  .top .note p:first-child{font-size:16px;font-weight:500}
+  .stage{--s:54px;width:120px;height:92px;margin:10px 0 6px}
+  .rollform{flex-direction:row}
+  .rollform input[type=email]{padding:13px 12px;font-size:16px}
+  .rollform button{padding:0 14px;font-size:14px}
+  .rules{margin-top:8px;font-size:12px}
+  .result .r1{font-size:21px;margin-bottom:10px}
+  .result p{font-size:16px;margin-bottom:6px}
+}
+.playrow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:2px 0 14px}
+.playtxt{flex:1;min-width:0}
+.playtxt p:first-child{color:#D9D6CF!important;font-size:17px!important;font-weight:400!important}
+.playrow .stage{flex:none;margin:0}
+@media(max-width:480px){
+  .playrow{gap:10px;margin:0 0 12px}
+  .playtxt p,.playtxt p:first-child{font-size:16px!important}
+  .playrow .stage{--s:52px;width:104px;height:96px}
+}
+/* Die gets its own strip between the offer and the email box, and rolls across it */
+.playrow{display:block;margin:0}
+.playrow .stage{--s:56px;width:100%;max-width:460px;height:calc(var(--s)*1.8);margin:8px 0 18px;perspective:800px}
+.playrow .dlift{left:calc(var(--s)*.2);top:auto;bottom:calc(var(--s)*.3);margin:0}
+.playrow .dshadow{left:calc(var(--s)*.2 + var(--s)*.5);bottom:calc(var(--s)*.16)}
+@media(max-width:480px){ .playrow .stage{--s:48px;width:100%;height:calc(var(--s)*1.95);margin:6px 0 16px} }
+.reader{max-width:460px;margin:44px 0 0;padding:22px 0 0;border-top:1px solid #2a2a2a}
+.reader blockquote{margin:0}
+.reader p{color:#D9D6CF;font:16px/1.6 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;margin:0 0 12px}
+.reader figcaption{color:#9a9a9a;font:13px/1.4 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;margin-top:6px}
+.reader figcaption em{font-style:italic}
+@media(max-width:480px){.reader{margin-top:36px}.reader p{font-size:15px}}
+.readers{max-width:460px;margin:44px 0 0;padding-top:22px;border-top:1px solid #2a2a2a}
+.readers .rkick{color:#8a857c;margin-bottom:4px}
+.readers .reader{margin:22px 0 0;padding:0;border:0}
+.pull{max-width:460px;margin:56px 0 0;padding-left:18px;border-left:2px solid #F2F0EB}
+.pull blockquote{margin:0;color:#F2F0EB;font:500 21px/1.4 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em}
+.pull figcaption{margin-top:12px;color:#8a857c;font:12px/1.4 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
+.pull-buy{margin:56px 0 0}
+.pull-buy blockquote{font-size:18px}
+@media(max-width:480px){.pull{margin-top:44px}.pull blockquote{font-size:19px}.pull-buy blockquote{font-size:17px}}
+.act .promise{color:#F2F0EB;font-style:italic;margin-top:8px}
+.actch{margin-top:10px}
+.actch summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;color:#C4C4C4;font:12px/1.4 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid #444;padding-bottom:3px}
+.actch summary::-webkit-details-marker{display:none}
+.actch summary:hover{color:#F2F0EB}
+.actch .chev{display:inline-block;transition:transform .2s}
+.actch[open] .chev{transform:rotate(180deg)}
+.actch ol{margin:14px 0 4px;padding-left:22px;color:#D9D6CF;font:15px/1.7 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.actch ol li::marker{color:#6f6a62}
+/* ---- Version C: roll first, email second ---- */
+.top .note.playtxt p.six{color:#F2F0EB!important;font-size:18px!important;font-weight:500!important;margin-bottom:6px}
+.top .note p.else{color:#9a9a9a;font-size:15px}
+.playrow .stage{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.wob{width:100%;height:100%;transform-style:preserve-3d}
+.stage.idle .wob{animation:hop 3.2s ease-in-out infinite}
+@keyframes hop{0%,62%,100%{transform:translateY(0) rotateZ(0)}70%{transform:translateY(-14%) rotateZ(-7deg)}78%{transform:translateY(0) rotateZ(3deg)}84%{transform:translateY(-4%) rotateZ(-1deg)}90%{transform:translateY(0) rotateZ(0)}}
+.stage.idle .dshadow{animation:hopshadow 3.2s ease-in-out infinite}
+@keyframes hopshadow{0%,62%,78%,90%,100%{opacity:1}70%{opacity:.6}84%{opacity:.85}}
+@media (prefers-reduced-motion:reduce){.stage.idle .wob,.stage.idle .dshadow{animation:none}}
+.tapline{display:flex;align-items:center;gap:16px;max-width:460px;margin:0 0 4px}
+.tapbtn{border:1px solid #F2F0EB;background:#F2F0EB;color:#111;border-radius:999px;padding:12px 22px;font:500 15px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}
+.tapbtn:disabled{opacity:.6;cursor:default}
+.taphint{color:#8a857c}
+.tapline[hidden]{display:none}
+.claim{max-width:460px;opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
+.claim.show{opacity:1;transform:none}
+.claim[hidden]{display:none}
+.cover-lg,.cover-sm{height:auto}
+.claim .r1{color:#F2F0EB;font:500 24px/1.3 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em;margin:0 0 6px}
+.claim .r2{color:#D9D6CF;font:17px/1.5 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;margin:0 0 14px}
+.claim.won .r1{color:#fff}
+.rollform button{min-width:96px}
+@media(max-width:480px){.claim .r1{font-size:22px}.claim .r2{font-size:16px}.top .note.playtxt p.six{font-size:17px!important}.playrow .stage{--s:60px;margin:4px 0 14px}}
+.actch li{cursor:pointer}
+.actch li .ttl{border-bottom:1px dotted #555}
+.actch li.open .ttl{border-bottom-color:transparent;color:#F2F0EB}
+.excerpt{margin:8px 0 14px;padding:12px 14px;border-left:2px solid #444;color:#C4C4C4;font:15px/1.65 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;cursor:default}
+.excerpt .more{display:block;margin-top:8px;color:#8a857c;font:12px/1.4 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
+.excerpt .more a{color:#C4C4C4}
+
+/* ---- Sections that read at a glance ---- */
+.band{padding:64px 22px 68px}
+.band .inner{max-width:640px;margin:0 auto}
+.band.dark{background:#111;color:#F2F0EB}
+.band.light{background:#F2F0EB;color:#1b1b1b}
+.bandh{font:500 clamp(28px,7vw,38px)/1.12 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.025em;text-transform:none;margin:6px 0 14px;color:inherit}
+.band.light .kick{color:#7a756c}
+.band.light .whilelead{color:#555;margin:0 0 22px}
+#next .bandh{margin-bottom:22px}
+.band.light .vid video{border-color:#d8d3c8}
+.band.light .vid figcaption{color:#7a756c}
+.band.light .formula{color:#111;background:#fff;border:1.5px solid #111;font-size:clamp(14px,3.9vw,17px);margin:28px 0 18px}
+.costs2{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.cost{background:#fff;border:1px solid #ddd8cd;border-radius:12px;padding:16px 16px 14px}
+.cost .mono{color:#8a857c;margin-bottom:6px}
+.cost h3{font-size:18px;font-weight:500;margin:0 0 6px;color:#111}
+.cost p{font-size:14.5px;line-height:1.5;color:#444;margin:0}
+.cost.id{background:#111;border-color:#111}
+.cost.id h3{color:#F2F0EB}.cost.id p{color:#C4C4C4}.cost.id .mono{color:#9a9a9a}
+@media(max-width:480px){.costs2{grid-template-columns:1fr}}
+.band.light .plain{color:#1b1b1b;font-size:21px;line-height:1.4;margin:30px 0 0;border-left:3px solid #111;padding-left:16px}
+.band.light .plain b{font-weight:500}
+.acts2{display:grid;gap:14px;margin-top:22px;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.act.card{position:relative;background:#1B1B1A;border:1px solid #2E2D2B;border-radius:14px;padding:22px 20px 18px}
+.act.card .num{position:absolute;right:18px;top:14px;font:500 40px/1 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#2E2D2B;letter-spacing:-.03em}
+.act.card h3{font-size:24px;letter-spacing:-.02em;margin:2px 0 8px}
+.act.card .promise{color:#F2F0EB;font-style:normal;font-weight:500;border-top:1px solid #2E2D2B;padding-top:10px;margin-top:12px}
+.quoteband{padding:48px 22px}
+.quoteband .pull{margin:0;border-left-color:#111}
+.quoteband .pull blockquote{color:#111;font-size:24px}
+.quoteband .pull figcaption{color:#7a756c}
+.band.endwrap .buybox{margin-top:0}
+.band.dark .bandh{color:#F2F0EB}.band.light .bandh{color:#111}
+
+/* Equation and premise */
+.eq{margin:30px 0 18px;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.eq-total{font:500 30px/1.1 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;color:#111;margin:0 0 12px}
+.eq-row{display:flex;align-items:center;gap:12px;margin:0 0 8px}
+.eq .op{width:22px;text-align:center;font:400 24px/1 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#8a857c}
+.eq .chip{display:inline-flex;align-items:baseline;gap:10px;border-radius:999px;padding:10px 18px;font:500 18px/1.2 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.eq .chip.lite{background:#fff;border:1px solid #ddd8cd;color:#111}
+.eq .chip.ink{background:#111;color:#F2F0EB}
+.eq .times{color:#9a9a9a;font-weight:400}
+.premise{margin:40px 0 0;padding:28px 0 0;border-top:1px solid #d8d3c8;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.premise .kick{color:#7a756c;margin-bottom:10px}
+.premise .big{font:500 clamp(23px,6vw,28px)/1.25 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;color:#111;margin:0 0 16px}
+.premise p{color:#3a3a3a;font-size:17px;line-height:1.6;margin:0 0 12px}
+.premise .moves b{color:#111;font-weight:500;border-bottom:2px solid #111}
+.premise .tobook{color:#111;font-weight:500;margin-top:18px}
+
+
+/* The equation card: same family as the cost cards */
+.law{margin:26px 0 12px;background:#fff;border:1px solid #ddd8cd;border-radius:14px;padding:16px 18px 14px;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.law-top{display:flex;justify-content:space-between;font:11px/1 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;color:#8a857c}
+.law-title{font-weight:500;font-size:19px;line-height:1.25;letter-spacing:-.015em;color:#111;margin:12px 0 12px}
+.law-words{border-top:1px solid #eee9df;padding-top:10px}
+.lw{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:4px 0;color:#111}
+.lw.total{font-weight:500;font-size:17px;color:#555}
+.lw .op{width:14px;flex:none;color:#8a857c;font-size:17px}
+.lw .term{font-size:17px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.lw .x{color:#8a857c;font-weight:400;margin:0 .15em}
+.lw .note{margin-left:auto;white-space:nowrap;font:10.5px/1 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:#8a857c}
+.lw.hot .term{background:#111;color:#F2F0EB;border-radius:6px;padding:2px 8px;margin-left:-2px}
+.lw.hot .x{color:#9a9a9a}
+.lw.hot .note{color:#111}
+.law-sym{margin-top:10px;padding-top:8px;border-top:1px solid #eee9df;text-align:right;font:11px/1 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#a8a399}
+@media(max-width:380px){.lw .term{font-size:16px}.lw .note{font-size:9.5px}}
+
+/* Reader notes and reviews */
+.rnote{margin:14px 0 12px;padding:12px 14px;border-radius:10px;background:#232321;border:1px solid #2E2D2B;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.rnote blockquote{margin:0;color:#E8E5DE;font-size:15px;line-height:1.5}
+.rnote figcaption{margin-top:8px;font:11px/1.3 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.05em;text-transform:uppercase;color:#8a857c}
+.rnote figcaption b{color:#C4C4C4;font-weight:400}
+.premise .rnote{background:#fff;border-color:#ddd8cd;margin-top:22px}
+.premise .rnote blockquote{color:#1b1b1b}
+.premise .rnote figcaption b{color:#111}
+.review{margin:14px 0 0;background:#fff;border:1px solid #ddd8cd;border-radius:14px;padding:18px 18px 16px;font-family:Geist,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.rv-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.rv-top .mono{color:#8a857c;font-size:10.5px}
+.rv-top .mono:first-child::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#111;margin-right:8px;vertical-align:1px}
+.review blockquote{margin:0;color:#111;font-size:16px;line-height:1.5}
+.review .rv-lead{font-weight:500;font-size:clamp(20px,5.4vw,24px);line-height:1.3;letter-spacing:-.015em}
+.review .rv-body{color:#444;font-size:15.5px;line-height:1.55;margin:12px 0 0}
+.review figcaption{margin-top:12px;font:11px/1.3 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.05em;text-transform:uppercase;color:#8a857c}
+.review figcaption b{color:#111;font-weight:500}
+.rv-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rv-pair .review:first-child{grid-column:1 / -1}
+@media(max-width:520px){.rv-pair{grid-template-columns:1fr}}
+.quoteband .kick{color:#7a756c}
+</style>
+<style>
+/* Receipt preview */
+#next .vid{max-width:none;margin:8px 0 34px}
+#next .vwrap{width:min(100%,calc((100svh - 300px) * 9 / 16));min-width:200px}
+#next .vid video{width:100%}
+.pcap{position:absolute;left:8%;right:8%;bottom:14%;text-align:center;color:#fff;font:500 15px/1.3 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .15s}
+.pcap.on{opacity:1}
+.rcpt{margin:12px 0 0;width:min(100%,360px);border:1px solid #cfc9bc;background:#F7F5F0;padding:12px 14px 10px;font:12px/1.55 "Geist Mono",ui-monospace,Menlo,monospace;color:#2a2824}
+.rcpt .hd{display:flex;justify-content:space-between;color:#8a857c;border-bottom:1px dashed #cfc9bc;padding-bottom:6px;margin-bottom:6px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.rcpt .cols{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+.rcpt .cols>div{min-height:72px}
+.rcpt .r{text-align:right}
+.rcpt .ln{opacity:0;transform:translateY(3px);transition:opacity .35s,transform .35s}
+.rcpt .ln.on{opacity:1;transform:none}
+.rcpt .eq{text-align:center;color:#55524b;margin:6px 0 2px;min-height:1.55em}
+.rcpt .mt{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed #cfc9bc;margin-top:6px;padding-top:6px}
+.rcpt .mt b{font-weight:500;font-size:14px;font-variant-numeric:tabular-nums}
+.rcpt .items{min-height:0}
+.rcpt .items .ln{display:flex;justify-content:space-between}
+.rcpt .tot{display:flex;justify-content:space-between;border-top:1px solid #2a2824;margin-top:8px;padding-top:6px;font-weight:500}
+.rcpt .tot span:last-child{color:#8a857c;font-weight:400}
+.rcpt .tot.done span:last-child{color:#111;font-weight:500}
+.pv-note{position:fixed;left:0;right:0;top:0;z-index:99;background:#111;color:#F2F0EB;font:12px/1.4 "Geist Mono",ui-monospace,monospace;text-align:center;padding:6px 10px}
+</style>
+</head>
+<body>
+<header class="dark">
+<div class="top">
+<div class="faces"><img class="portrait" src="/img/portrait-224.webp" alt="Benoît Malige" width="72" height="72" fetchpriority="high"><img class="cover-sm" src="/img/cover-150.webp" alt="The Identity Tax, book cover" width="50" height="81"></div>
+<h1>Smart enough to understand everything. Still losing to your own brain.</h1>
+<div class="game" id="game">
+<div class="playrow">
+<div class="playtxt note">
+<p class="six">Roll a six to unlock a secret offer.</p>
+<p class="else">Whatever you roll, you'll get the introduction and first chapter of <em>The Identity Tax</em>.</p>
+</div>
+<div class="stage idle" id="stage" role="button" tabindex="0" aria-label="Roll the die">
+<div class="dshadow" id="dshadow"></div>
+<div class="dlift" id="dlift"><div class="wob"><div class="dtilt"><div class="cube" id="cube">
+<div class="core cx"></div><div class="core cy"></div><div class="core cz"></div>
+<div class="face" data-n="1"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><s></s></div>
+<div class="face" data-n="2"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><s></s></div>
+<div class="face" data-n="3"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><s></s></div>
+<div class="face" data-n="4"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><s></s></div>
+<div class="face" data-n="5"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><s></s></div>
+<div class="face" data-n="6"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><s></s></div>
+</div></div></div></div>
+</div>
+</div>
+<div class="tapline" id="tapline"><button class="tapbtn" id="tapbtn" type="button">Roll the die</button><span class="mono taphint">or tap the die</span></div>
+<div class="claim" id="claim" aria-live="polite" hidden>
+<p class="r1" id="claim1"></p>
+<p class="r2" id="claim2"></p>
+</div>
+<form class="rollform cta" id="rollform" novalidate hidden>
+<input type="email" name="email" placeholder="Your email" required aria-label="Your email" autocomplete="email" inputmode="email">
+<input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit">Send it</button>
+</form>
+<p class="rules" id="rules" hidden>No spam. Leave anytime.</p>
+<div class="result" id="result" aria-live="polite" hidden></div>
+</div>
+<figure class="pull"><blockquote>“It wasn’t until I read your book that I realized how much few experiences stung me and how paralyzed I was because of that.”</blockquote><figcaption>Maria Valles, engineer</figcaption></figure>
+</div>
+</header>
+
+<section class="band light" id="next"><div class="inner">
+<div class="mono kick" id="whilekick">Two minutes. Tap for sound.</div>
+<h2 class="bandh">Why your life can look right and still feel off.</h2>
+<figure class="vid">
+<div class="vwrap">
+<video id="twocosts" muted playsinline preload="none" poster="/media/identity-tax-two-costs.webp" width="720" height="1280">
+<source src="/media/identity-tax-two-costs.mp4" type="video/mp4">
+</video>
+<button class="unmute" id="unmute" type="button">Tap for sound</button>
+</div>
+<figcaption class="mono">Two minutes · tap for sound</figcaption>
+<div class="rcpt" id="rcpt" aria-live="off">
+<div class="hd"><span>Paid once</span><span>Runs by the hour</span></div>
+<div class="cols">
+<div><div class="ln" data-t="6.9">the hours</div><div class="ln" data-t="7.4">the effort</div><div class="ln" data-t="8.0">the thing itself</div><div class="ln" data-t="82.0">the move you keep flinching from</div></div>
+<div class="r"><div class="ln" data-t="17.6">the monitoring</div><div class="ln" data-t="18.5">the editing</div><div class="ln" data-t="19.0">the performing</div></div>
+</div>
+<div class="eq" id="eq"></div>
+<div class="mt"><span>Meter, waking hours</span><b id="meter">0</b></div>
+<div class="items">
+<div class="ln" data-t="97.0"><span>the job you secretly hate</span><span>running</span></div>
+<div class="ln" data-t="100.0"><span>the relationship you outgrew</span><span>running</span></div>
+<div class="ln" data-t="104.8"><span>the room that never met you</span><span>running</span></div>
+</div>
+<div class="tot" id="tot"><span>Total</span><span>at the end</span></div>
+</div>
+</figure>
+<figure class="law" aria-label="Total cost equals objective cost plus identity cost times time">
+<div class="law-top"><span>Eq. 01</span><span>The Identity Tax</span></div>
+<div class="law-title">The math behind the hollow feeling</div>
+<div class="law-words">
+<div class="lw total">Total cost</div>
+<div class="lw"><span class="op">=</span><span class="term">Objective cost</span><span class="note">paid once</span></div>
+<div class="lw hot"><span class="op">+</span><span class="term">Identity cost <span class="x">×</span> Time</span><span class="note">paid by the hour</span></div>
+</div>
+<div class="law-sym">C = O + (I × t)</div>
+</figure>
+<div class="costs2">
+<div class="cost"><div class="mono">Paid once</div><h3>Objective cost</h3><p>What the task actually takes. The hours, the effort, the thing itself. You pay it once.</p></div>
+<div class="cost id"><div class="mono">Paid by the hour</div><h3>Identity cost</h3><p>What it takes to hold up a particular version of yourself while you do it. It runs by the hour, for as long as you keep the performance going.</p></div>
+</div>
+<div class="premise">
+<div class="mono kick">So here's the premise</div>
+<p class="big">You are not tired from your life. You're tired from the person you're being while you live it.</p>
+<p>That person was never really chosen. It was assembled early, by other people, and you've been paying for it by the hour ever since. You can't out-work a cost that grows with time. You can only stop paying it.</p>
+<p class="moves">That takes three moves, in this order: <b>see</b> the tax, <b>clear</b> what it charges you for, and <b>become</b> the person who's left.</p>
+<p class="tobook">The book is built the same way.</p>
+<figure class="rnote"><blockquote>“My biggest takeaway so far is that our identity is a verb and not a noun. It was really enlightening to see myself in that way.”</blockquote><figcaption><b>Jenn W.</b> · reader</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band dark"><div class="inner">
+<div class="mono kick">What's inside</div>
+<h2 class="bandh">Three acts. The order is the method.</h2>
+<div class="acts2">
+<div class="act card"><div class="num">01</div><div class="mono">Act one</div><h3>The Tax</h3><p>Seeing it. Why smart people stay stuck, the fourteen-year-old still at the steering wheel, and why your personality is mostly a set of decisions you never got a vote on.</p><p class="promise">Find out how much of the person you call “you” was decided before you ever got a vote.</p><figure class="rnote"><blockquote>“The chapter about smart people hit home. I’m one of them even though I don’t see myself as smart.”</blockquote><figcaption><b>Alexander S.</b> · on Chapter 1</figcaption></figure><details class="actch"><summary>Explore the chapters <span class="chev" aria-hidden="true">⌄</span></summary><ol start="1"><li>Why Smart People Stay Stuck</li><li>You Are Not a Noun</li><li>The Second Tax</li><li>The Case for Being Selfish</li><li>You Have Three Brains, and Two Don’t Speak English</li><li>The Cracks</li><li>The Fourteen-Year-Old at the Steering Wheel</li><li>Your Personality Is a Lie</li><li>Desire Paths</li><li>The Words That Built the Cage</li></ol></details></div>
+<div class="act card"><div class="num">02</div><div class="mono">Act two</div><h3>The Subtraction</h3><p>Clearing it. The architecture of hiding, why functional isn't the same as alive, and how to let go of the version of you that got you here.</p><p class="promise">Stop improving a life you already know you don’t want. Start removing the person who keeps choosing it.</p><figure class="rnote"><blockquote>“I absolutely love that and relate to it so well! I have spent most of my life so incredibly anxious about the decisions I’ve made…”</blockquote><figcaption><b>Simon</b> · on the interlude, The Regret That Produced Me</figcaption></figure><details class="actch"><summary>Explore the chapters <span class="chev" aria-hidden="true">⌄</span></summary><ol start="11"><li>The Architecture of Hiding</li><li>Functional Isn’t the Same as Alive</li><li>Know Less</li><li>The Arbitrary Cages</li><li>Focus on What You Hate</li><li>The Undefeated Life</li><li>Let Go of the Version That Got You Here</li><li>Interlude: The Regret That Produced Me</li></ol></details></div>
+<div class="act card"><div class="num">03</div><div class="mono">Act three</div><h3>The Second Life</h3><p>Becoming it. Who before how, choosing your rooms, and the Double Entry Protocol, the practice I use to turn what I know into what I actually do.</p><p class="promise">Knowing exactly what needs to change won’t change much. This is where you become it.</p><details class="actch"><summary>Explore the chapters <span class="chev" aria-hidden="true">⌄</span></summary><ol start="19"><li>Awareness Without Embodiment Is Sophisticated Suffering</li><li>Running From vs. Running Toward</li><li>Choose Your Rooms</li><li>When to Break the Rules You Set for Yourself</li><li>Who Before How</li><li>The Double Entry Protocol</li><li>How to Become Unrecognizable</li><li>Unbreakable</li><li>The Problem You Can’t Solve</li><li>An Identity Worth Keeping Is One the Past Cannot Prove</li></ol></details></div>
+</div>
+</div></section>
+
+<section class="band light quoteband" id="readers"><div class="inner">
+<div class="mono kick">From readers</div>
+<figure class="review">
+<div class="rv-top"><span class="mono">Reader review</span><span class="rv-book mono">The Identity Tax</span></div>
+<blockquote class="rv-lead">“I’ve been released from the subconscious loop of over-responsibility that numbed me to my choices as a child.”</blockquote>
+<p class="rv-body">“I am already experiencing a consistency in self-care routines that was not there before. … I look forward to gleaning more from The Identity Tax, forever thankful that I have been released into feeling safe within myself.”</p>
+<figcaption><b>Frances B.</b> · wrote this after reading the book</figcaption>
+</figure>
+<div class="rv-pair">
+<figure class="review small"><div class="rv-top"><span class="mono">Reader</span></div><blockquote>“I thought the Identity Tax was incredible. It resonated with me deeply. … It’s amazing to feel understood.”</blockquote><figcaption><b>Francesca A.</b></figcaption></figure>
+<figure class="review small"><div class="rv-top"><span class="mono">Reader</span><span class="rv-book mono">via Facebook</span></div><blockquote>“Already bought the hard copy. I’m 2 chapters in and my mind is blown so far. Incredible work.”</blockquote><figcaption><b>Doug M.</b></figcaption></figure>
+<figure class="review small"><div class="rv-top"><span class="mono">Reader</span></div><blockquote>“I finished the book today! Great stuff… Will go through it a second time.”</blockquote><figcaption><b>liighthouse</b></figcaption></figure>
+</div>
+</div></section>
+
+<section class="band dark endwrap"><div class="inner">
+<div class="buybox" id="book">
+<img class="cover-lg" src="/img/book-hero.webp" alt="The Identity Tax by Benoît Malige" width="300" height="483" loading="lazy" decoding="async">
+<div>
+<div class="mono kick" style="margin-bottom:8px">The digital edition</div>
+<div class="price">$29</div>
+<ul class="incl">
+<li><b>See what's been running your life, and how to stop paying for it.</b> All 28 chapters, PDF and EPUB. Start tonight on your phone or Kindle.</li>
+<li><b><i>Purpose</i>, the essay my members get.</b> 33 pages from <i>Les Essais</i>. Not sold anywhere. Yours with the book.</li>
+<li><b>You're not doing it alone.</b> Short notes from me as you read, each with one thing to try.</li>
+</ul>
+<button class="buy js-buy" type="button" data-where="end">Get the book <span>→</span></button>
+<p class="guar">Read Act One. If it doesn't land, reply to any email and I'll refund you. Keep the book.</p>
+</div>
+</div>
+
+<footer>— Benoît · <a href="https://www.benoitmalige.com/">benoitmalige.com</a></footer>
+</div></section>
+<div class="sticky" id="sticky" aria-hidden="true"><span><b>The Identity Tax</b> · $29</span><button class="buy js-buy" type="button" data-where="sticky" tabindex="-1">Get it <span>→</span></button></div>
+<script>
+(function(){
+  document.querySelectorAll('.js-buy').forEach(function(b){
+    b.addEventListener('click', async function(e){
+      e.preventDefault();
+      if (b.dataset.loading) return;
+      b.dataset.loading='1'; var orig=b.innerHTML; b.innerHTML='<b>Loading…</b>';
+      try { window.clarity && window.clarity('event','buy_click'); window.clarity && window.clarity('event','buy_click_'+(b.dataset.where||'x')); } catch(_){}
+      try {
+        var r=await fetch('/api/create-checkout-session-book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({variant:'c', where:(b.dataset.where||''), source:(new URLSearchParams(location.search).get('utm_source')||'')})});
+        var d=await r.json(); if(!r.ok||!d.url) throw new Error('x'); location.assign(d.url);
+      } catch(err){ alert('Checkout is temporarily unavailable. Please try again.'); b.innerHTML=orig; delete b.dataset.loading; }
+    });
+  });
+
+
+  // ---- The die: a CSS 3D cube driven by requestAnimationFrame ----
+  var cube=document.getElementById('cube'), lift=document.getElementById('dlift'), shadow=document.getElementById('dshadow'),
+      faces=[].slice.call(cube.querySelectorAll('.face'));
+  var REST={2:[0,0,0],5:[180,0,0],1:[90,0,0],6:[-90,0,0],3:[0,0,-90],4:[0,0,90]}; // [rotateX, rotateY, rotateZ] that turns face n to the top, the way a die is read
+  var TILT=[-40,-30]; // the fixed viewing angle from .dtilt
+  var NORM={1:[0,0,1],6:[0,0,-1],3:[1,0,0],4:[-1,0,0],2:[0,-1,0],5:[0,1,0]};
+  var LIGHT=(function(v){var l=Math.hypot(v[0],v[1],v[2]);return [v[0]/l,v[1]/l,v[2]/l];})([-0.45,-0.8,0.55]);
+  var ang={x:REST[5][0],y:REST[5][1],z:REST[5][2]};
+  var posX=0, xFrom=0, xTo=0; // sideways position across the strip (px)
+  function travel(){ return Math.max(0, document.getElementById('stage').clientWidth - lift.offsetWidth*1.5); }
+  function rx(v,a){var c=Math.cos(a),s=Math.sin(a);return [v[0],v[1]*c-v[2]*s,v[1]*s+v[2]*c];}
+  function ry(v,a){var c=Math.cos(a),s=Math.sin(a);return [v[0]*c+v[2]*s,v[1],-v[0]*s+v[2]*c];}
+  function rz(v,a){var c=Math.cos(a),s=Math.sin(a);return [v[0]*c-v[1]*s,v[0]*s+v[1]*c,v[2]];}
+  var D=Math.PI/180;
+  function draw(h){ // h = height above the table, 0..1
+    cube.style.transform='rotateX('+ang.x+'deg) rotateY('+ang.y+'deg) rotateZ('+ang.z+'deg)';
+    lift.style.transform='translate('+posX.toFixed(1)+'px,'+(-h*lift.offsetWidth*0.5).toFixed(1)+'px)';
+    shadow.style.transform='translateX('+posX.toFixed(1)+'px) scale('+(1-h*0.45)+')'; shadow.style.opacity=String(1-h*0.6);
+    faces.forEach(function(f){ // light follows the rotation
+      var n=NORM[f.getAttribute('data-n')];
+      n=rz(n,ang.z*D); n=ry(n,ang.y*D); n=rx(n,ang.x*D); n=ry(n,TILT[1]*D); n=rx(n,TILT[0]*D);
+      var d=Math.max(0,n[0]*LIGHT[0]+n[1]*LIGHT[1]+n[2]*LIGHT[2]);
+      f.style.setProperty('--shade',(0.42*(1-d)).toFixed(3));
+    });
+  }
+  draw(0);
+  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var spinning=false, vel, t0, raf;
+  function startSpin(){
+    var T=travel(); xFrom=posX; xTo = posX < T*0.5 ? T*(0.62+Math.random()*0.38) : T*(Math.random()*0.3);
+    spinning=true; t0=performance.now();
+    vel={x:560+Math.random()*160, y:430+Math.random()*160, z:120+Math.random()*90};
+    var last=t0;
+    (function tick(now){
+      if(!spinning) return;
+      var dt=(now-last)/1000; last=now;
+      ang.x+=vel.x*dt; ang.y+=vel.y*dt; ang.z+=vel.z*dt;
+      posX = xFrom + (xTo-xFrom)*0.5*Math.min(1,(now-t0)/750); // halfway across while in the air
+      var t=(now-t0)/1000;
+      draw(Math.min(1,t*3.5)*(0.75+0.25*Math.abs(Math.sin(t*7)))); // up into the air, a little float
+      raf=requestAnimationFrame(tick);
+    })(t0);
+  }
+  function land(n){ // glide from the current spin to face n, with two small bounces
+    return new Promise(function(done){
+      if(!spinning){ xTo=posX; }
+      spinning=false; cancelAnimationFrame(raf);
+      if(reduce){ ang={x:REST[n][0],y:REST[n][1],z:REST[n][2]}; draw(0); return done(); }
+      function target(cur,goal,extra){ var base=cur+extra; return base+(((goal-base)%360)+360)%360; }
+      var from={x:ang.x,y:ang.y,z:ang.z}, px0=posX;
+      var to={x:target(ang.x,REST[n][0],300), y:target(ang.y,REST[n][1],240), z:target(ang.z,REST[n][2],90)};
+      var h0=Math.min(1,(performance.now()-t0)/1000*3.5), T=1250, s=performance.now();
+      (function tick(now){
+        var p=Math.min(1,(now-s)/T), e=1-Math.pow(1-p,4);
+        ang.x=from.x+(to.x-from.x)*e; ang.y=from.y+(to.y-from.y)*e; ang.z=from.z+(to.z-from.z)*e;
+        posX=px0+(xTo-px0)*e;
+        var h;
+        if(p<0.45){ h=h0*(1-p/0.45)*(1-p/0.45); }                       // falls to the table
+        else if(p<0.75){ var q=(p-0.45)/0.3; h=0.22*Math.sin(Math.PI*q); } // first bounce
+        else { var r=(p-0.75)/0.25; h=0.06*Math.sin(Math.PI*Math.min(1,r*1.4)); } // small settle
+        draw(Math.max(0,h));
+        if(p<1) raf=requestAnimationFrame(tick); else { ang={x:REST[n][0],y:REST[n][1],z:REST[n][2]}; posX=xTo; draw(0); done(); }
+      })(s);
+    });
+  }
+
+  // ---- Playing (version C): roll first, then the email ----
+  var stage=document.getElementById('stage'), tapline=document.getElementById('tapline'), tapbtn=document.getElementById('tapbtn');
+  var claim=document.getElementById('claim'), c1=document.getElementById('claim1'), c2=document.getElementById('claim2');
+  var form=document.getElementById('rollform'), res=document.getElementById('result'), rules=document.getElementById('rules');
+  var RULES=rules.textContent;
+  function ev(n){ try{ window.clarity && window.clarity('event',n); }catch(_){} }
+  function esc(t){return t.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function reveal(el){ el.hidden=false; requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.add('show'); }); }); }
+  function keepInView(el){ var rb=el.getBoundingClientRect(); if(rb.bottom>window.innerHeight-12){ window.scrollBy({top:rb.bottom-window.innerHeight+28, behavior: reduce?'auto':'smooth'}); } }
+  function playVid(){ var nx=document.getElementById('next'); if(nx){ nx.scrollIntoView({behavior: reduce?'auto':'smooth', block:'start'}); } var v=document.getElementById('twocosts'); if(v){ try{ v.muted=false; var p=v.play(); if(p&&p.catch){ p.catch(function(){ v.muted=true; v.play().catch(function(){}); }); } }catch(_){} } }
+  function addBtn(href,label,kind){ var a=document.createElement('a'); a.className='resbtn'; a.href=href; a.textContent=label; if(kind==='audit'){ a.target='_blank'; a.rel='noopener'; } a.addEventListener('click',function(e){ if(kind==='video'){ e.preventDefault(); ev('video_btn_click'); playVid(); return; } ev(kind==='six'?'six_offer_click':'audit_click'); }); res.appendChild(a); if(kind!=='video'){ var vl=document.createElement('a'); vl.className='vidlink'; vl.href='#next'; vl.textContent='Not ready yet? First, see the tax you\u2019ve been paying by the hour without knowing it. Two minutes.'; vl.addEventListener('click',function(e){ e.preventDefault(); ev('video_link_click'); playVid(); }); res.appendChild(vl); } var sg=document.createElement('p'); sg.className='sig'; sg.textContent='Stay curious.'; res.appendChild(sg); }
+  function show(lines){
+    res.innerHTML=lines.map(function(l,i){ return '<p class="'+(i===0?'r1':(l==='Stay curious.'?'sig':''))+'">'+esc(l)+'</p>'; }).join('');
+    reveal(res); requestAnimationFrame(function(){ keepInView(res); });
+  }
+  var rolled=null, ticket=null, rolling=false, legacy=false;
+  function src(){ return new URLSearchParams(location.search).get('utm_source')||''; }
+
+  async function roll(){
+    if(rolling || rolled) return;
+    rolling=true; tapbtn.disabled=true; tapbtn.textContent='Rolling…';
+    stage.classList.remove('idle'); ev('roll_tap');
+    if(!reduce) startSpin();
+    var started=performance.now(), data=null;
+    try{
+      var ctl=new AbortController(), timer=setTimeout(function(){ ctl.abort(); }, 12000);
+      var r=await fetch('/api/roll-start',{method:'POST',signal:ctl.signal,credentials:'same-origin'});
+      clearTimeout(timer);
+      data=await r.json().catch(function(){return null;});
+      if(!r.ok||!data||!(data.roll>=1&&data.roll<=6)||!data.ticket) data=null;
+    }catch(err){ data=null; }
+    if(!data){
+      // Couldn't roll on the server: fall back to the old order (email first, the roll comes with it).
+      legacy=true; await land(5); rolling=false;
+      tapline.hidden=true;
+      c1.textContent='Where should I send your roll?'; c2.textContent='Leave your email and the die rolls on my side. A six unlocks the secret offer.';
+      form.querySelector('button').textContent='Roll the die';
+      reveal(claim); form.hidden=false; rules.hidden=false; ev('roll_start_error');
+      return;
+    }
+    var wait=Math.max(0, 750-(performance.now()-started)); if(wait) await new Promise(function(ok){ setTimeout(ok, wait); });
+    await land(data.roll);
+    await new Promise(function(ok){ setTimeout(ok, 300); });
+    rolled=data.roll; ticket=data.ticket; rolling=false;
+    tapline.hidden=true;
+    var win=rolled===6;
+    if(win){
+      claim.classList.add('won');
+      c1.textContent='You rolled a six.';
+      c2.textContent='Your secret offer is unlocked. Where should I send it, with your chapters?';
+    } else {
+      c1.textContent='You rolled a '+rolled+'.';
+      c2.textContent='Not a six. But you followed your curiosity, so you get the introduction and Chapter 1 now, and Chapter 2 tomorrow. Where should I send them?';
+    }
+    reveal(claim); form.hidden=false; rules.hidden=false;
+    requestAnimationFrame(function(){ keepInView(rules); });
+    ev(win?'rolled_six':'rolled_other'); if(data.again) ev('rolled_again');
+  }
+  stage.addEventListener('click',roll);
+  stage.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); roll(); } });
+  tapbtn.addEventListener('click',roll);
+
+  var busy=false;
+  form.addEventListener('submit', async function(e){
+    e.preventDefault(); if(busy) return;
+    var em=form.email.value.trim(), btn=form.querySelector('button'), label=btn.textContent;
+    rules.classList.remove('err'); rules.textContent=RULES;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ rules.classList.add('err'); rules.textContent='Please enter a valid email address.'; form.email.focus(); return; }
+    busy=true; btn.disabled=true; btn.textContent=legacy?'Rolling…':'Sending…'; form.email.blur();
+    ev('roll_submit');
+    if(legacy && !reduce) startSpin();
+    var started=performance.now(), data=null, failed=false;
+    try{
+      var ctl=new AbortController(), timer=setTimeout(function(){ ctl.abort(); }, 20000);
+      var r=await fetch('/api/roll',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
+        body:JSON.stringify({email:em, company:form.company.value, ticket:ticket||'', variant:'c', source:src()})});
+      clearTimeout(timer);
+      data=await r.json().catch(function(){return null;});
+      if(!r.ok||!data||!(data.roll>=1&&data.roll<=6)) failed=true;
+    }catch(err){ failed=true; }
+    if(failed){
+      if(legacy) await land(5);
+      busy=false; btn.disabled=false; btn.textContent=label;
+      rules.classList.add('err'); rules.textContent='Something went wrong on my side and nothing was sent. Please try again.';
+      ev('roll_error');
+      return;
+    }
+    if(legacy){
+      var wait=Math.max(0, 750-(performance.now()-started)); if(wait) await new Promise(function(ok){ setTimeout(ok, wait); });
+      await land(data.roll);
+      await new Promise(function(ok){ setTimeout(ok, 350); });
+    }
+    form.hidden=true; rules.hidden=true; claim.hidden=true;
+    var win=data.roll===6;
+    if(data.already){
+      var same = !rolled || rolled===data.roll;
+      show([same ? 'This email already rolled: a '+data.roll+'.' : 'This email already rolled once before, and got a '+data.roll+'. The first roll stands.',
+            'Everything went to your inbox the first time.', 'Stay curious.']);
+    } else if(win){
+      show(['Done. The introduction and Chapter 1 are in your inbox.','Your secret offer: get The Identity Tax now for $29 and I\u2019ll add Unf*ck Your Thinking, my book on why sharp minds overthink, with the audiobook. A $39 value, free. This holds for 48 hours.']);
+      addBtn(data.offer ? '/api/six?t='+encodeURIComponent(data.offer) : '#book', 'Get The Identity Tax, second book included', 'six');
+    } else {
+      show(['Done.','While the introduction and Chapter 1 land in your inbox, I want you to see the tax you\u2019ve been paying by the hour without knowing it. It\u2019s the reason things can look right and still feel off. Two minutes.']);
+      addBtn('#next', 'Show me what I\u2019m paying', 'video');
+    }
+    document.body.classList.add(win?'won':'played');
+    document.getElementById('whilekick').textContent='While it lands in your inbox. Two minutes. Tap for sound.';
+    // No auto-scroll: the result now holds the six offer / audit button, keep it in view (Dec 19).
+    ev(win?'roll_win':'roll_lose'); if(!data.already){ ev('chapter1_signup'); }
+  });
+
+  // ---- A taste first: tap a chapter title to read how it opens ----
+  var EX=null, exLoading=null;
+  function loadEx(){ if(!exLoading){ exLoading=fetch('/excerpts.json').then(function(r){return r.json();}).then(function(d){EX=d;return d;}).catch(function(){exLoading=null;return null;}); } return exLoading; }
+  if('requestIdleCallback' in window) requestIdleCallback(function(){ setTimeout(loadEx,1500); }); else setTimeout(loadEx,3000);
+  document.querySelectorAll('.actch ol').forEach(function(ol){
+    var start=+ol.getAttribute('start')||1;
+    [].forEach.call(ol.children,function(li,i){
+      var n=start+i; li.dataset.n=n;
+      li.innerHTML='<span class="ttl">'+li.innerHTML+'</span>';
+      li.addEventListener('click',async function(e){
+        if(e.target.closest('.excerpt')) return;
+        var open=li.querySelector('.excerpt');
+        if(open){ open.remove(); li.classList.remove('open'); return; }
+        var d=EX||await loadEx(); if(!d||!d[n-1]) return;
+        var box=document.createElement('div'); box.className='excerpt';
+        box.innerHTML=esc(d[n-1].x)+'<span class="more">From chapter '+n+' · <a href="#game">get the first chapter free</a></span>';
+        li.appendChild(box); li.classList.add('open'); ev('excerpt_open'); ev('excerpt_'+n);
+      });
+    });
+  });
+  document.addEventListener('click',function(e){ var a=e.target.closest('a[href="#game"]'); if(!a) return; e.preventDefault(); document.getElementById('game').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); });
+
+    var st=document.getElementById('sticky'), bx=document.getElementById('book'), hero=document.getElementById('game');
+  function onSticky(){
+    var vh=window.innerHeight, h=hero.getBoundingClientRect(), b=bx.getBoundingClientRect();
+    var show = h.bottom<0 && b.top>vh && !document.body.classList.contains('won');
+    st.classList.toggle('on',show); st.setAttribute('aria-hidden',show?'false':'true');
+    st.querySelector('button').tabIndex = show?0:-1;
+  }
+  window.addEventListener('scroll',onSticky,{passive:true}); window.addEventListener('resize',onSticky); onSticky();
+
+  var v=document.getElementById('twocosts'), um=document.getElementById('unmute');
+  if(v){
+    // Starts on its own (muted, browsers don't allow sound without a tap) when it scrolls into view,
+    // pauses when it leaves. Tapping turns the sound on and starts it from the beginning.
+    var userControlled=false;
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        var e=es[0];
+        if(e.isIntersecting && e.intersectionRatio>=0.5){ if(v.paused && !v.ended && !(userControlled && !v.muted && v.dataset.userPaused)){ v.preload='auto'; var p=v.play(); if(p&&p.catch) p.catch(function(){}); } }
+        else if(!v.paused){ v._auto=true; v.pause(); }
+      },{threshold:[0,0.5]}).observe(v);
+    }
+    function soundOn(){
+      userControlled=true; v.muted=false; v.currentTime=0; v.controls=true; um.hidden=true;
+      var p=v.play(); if(p&&p.catch) p.catch(function(){});
+      try{ window.clarity&&window.clarity('event','video_sound_on'); }catch(_){}
+    }
+    um.addEventListener('click',soundOn);
+    // Most people tap the video itself, not the small button: the first tap anywhere on it turns the sound on too.
+    v.addEventListener('click',function(e){ if(v.muted){ e.preventDefault(); soundOn(); } });
+    v.addEventListener('pause',function(){ if(v._auto){ v._auto=false; return; } if(userControlled && !v.muted) v.dataset.userPaused='1'; });
+    v.addEventListener('play',function(){ delete v.dataset.userPaused; });
+    v.addEventListener('ended',function(){ um.hidden=true; v.controls=true; });
+    var sent={};
+    v.addEventListener('play',function(){ if(sent.p) return; sent.p=1; try{ window.clarity&&window.clarity('event','video_play'); }catch(_){} });
+    v.addEventListener('timeupdate',function(){ if(!sent.h && v.duration && v.currentTime/v.duration>0.5){ sent.h=1; try{ window.clarity&&window.clarity('event','video_half'); }catch(_){} } });
+    v.addEventListener('ended',function(){ try{ window.clarity&&window.clarity('event','video_complete'); if(!v.muted) window.clarity&&window.clarity('event','video_complete_sound'); }catch(_){} });
+    // Where sound-on viewers stop (10-second buckets): sent once, on a manual pause or when they leave the page.
+    var leftSent=false;
+    function sendLeft(){ if(leftSent||v.muted||v.ended||!v.currentTime) return; leftSent=true; var b=Math.floor(v.currentTime/10)*10; try{ window.clarity&&window.clarity('event','video_left_'+b+'s'); }catch(_){} }
+    v.addEventListener('pause',function(){ if(!v._auto && !v.ended) sendLeft(); });
+    window.addEventListener('pagehide',sendLeft);
+    document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') sendLeft(); });
+  }
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<div class="pv-note">Preview only. Not the live page. Analytics are off here.</div>
+
+<script>
+(function(){
+  var cues=[[0.0, 1.45, "Every single thing you do carries"], [1.3, 2.83, "two costs, not one."], [3.16, 4.25, "The first one is obvious."], [4.4, 6.33, "It is what the task actually"], [6.18, 7.31, "takes, the hours"], [7.38, 8.45, "the effort, the thing itself."], [8.7, 10.51, "The second one is invisible"], [10.72, 12.21, "and it's the one doing the"], [12.06, 13.55, "most damage. It's what it takes"], [13.4, 15.07, "to hold up a particular version"], [14.92, 17.05, "of yourself while doing the thing."], [17.12, 18.27, "It is the monitoring"], [18.46, 19.57, "the editing, the performing"], [19.98, 22.39, "the low-grade efforts of whoever you've"], [22.24, 24.09, "decided you had to be in"], [23.94, 25.53, "that moment, what you spent your"], [25.38, 27.89, "whole life calling burnout or low"], [27.74, 29.99, "energy or just being an introvert."], [30.16, 31.87, "It is almost never the cost"], [31.72, 32.63, "of the first one."], [32.62, 33.45, "It is the second."], [33.96, 35.27, "You're not tired from your life."], [35.34, 36.65, "You're tired from the person you're"], [36.5, 38.37, "being while you live it."], [38.58, 39.49, "And here it is in one"], [39.34, 42.05, "line. Total cost equals objective cost"], [41.9, 44.85, "plus identity cost times time."], [45.04, 46.65, "And everything lives in that very"], [46.5, 49.09, "last part. The objective cost gets"], [48.94, 49.91, "paid only once."], [50.0, 50.67, "You write the page"], [50.52, 51.89, "it's written, and it's done."], [52.0, 54.09, "The identity cost is a meter"], [53.94, 54.81, "on the other hand."], [54.66, 56.33, "It runs by the hour in"], [56.18, 57.59, "the background for as long as"], [57.44, 58.83, "you keep the performance going."], [58.92, 60.73, "Draining the account whether or not"], [60.58, 62.45, "you've ever looked at the balance."], [62.58, 64.21, "This is the identity tax."], [64.38, 65.37, "And once you see it"], [65.4, 67.79, "the scary decision in your life"], [68.08, 69.57, "is usually the one that costs"], [69.42, 70.35, "you the least."], [70.8, 73.57, "Huge, terrifying move that you keep"], [73.42, 74.49, "flinching away from"], [74.58, 75.89, "which can be quitting or launching"], [75.74, 77.01, "or just saying the true thing"], [76.86, 77.71, "to someone's face."], [77.8, 79.01, "It has a massive cost that"], [78.86, 81.01, "you pay exactly one time."], [81.6, 82.47, "You do it."], [82.32, 83.89, "It's brutal for an afternoon and"], [83.74, 84.53, "then it's over."], [85.1, 85.95, "Meanwhile, the comfortable"], [86.04, 87.93, "wrong life. The one you didn't"], [87.78, 89.85, "choose so much as drift into."], [90.16, 91.75, "Costs almost nothing on any given"], [91.6, 93.41, "day. But it runs on a"], [93.26, 95.79, "meter every waking hour for years"], [95.84, 97.73, "maybe decades. The job that fits"], [97.58, 99.63, "that you secretly hate."], [99.8, 101.35, "The relationship that you outgrew."], [101.38, 103.95, "The room full of people who've"], [103.8, 106.73, "never actually once met the real"], [106.58, 109.23, "you. None of it is hard"], [109.08, 109.87, "day to day."], [110.1, 111.37, "You picked it because it looked"], [111.22, 112.71, "cheap. But that's the most expensive"], [112.56, 113.39, "thing you own."]], face=[[0, 1.5], [10.75, 12.5], [21, 24.75], [28.75, 30], [33.75, 38.5], [42.75, 44.75], [52, 53.75], [61, 62.5], [73.75, 77.5], [84.75, 90], [97.25, 100.75], [103.75, 114]];
+  var v=document.getElementById('twocosts'); if(!v) return;
+  var wrap=v.parentNode, cap=document.createElement('div'); cap.className='pcap'; wrap.appendChild(cap);
+  var lines=[].slice.call(document.querySelectorAll('#rcpt .ln'));
+  var eq=document.getElementById('eq'), meter=document.getElementById('meter'), tot=document.getElementById('tot');
+  var EQ='total = objective + identity \u00d7 time';
+  function inFace(t){ for(var i=0;i<face.length;i++){ if(t>=face[i][0]&&t<face[i][1]) return true; } return false; }
+  // Meter: starts when the meter is named (53.9s), reaches one year of waking hours (5,840) on "for years" (94s),
+  // then twenty years (116,800) by the last word. Illustration of the line, not a claim about anyone.
+  function hours(t){ if(t<53.9) return 0; if(t<94) return Math.round(5840*Math.pow((t-53.9)/40.1,2.2));
+    var k=Math.min(1,(t-94)/19.2); return Math.round(5840*Math.pow(20,k)); }
+  var nf=new Intl.NumberFormat('en-US');
+  function tick(){
+    var t=v.currentTime;
+    var c=''; if(!inFace(t)){ for(var i=0;i<cues.length;i++){ if(t>=cues[i][0]&&t<cues[i][1]){ c=cues[i][2]; } } }
+    if(cap.textContent!==c){ cap.textContent=c; }
+    cap.classList.toggle('on',!!c);
+    lines.forEach(function(l){ l.classList.toggle('on', t>=+l.dataset.t); });
+    var n=t<39.8?0:Math.min(EQ.length,Math.round((t-39.8)/4.9*EQ.length)); eq.textContent=EQ.slice(0,n);
+    meter.textContent=nf.format(hours(t));
+    var done=v.ended||t>=112.9; tot.classList.toggle('done',done);
+    tot.lastElementChild.textContent=done?'the most expensive thing you own':'at the end';
+  }
+  v.addEventListener('timeupdate',tick); v.addEventListener('seeked',tick);
+  (function loop(){ if(!v.paused) tick(); requestAnimationFrame(loop); })();
+  tick();
+})();
+</script>
+</body>
+</html>
