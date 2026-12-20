@@ -429,6 +429,17 @@ body.won .buybox,body.won .small{display:none}
 .rcpt .tot{display:flex;justify-content:space-between;border-top:1px solid #2a2824;margin-top:8px;padding-top:6px;font-weight:500}
 .rcpt .tot span:last-child{color:#8a857c;font-weight:400}
 .rcpt .tot.done span:last-child{color:#111;font-weight:500}
+@media(max-width:759px){
+#next .vwrap{width:min(100%,calc((100svh - 290px) * 9 / 16))}
+.rcpt{padding:8px 12px 6px;font-size:11.5px;line-height:1.5}
+.rcpt .hd{padding-bottom:4px;margin-bottom:4px}
+.rcpt .cols>div{min-height:0}
+.rcpt:not(.full) .cols .ln:not(.last),.rcpt:not(.full) .items .ln:not(.last){display:none}
+.rcpt:not(.full) .eq{display:none}
+.rcpt .mt{margin-top:4px;padding-top:4px}
+.rcpt .tot{margin-top:4px;padding-top:4px}
+body.rv #sticky{display:none!important}
+}
 .pv-note{position:fixed;left:0;right:0;top:0;z-index:99;background:#111;color:#F2F0EB;font:12px/1.4 "Geist Mono",ui-monospace,monospace;text-align:center;padding:6px 10px}
 </style>
 </head>
@@ -853,12 +864,14 @@ body.won .buybox,body.won .small{display:none}
     lines.forEach(function(l){ l.classList.toggle('on', t>=+l.dataset.t); });
     var n=t<39.8?0:Math.min(EQ.length,Math.round((t-39.8)/4.9*EQ.length)); eq.textContent=EQ.slice(0,n);
     meter.textContent=nf.format(hours(t));
-    var done=v.ended||t>=112.9; tot.classList.toggle('done',done);
+    [].forEach.call(document.querySelectorAll('#rcpt .cols>div, #rcpt .items'),function(box){ var on=box.querySelectorAll('.ln.on'); [].forEach.call(box.children,function(x){x.classList.remove('last');}); if(on.length) on[on.length-1].classList.add('last'); });
+    var done=v.ended||t>=112.9; document.getElementById('rcpt').classList.toggle('full',done); tot.classList.toggle('done',done);
     tot.lastElementChild.textContent=done?'the most expensive thing you own':'at the end';
   }
   v.addEventListener('timeupdate',tick); v.addEventListener('seeked',tick);
   (function loop(){ if(!v.paused) tick(); requestAnimationFrame(loop); })();
   tick();
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ document.body.classList.toggle('rv',es[0].isIntersecting); }).observe(document.getElementById('next')); }
 })();
 </script>
 </body>
