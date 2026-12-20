@@ -76,6 +76,16 @@
       "permanent": false
     },
     {
+      "source": "/r/m-manuscript",
+      "destination": "/?utm_source=instagram&utm_medium=reel&utm_campaign=m-manuscript",
+      "permanent": false
+    },
+    {
+      "source": "/fb-tax",
+      "destination": "/?utm_source=facebook&utm_medium=reel&utm_campaign=fb-tax-1220",
+      "permanent": false
+    },
+    {
       "source": "/r/:id",
       "destination": "/?utm_source=facebook&utm_medium=reel&utm_campaign=:id",
       "permanent": false
