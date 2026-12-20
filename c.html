@@ -323,6 +323,7 @@ body.won .buybox,body.won .small{display:none}
 .bandh{font:500 clamp(28px,7vw,38px)/1.12 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.025em;text-transform:none;margin:6px 0 14px;color:inherit}
 .band.light .kick{color:#7a756c}
 .band.light .whilelead{color:#555;margin:0 0 22px}
+#next .bandh{margin-bottom:22px}
 .band.light .vid video{border-color:#d8d3c8}
 .band.light .vid figcaption{color:#7a756c}
 .band.light .formula{color:#111;background:#fff;border:1.5px solid #111;font-size:clamp(14px,3.9vw,17px);margin:28px 0 18px}
@@ -447,9 +448,8 @@ body.won .buybox,body.won .small{display:none}
 </header>
 
 <section class="band light" id="next"><div class="inner">
-<div class="mono kick" id="whilekick">The idea everything grows from</div>
-<h2 class="bandh">Every single thing you do carries two costs, not one.</h2>
-<p class="whilelead" id="whilelead">Here it is in two minutes.</p>
+<div class="mono kick" id="whilekick">Two minutes. Tap for sound.</div>
+<h2 class="bandh">Why your life can look right and still feel off.</h2>
 <figure class="vid">
 <div class="vwrap">
 <video id="twocosts" muted playsinline preload="none" poster="/media/identity-tax-two-costs.webp" width="720" height="1280">
@@ -715,8 +715,7 @@ body.won .buybox,body.won .small{display:none}
       addBtn('#next', 'Show me what I\u2019m paying', 'video');
     }
     document.body.classList.add(win?'won':'played');
-    document.getElementById('whilekick').textContent='While it lands in your inbox';
-    document.getElementById('whilelead').textContent='Here’s the premise behind the book. Two minutes.';
+    document.getElementById('whilekick').textContent='While it lands in your inbox. Two minutes. Tap for sound.';
     // No auto-scroll: the result now holds the six offer / audit button, keep it in view (Dec 19).
     ev(win?'roll_win':'roll_lose'); if(!data.already){ ev('chapter1_signup'); }
   });
@@ -778,7 +777,13 @@ body.won .buybox,body.won .small{display:none}
     var sent={};
     v.addEventListener('play',function(){ if(sent.p) return; sent.p=1; try{ window.clarity&&window.clarity('event','video_play'); }catch(_){} });
     v.addEventListener('timeupdate',function(){ if(!sent.h && v.duration && v.currentTime/v.duration>0.5){ sent.h=1; try{ window.clarity&&window.clarity('event','video_half'); }catch(_){} } });
-    v.addEventListener('ended',function(){ try{ window.clarity&&window.clarity('event','video_complete'); }catch(_){} });
+    v.addEventListener('ended',function(){ try{ window.clarity&&window.clarity('event','video_complete'); if(!v.muted) window.clarity&&window.clarity('event','video_complete_sound'); }catch(_){} });
+    // Where sound-on viewers stop (10-second buckets): sent once, on a manual pause or when they leave the page.
+    var leftSent=false;
+    function sendLeft(){ if(leftSent||v.muted||v.ended||!v.currentTime) return; leftSent=true; var b=Math.floor(v.currentTime/10)*10; try{ window.clarity&&window.clarity('event','video_left_'+b+'s'); }catch(_){} }
+    v.addEventListener('pause',function(){ if(!v._auto && !v.ended) sendLeft(); });
+    window.addEventListener('pagehide',sendLeft);
+    document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') sendLeft(); });
   }
 })();
 </script>
