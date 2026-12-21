@@ -404,43 +404,16 @@ body.won .buybox,body.won .small{display:none}
 .rv-pair .review:first-child{grid-column:1 / -1}
 @media(max-width:520px){.rv-pair{grid-template-columns:1fr}}
 .quoteband .kick{color:#7a756c}
-</style>
-<style>
-/* Receipt preview */
-#next .vid{max-width:none;margin:8px 0 34px}
-#next .vwrap{width:min(100%,calc((100svh - 330px) * 9 / 16));min-width:210px}
-@media(min-width:760px){#next .vid{display:grid;grid-template-columns:auto 340px;column-gap:32px;align-items:end}#next .vwrap{width:min(360px,calc((100svh - 120px) * 9 / 16))}#next .rcpt{margin:0}}
-#next .vid video{width:100%}
-.pcap{position:absolute;left:6%;right:6%;bottom:13%;text-align:center;pointer-events:none;opacity:0;transition:opacity .12s}
-.pcap span{display:inline;background:rgba(242,240,235,.92);color:#111;font:500 15px/1.75 Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;padding:2px 7px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.pcap.on{opacity:1}
-.rcpt{margin:12px 0 0;width:min(100%,360px);border:1px solid #cfc9bc;background:#F7F5F0;padding:12px 14px 10px;font:12px/1.55 "Geist Mono",ui-monospace,Menlo,monospace;color:#2a2824}
-.rcpt .hd{display:flex;justify-content:space-between;color:#8a857c;border-bottom:1px dashed #cfc9bc;padding-bottom:6px;margin-bottom:6px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
-.rcpt .cols{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
-.rcpt .cols>div{min-height:72px}
-.rcpt .r{text-align:right}
-.rcpt .ln{opacity:0;transform:translateY(3px);transition:opacity .35s,transform .35s}
-.rcpt .ln.on{opacity:1;transform:none}
-.rcpt .eq{text-align:center;color:#55524b;margin:6px 0 2px;min-height:1.55em}
-.rcpt .mt{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed #cfc9bc;margin-top:6px;padding-top:6px}
-.rcpt .mt b{font-weight:500;font-size:14px;font-variant-numeric:tabular-nums}
-.rcpt .items{min-height:0}
-.rcpt .items .ln{display:flex;justify-content:space-between}
-.rcpt .tot{display:flex;justify-content:space-between;border-top:1px solid #2a2824;margin-top:8px;padding-top:6px;font-weight:500}
-.rcpt .tot span:last-child{color:#8a857c;font-weight:400}
-.rcpt .tot.done span:last-child{color:#111;font-weight:500}
-@media(max-width:759px){
-#next .vwrap{width:min(100%,calc((100svh - 330px) * 9 / 16))}
-.rcpt{padding:8px 12px 6px;font-size:11.5px;line-height:1.5}
-.rcpt .hd{padding-bottom:4px;margin-bottom:4px}
-.rcpt .cols>div{min-height:0}
-.rcpt:not(.full) .cols .ln:not(.last),.rcpt:not(.full) .items .ln:not(.last){display:none}
-.rcpt:not(.full) .eq{display:none}
-.rcpt .mt{margin-top:4px;padding-top:4px}
-.rcpt .tot{margin-top:4px;padding-top:4px}
-body.rv #sticky{display:none!important}
-}
-.pv-note{position:fixed;left:0;right:0;top:0;z-index:99;background:#111;color:#F2F0EB;font:12px/1.4 "Geist Mono",ui-monospace,monospace;text-align:center;padding:6px 10px}
+
+/* Buy button that appears with the video */
+#next .vwrap{width:min(100%,calc((100svh - 300px) * 9 / 16));min-width:200px;margin:0 auto}
+#next .vid figcaption{text-align:center}
+.vcta{text-align:center;margin:14px 0 6px;opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
+.vcta.on{opacity:1;transform:none}
+.vcta[hidden]{display:none}
+.vcta-l{margin:0 0 12px;font-size:17px;line-height:1.35;color:#111}
+.vcta .buy{background:#111;color:#F2F0EB;padding:13px 22px;font-size:16px}
+.vcta-s{margin-top:9px;color:#7a756c;font-size:11px}
 </style>
 </head>
 <body>
@@ -494,23 +467,13 @@ body.rv #sticky{display:none!important}
 </video>
 <button class="unmute" id="unmute" type="button">Tap for sound</button>
 </div>
-
-<div class="rcpt" id="rcpt" aria-live="off">
-<div class="hd"><span>Paid once</span><span>Runs by the hour</span></div>
-<div class="cols">
-<div><div class="ln" data-t="6.9">the hours</div><div class="ln" data-t="7.4">the effort</div><div class="ln" data-t="8.0">the thing itself</div><div class="ln" data-t="82.0">the move you keep flinching from</div></div>
-<div class="r"><div class="ln" data-t="17.6">the monitoring</div><div class="ln" data-t="18.5">the editing</div><div class="ln" data-t="19.0">the performing</div></div>
-</div>
-<div class="eq" id="eq"></div>
-<div class="mt"><span>Meter, waking hours</span><b id="meter">0</b></div>
-<div class="items">
-<div class="ln" data-t="97.0"><span>the job you secretly hate</span><span>running</span></div>
-<div class="ln" data-t="100.0"><span>the relationship you outgrew</span><span>running</span></div>
-<div class="ln" data-t="104.8"><span>the room that never met you</span><span>running</span></div>
-</div>
-<div class="tot" id="tot"><span>Total</span><span>at the end</span></div>
-</div>
+<figcaption class="mono">Two minutes · tap for sound</figcaption>
 </figure>
+<div class="vcta" id="vcta" hidden>
+<p class="vcta-l" id="vctaL">This can change.</p>
+<button class="buy js-buy" type="button" data-where="video"><span id="vctaT">Get the book · $29</span></button>
+<div class="mono vcta-s">Instant download</div>
+</div>
 <figure class="law" aria-label="Total cost equals objective cost plus identity cost times time">
 <div class="law-top"><span>Eq. 01</span><span>The Identity Tax</span></div>
 <div class="law-title">The math behind the hollow feeling</div>
@@ -840,39 +803,20 @@ body.rv #sticky{display:none!important}
 })();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
-
 <script>
 (function(){
-  var cues=[[0.0, 1.3, "Every single thing you do carries"], [1.3, 2.19, "two costs"], [2.22, 2.93, "not one."], [3.16, 4.35, "The first one is obvious."], [4.4, 6.18, "It is what the task actually"], [6.18, 7.38, "takes, the hours"], [7.38, 7.72, "the effort"], [7.72, 8.55, "the thing itself."], [8.7, 10.61, "The second one is invisible"], [10.72, 12.79, "and it's the one doing the most damage."], [12.8, 13.98, "It's what it takes to hold up"], [13.98, 17.12, "a particular version of yourself while doing the thing."], [17.12, 18.37, "It is the monitoring"], [18.46, 19.0, "the editing"], [19.0, 19.67, "the performing"], [19.98, 22.24, "the low-grade efforts of whoever you've"], [22.24, 24.69, "decided you had to be in that moment"], [24.76, 25.76, "what you spent your whole life"], [25.76, 29.32, "calling burnout or low energy or just being an"], [29.32, 30.09, "introvert."], [30.16, 31.72, "It is almost never the cost"], [31.72, 32.62, "of the first one."], [32.62, 33.55, "It is the second."], [33.96, 35.34, "You're not tired from your life."], [35.34, 36.5, "You're tired from the person you're"], [36.5, 38.47, "being while you live it."], [38.58, 39.81, "And here it is in one line."], [39.82, 42.44, "Total cost equals objective cost plus"], [42.44, 44.95, "identity cost times time."], [45.04, 46.82, "And everything lives in that very last"], [46.82, 47.37, "part."], [47.8, 49.4, "The objective cost gets paid only"], [49.4, 50.0, "once."], [50.0, 50.52, "You write the page"], [50.52, 51.2, "it's written"], [51.2, 51.99, "and it's done."], [52.0, 53.94, "The identity cost is a meter"], [53.94, 54.66, "on the other hand."], [54.66, 56.62, "It runs by the hour in the background"], [56.62, 58.92, "for as long as you keep the performance going."], [58.92, 60.58, "Draining the account whether or not"], [60.58, 62.55, "you've ever looked at the balance."], [62.58, 64.31, "This is the identity tax."], [64.38, 65.4, "And once you see it"], [65.4, 67.89, "the scary decision in your life"], [68.08, 69.42, "is usually the one that costs"], [69.42, 70.45, "you the least."], [70.8, 74.04, "Huge, terrifying move that you keep flinching away"], [74.04, 75.74, "from, which can be quitting or launching"], [75.74, 76.86, "or just saying the true thing"], [76.86, 77.8, "to someone's face."], [77.8, 79.22, "It has a massive cost that you pay"], [79.22, 81.11, "exactly one time."], [81.6, 82.32, "You do it."], [82.32, 83.88, "It's brutal for an afternoon and then"], [83.88, 84.63, "it's over."], [85.1, 86.04, "Meanwhile, the comfortable"], [86.04, 86.93, "wrong life."], [87.22, 88.72, "The one you didn't choose so much"], [88.72, 89.95, "as drift into."], [90.16, 91.6, "Costs almost nothing on any given"], [91.6, 92.19, "day."], [92.34, 93.44, "But it runs on a meter"], [93.44, 95.84, "every waking hour for years"], [95.84, 96.63, "maybe decades."], [96.74, 99.73, "The job that fits that you secretly hate."], [99.8, 101.38, "The relationship that you outgrew."], [101.38, 104.72, "The room full of people who've never actually"], [104.72, 107.09, "once met the real you."], [107.94, 109.32, "None of it is hard day"], [109.32, 109.97, "to day."], [110.1, 111.22, "You picked it because it looked"], [111.22, 111.5, "cheap."], [111.5, 112.9, "But that's the most expensive thing"], [112.9, 113.49, "you own."]], face=[[0, 1.5], [10.75, 12.5], [21, 24.75], [28.75, 30], [33.75, 38.5], [42.75, 44.75], [52, 53.75], [61, 62.5], [73.75, 77.5], [84.75, 90], [97.25, 100.75], [103.75, 114]];
-  var v=document.getElementById('twocosts'); if(!v) return;
-  var wrap=v.parentNode, cap=document.createElement('div'); cap.className='pcap'; wrap.appendChild(cap);
-  var lines=[].slice.call(document.querySelectorAll('#rcpt .ln'));
-  var eq=document.getElementById('eq'), meter=document.getElementById('meter'), tot=document.getElementById('tot');
-  var EQ='total = objective + identity \u00d7 time';
-  function inFace(t){ for(var i=0;i<face.length;i++){ if(t>=face[i][0]&&t<face[i][1]) return true; } return false; }
-  // Meter: starts when the meter is named (53.9s), reaches one year of waking hours (5,840) on "for years" (94s),
-  // then twenty years (116,800) by the last word. Illustration of the line, not a claim about anyone.
-  function hours(t){ if(t<53.9) return 0; if(t<94) return Math.round(5840*Math.pow((t-53.9)/40.1,2.2));
-    var k=Math.min(1,(t-94)/19.2); return Math.round(5840*Math.pow(20,k)); }
-  var nf=new Intl.NumberFormat('en-US');
+  var v=document.getElementById('twocosts'), box=document.getElementById('vcta');
+  if(!v||!box) return;
+  var SHOW=38.5, SWITCH=62.5, shown=false, switched=false;
+  function ev(n){ try{ window.clarity&&window.clarity('event',n); }catch(_){} }
   function tick(){
-    var t=v.currentTime;
-    var c=''; if(!inFace(t)){ for(var i=0;i<cues.length;i++){ if(t>=cues[i][0]&&t<cues[i][1]){ c=cues[i][2]; } } }
-    if(cap.textContent!==c){ cap.textContent=''; if(c){ var sp=document.createElement('span'); sp.textContent=c; cap.appendChild(sp);} }
-    cap.classList.toggle('on',!!c);
-    lines.forEach(function(l){ l.classList.toggle('on', t>=+l.dataset.t); });
-    var n=t<39.8?0:Math.min(EQ.length,Math.round((t-39.8)/4.9*EQ.length)); eq.textContent=EQ.slice(0,n);
-    meter.textContent=nf.format(hours(t));
-    [].forEach.call(document.querySelectorAll('#rcpt .cols>div, #rcpt .items'),function(box){ var on=box.querySelectorAll('.ln.on'); [].forEach.call(box.children,function(x){x.classList.remove('last');}); if(on.length) on[on.length-1].classList.add('last'); });
-    var done=v.ended||t>=112.9; document.getElementById('rcpt').classList.toggle('full',done); tot.classList.toggle('done',done);
-    tot.lastElementChild.textContent=done?'the most expensive thing you own':'at the end';
+    var t=v.currentTime||0;
+    if(!shown && t>=SHOW){ shown=true; box.hidden=false; requestAnimationFrame(function(){ box.classList.add('on'); }); ev('video_cta_shown'); }
+    if(shown && !switched && t>=SWITCH){ switched=true; document.getElementById('vctaL').hidden=true; document.getElementById('vctaT').textContent='Stop paying it · $29'; ev('video_cta_switch'); }
   }
-  v.addEventListener('timeupdate',tick); v.addEventListener('seeked',tick);
-  (function loop(){ if(!v.paused) tick(); requestAnimationFrame(loop); })();
-  tick();
-  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ document.body.classList.toggle('rv',es[0].isIntersecting); }).observe(document.getElementById('next')); }
+  v.addEventListener('timeupdate',tick);
+  try{ window.clarity&&window.clarity('set','video_version','button-dec21'); }catch(_){}
 })();
 </script>
-<script>try{window.clarity&&window.clarity("set","video_version","receipt-dec20");}catch(_){}</script>
 </body>
 </html>
