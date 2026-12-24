@@ -404,22 +404,6 @@ body.won .buybox,body.won .small{display:none}
 .rv-pair .review:first-child{grid-column:1 / -1}
 @media(max-width:520px){.rv-pair{grid-template-columns:1fr}}
 .quoteband .kick{color:#7a756c}
-
-/* Buy button that appears with the video */
-#next .vwrap{width:min(100%,calc((100svh - 300px) * 9 / 16));min-width:200px;margin:0 auto}
-#next .vid figcaption{text-align:center}
-.vcta{text-align:center;margin:14px 0 6px;opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
-.vcta.on{opacity:1;transform:none}
-.vcta[hidden]{display:none}
-.vcta-l{margin:0 0 12px;font-size:17px;line-height:1.35;color:#111}
-.vcta .buy{background:#111;color:#F2F0EB;padding:13px 22px;font-size:16px}
-.vcta-s{margin-top:9px;color:#7a756c;font-size:11px}
-
-/* Floating buy button: stays in reach while scrolling, hides when another buy button is on screen */
-.sticky{display:none!important}
-.fbuy{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;transform:translate(-50%,140%);transition:transform .25s ease;background:#111;color:#F2F0EB;border:1px solid #2a2a2a;border-radius:999px;padding:13px 22px;font:500 15px Geist,"Helvetica Neue",Helvetica,Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);white-space:nowrap;cursor:pointer}
-.fbuy.on{transform:translate(-50%,0)}
-body.won .fbuy{display:none}
 </style>
 </head>
 <body>
@@ -475,11 +459,6 @@ body.won .fbuy{display:none}
 </div>
 <figcaption class="mono">Two minutes · tap for sound</figcaption>
 </figure>
-<div class="vcta" id="vcta" hidden>
-<p class="vcta-l" id="vctaL">This can change.</p>
-<button class="buy js-buy" type="button" data-where="video"><span id="vctaT">Get the book · $29</span></button>
-<div class="mono vcta-s">Instant download</div>
-</div>
 <figure class="law" aria-label="Total cost equals objective cost plus identity cost times time">
 <div class="law-top"><span>Eq. 01</span><span>The Identity Tax</span></div>
 <div class="law-title">The math behind the hollow feeling</div>
@@ -547,19 +526,6 @@ body.won .fbuy{display:none}
 
 <footer>— Benoît · <a href="https://www.benoitmalige.com/">benoitmalige.com</a></footer>
 </div></section>
-<button class="fbuy buy js-buy" id="fbuy" type="button" data-where="float" aria-hidden="true" tabindex="-1">Read the whole book</button>
-<script>
-(function(){
-  var f=document.getElementById('fbuy'); if(!f||!('IntersectionObserver' in window)) return;
-  var hero=document.querySelector('header')||document.body.firstElementChild;
-  var others=[].slice.call(document.querySelectorAll('.js-buy')).filter(function(b){return b!==f && !b.closest('.sticky');});
-  var vis=new Set(), heroIn=true;
-  function upd(){ var show=!heroIn && vis.size===0; f.classList.toggle('on',show); f.setAttribute('aria-hidden',show?'false':'true'); f.tabIndex=show?0:-1; }
-  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.target===hero){heroIn=e.isIntersecting;} else if(e.isIntersecting && e.target.offsetParent!==null){vis.add(e.target);} else {vis.delete(e.target);} }); upd(); });
-  io.observe(hero); others.forEach(function(b){io.observe(b);});
-  var vc=document.getElementById('vcta'); if(vc){ new MutationObserver(function(){ others.forEach(function(b){io.unobserve(b);io.observe(b);}); }).observe(vc,{attributes:true,attributeFilter:['hidden','class']}); }
-})();
-</script>
 <div class="sticky" id="sticky" aria-hidden="true"><span><b>The Identity Tax</b> · $29</span><button class="buy js-buy" type="button" data-where="sticky" tabindex="-1">Get it <span>→</span></button></div>
 <script>
 (function(){
@@ -822,20 +788,5 @@ body.won .fbuy{display:none}
 })();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  var v=document.getElementById('twocosts'), box=document.getElementById('vcta');
-  if(!v||!box) return;
-  var SHOW=38.5, SWITCH=62.5, shown=false, switched=false;
-  function ev(n){ try{ window.clarity&&window.clarity('event',n); }catch(_){} }
-  function tick(){
-    var t=v.currentTime||0;
-    if(!shown && t>=SHOW){ shown=true; box.hidden=false; requestAnimationFrame(function(){ box.classList.add('on'); }); ev('video_cta_shown'); }
-    if(shown && !switched && t>=SWITCH){ switched=true; document.getElementById('vctaL').hidden=true; document.getElementById('vctaT').textContent='Stop paying it · $29'; ev('video_cta_switch'); }
-  }
-  v.addEventListener('timeupdate',tick);
-  try{ window.clarity&&window.clarity('set','video_version','button-dec21'); }catch(_){}
-})();
-</script>
 </body>
 </html>
